@@ -47,14 +47,11 @@ p { margin: 0 0 1rem; }
 .hero img { width: 100%; border-radius: 22px; box-shadow: 0 30px 80px rgba(214,150,62,.18); }
 .lead { font-size: 1.25rem; color: #D9D0C2; }
 
-/* Objectif remplissable */
-.goal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
-.goal > div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; }
-.goal label { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
-.goal input { width: 100%; background: transparent; border: 0; border-bottom: 1px dashed var(--line); color: var(--fg); font-family: var(--display); font-size: 1.5rem; font-weight: 600; padding: .1rem 0; outline: none; }
-.goal input:focus { border-bottom-color: var(--gold); }
-.goal input::placeholder { color: #5E564A; }
-.goal > div.target { border-color: var(--gold); }
+/* Résultats écran 01 */
+.facts-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; margin-top: 1.2rem; max-width: 520px; }
+.facts-row > div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem; }
+.facts-row b { display: block; white-space: nowrap; font-family: var(--display); font-size: 1.6rem; color: var(--gold); }
+.facts-row span { font-size: .85rem; color: var(--muted); }
 
 /* Cartes */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
@@ -106,7 +103,7 @@ body.show-price #reveal { display: none; }
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; gap: 1.5rem; }
   .hero img { max-width: 260px; }
-  .grid, .grid.two, .goal, .price-grid { grid-template-columns: 1fr; }
+  .grid, .grid.two, .facts-row, .price-grid { grid-template-columns: 1fr; }
   section { padding: 3rem 0; }
 }
 .fitpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:1.2rem 0 1.6rem}
@@ -172,25 +169,24 @@ body.show-notes .notes { display: block; }
 <!-- 01 · TON OBJECTIF -->
 <section class="slide first" id="s1">
 <div class="wrap">
-  <div class="top"><span>Pierre Gourdon · PG Protocol</span><span id="who-top"></span></div>
+  <div class="top"><span>Pierre Gourdon · PG Protocol</span><span></span></div>
   <div class="hero">
     <div>
       <span class="eyebrow">01 · Ton objectif</span>
       <h1>De là où tu es <span class="gold">à là où tu veux être.</span></h1>
-      <div class="goal">
-        <div><label for="g-now">Aujourd'hui</label><input id="g-now" placeholder="ex. 64 kg"></div>
-        <div class="target"><label for="g-goal">Ton objectif</label><input id="g-goal" placeholder="ex. 74 kg, sec"></div>
-        <div><label for="g-date">Pour quand</label><input id="g-date" placeholder="ex. avril"></div>
-      </div>
-      <div class="goal stake" style="grid-template-columns:1fr">
-        <div><label for="g-why">Ce que ça change dans ta vie</label><input id="g-why" placeholder="ex. retrouver l'assurance, l'énergie, la confiance"></div>
+      <p class="lead" style="margin-top:1.5rem">Ton objectif, on le fixe ensemble, maintenant, avec tes mots et un chiffre. Et on vise grand : voici ce que des clients ont fait.</p>
+      <div class="facts-row">
+        <div><b>+13,9 kg</b><span>Thomas · prise de masse, 3,5 mois</span></div>
+        <div><b>−12 kg</b><span>Edgar · 3 mois</span></div>
+        <div><b>−20 kg</b><span>Nelson · 123 → 103 kg</span></div>
+        <div><b>+10 kg</b><span>Kevin · prise de masse</span></div>
       </div>
       <p class="big-line">Une transformation physique. <span class="gold">Et derrière, un changement de vie.</span></p>
     </div>
     <img src="img/pierre.jpg" alt="Pierre Gourdon">
   </div>
   <aside class="notes"><b>Script (≈ 1 min)</b><br>
-  « Avant de te montrer comment je travaille, je pose ce que tu m'as dit, pour qu'on parle de la même chose. Aujourd'hui tu es à <b>[X]</b>. Ton objectif, c'est <b>[Y]</b>, pour <b>[date]</b>. Et derrière, ce qui compte vraiment pour toi, c'est <b>[ses mots]</b>.<br>
+  « Avant de te montrer comment je travaille, je reprends ce qu'on vient de fixer ensemble : aujourd'hui tu es à <b>[X]</b>, ton objectif c'est <b>[Y]</b>, pour <b>[date]</b>. Et derrière, ce qui compte vraiment pour toi, c'est <b>[ses mots]</b>. » (à l'oral uniquement, rien n'est écrit sur l'écran)<br>
   C'est pour ça que ce que je fais, ce n'est pas juste une transformation physique. Le physique, c'est la porte d'entrée. Ce que les gens viennent chercher en vrai, c'est ce que ça change dans leur vie. C'est bien ça, ton objectif ? »<br>
   <i>(Attends son oui.)</i> → « Alors avant de te dire comment on y va, je veux te montrer pourquoi tu n'y es pas déjà. »</aside>
 </div>
@@ -292,7 +288,7 @@ body.show-notes .notes { display: block; }
   <div class="guarantee">
     <h2>Je t'accompagne jusqu'au résultat.</h2>
     <p>Ton objectif, écrit dans ton contrat :</p>
-    <p class="obj" id="g-obj">ton objectif chiffré</p>
+    <p class="obj">l'objectif chiffré et daté qu'on vient de fixer ensemble</p>
     <p>S'il n'est pas atteint à la fin de ton accompagnement, je continue à t'accompagner sans surcoût jusqu'à ce qu'il le soit.</p>
     <p class="muted" style="margin:0">Ta part : bilans de la semaine envoyés, plan appliqué, bilans sanguins faits. Modalités dans ton contrat.</p>
   </div>
@@ -403,24 +399,6 @@ body.show-notes .notes { display: block; }
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('notes') === '1') document.body.classList.add('show-notes');
-  var ids = { now: 'g-now', goal: 'g-goal', date: 'g-date', why: 'g-why' };
-  var store = {};
-  try { store = JSON.parse(sessionStorage.getItem('pg_offre') || '{}'); } catch (e) {}
-  Object.keys(ids).forEach(function (k) {
-    var el = document.getElementById(ids[k]);
-    el.value = q.get(k) || store[k] || '';
-    el.addEventListener('input', update);
-  });
-  var name = q.get('p') || '';
-  if (name) document.getElementById('who-top').textContent = 'Pour ' + name;
-  function val(id) { return document.getElementById(id).value.trim(); }
-  function update() {
-    var now = val('g-now'), goal = val('g-goal'), date = val('g-date'), why = val('g-why');
-    var o = document.getElementById('g-obj');
-    o.textContent = goal ? (goal + (date ? ' · ' + date : '') + (now ? '  (départ : ' + now + ')' : '')) : 'ton objectif chiffré';
-    try { sessionStorage.setItem('pg_offre', JSON.stringify({ now: now, goal: goal, date: date, why: why })); } catch (e) {}
-  }
-  update();
   document.querySelectorAll('.more').forEach(function (b) {
     b.addEventListener('click', function () { var t = document.getElementById(b.dataset.show); t.classList.remove('hidden'); b.style.display = 'none'; t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   });
