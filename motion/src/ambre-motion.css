@@ -1,0 +1,11 @@
+/* Charte Ambre feu pour les vidéos (refonte v2) */
+:root{--bg:#09080A;--gold:#FFB547;--gold2:#FFC978;--cream:#F4EEE4;--muted:#B5ABA0;--card:rgba(255,255,255,.04);--line:rgba(255,160,60,.30)}
+#halo{background:radial-gradient(ellipse 45% 40% at 50% 38%,rgba(255,140,40,.26),rgba(255,90,31,.07) 45%,transparent 70%),radial-gradient(ellipse 35% 30% at 20% 85%,rgba(255,90,31,.12),transparent 70%)}
+body::before{content:"";position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 80%)}
+.h em,.gold,.big,.r b,.num b,.svc b,.counter b,.b .n{background:linear-gradient(135deg,#FFB547,#FF5A1F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagfict,.soon,.box.on,.bub.p,.bar .fill,.trap .strike{background:linear-gradient(135deg,#FFB547,#FF5A1F)}
+.bub.p,.tagfict,.soon{color:#0B0A0C}
+.cta{border-image:linear-gradient(90deg,#FFB547,#FF5A1F) 1}
+.seal{border-color:#FF8A2A;box-shadow:0 0 70px rgba(255,120,30,.35),inset 0 0 0 10px rgba(255,140,40,.08)}
+.stat,.pane,.b{border-color:rgba(255,160,60,.22)!important}
+.chip i,.it i{background:linear-gradient(135deg,#FFB547,#FF5A1F);box-shadow:0 0 10px rgba(255,140,40,.8)}

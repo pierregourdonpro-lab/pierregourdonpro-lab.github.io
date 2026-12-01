@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{if(/[?&]offre=audit\b/i.test(location.search))document.documentElement.setAttribute("data-theme","audit")}catch(e){}</script>
+<title>Bienvenue · PG Protocol</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root { --bg:#0E0D0B; --surface:#17140F; --line:#2A251C; --fg:#EFE8DC; --muted:#A0978A; --gold:#C9A45C; --gold-hi:#E2C285; --on-gold:#0B0B0B;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif; --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; color-scheme: dark; }
+* { box-sizing: border-box; } html, body { margin: 0; }
+body { background: radial-gradient(ellipse 70% 45% at 72% 0%, rgba(214,150,62,.17), transparent 70%) no-repeat, var(--bg); color: var(--fg); font-family: var(--body); font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 40rem; margin: 0 auto; padding: clamp(2.5rem,7vw,5rem) max(16px, env(safe-area-inset-right,0px)) 4rem max(16px, env(safe-area-inset-left,0px)); }
+.brand { font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 3rem; }
+.brand b { color: var(--fg); font-weight: 500; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 1rem; }
+h1 { font-family: var(--display); font-weight: 600; letter-spacing: -.025em; line-height: 1.04; font-size: clamp(2.3rem,7vw,3.6rem); margin: 0 0 1.2rem; text-wrap: balance; }
+h1 span { color: var(--gold); }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; letter-spacing: -.015em; margin: 0 0 .4rem; }
+p { margin: 0 0 1rem; } .muted { color: var(--muted); }
+.steps { list-style: none; padding: 0; margin: 2.5rem 0; display: grid; gap: 1rem; counter-reset: s; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem 1.4rem 1.3rem 4.2rem; position: relative; counter-increment: s; }
+.steps li::before { content: "0" counter(s); position: absolute; left: 1.3rem; top: 1.3rem; font-family: var(--display); font-weight: 600; font-size: 1.5rem; color: var(--gold); }
+.steps li.now { border-color: var(--gold); box-shadow: 0 24px 60px -36px rgba(201,164,92,.6); }
+.btn { display: inline-flex; align-items: center; gap: .5rem; background: var(--gold); color: var(--on-gold); text-decoration: none; font-weight: 600; padding: 1rem 1.4rem; border-radius: 999px; margin-top: .6rem; }
+.btn:hover { background: var(--gold-hi); } .btn:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+.note { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin-top: .7rem; }
+.box { border-left: 2px solid var(--gold); padding: .2rem 0 .2rem 1rem; margin: 2rem 0; color: var(--muted); }
+footer { margin-top: 3rem; font-size: .85rem; color: var(--muted); }
+
+/* Audit : charte inversée (même que la page de vente /audit/) */
+:root[data-theme="audit"] { --bg:#EFE8DC; --surface:#FBF8F2; --line:#D6CBB7; --fg:#0E0D0B; --muted:#4F473B; --gold:#7A5A1C; --gold-hi:#6A4E16; color-scheme: light; }
+:root[data-theme="audit"] body { background: radial-gradient(ellipse 70% 40% at 78% 0%, rgba(201,164,92,.28), transparent 70%) no-repeat, var(--bg); }
+:root[data-theme="audit"] .btn { background:#C9A45C; color:#0B0B0B; }
+:root[data-theme="audit"] .btn:hover { background:#D6B575; }
+:root[data-theme="audit"] .steps li.now { box-shadow: 0 24px 60px -36px rgba(122,90,28,.5); }
+</style>
+<link rel="stylesheet" href="/v2/assets/ambre.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><b>Pierre Gourdon · PG Protocol</b></div>
+  <span class="eyebrow" id="eyebrow">Paiement confirmé</span>
+  <h1>Bienvenue. <span id="offerTitle">On commence maintenant.</span></h1>
+  <p id="lead">Ton reçu arrive par e-mail. Voici les 3 étapes, dans l'ordre. La première prend moins d'une heure et c'est elle qui me permet de construire une stratégie vraiment taillée pour toi.</p>
+
+  <div class="box" id="acompteBox" style="display:none"><b>Acompte reçu : ta place est réservée.</b> Le solde se règle avant ta visio de lancement, via le lien de paiement que tu reçois par e-mail. En attendant, tu peux déjà remplir ton questionnaire : on gagne du temps sur ton démarrage.</div>
+
+  <ol class="steps">
+    <li class="now">
+      <h2 id="formTitle">Remplis ton questionnaire d'onboarding</h2>
+      <p class="muted">Ton corps, ton histoire, ta santé, ton quotidien, ton objectif. Tu peux t'arrêter et reprendre plus tard. Prépare tes derniers résultats d'analyses (PDF) et 4 photos (face, profils, dos) : tu pourras les joindre directement.</p>
+      <a class="btn" id="formBtn" href="#">Je remplis mon questionnaire →</a>
+      <p class="note" id="formNote">45 à 60 min · confidentiel · lu par Pierre uniquement</p>
+    </li>
+    <li>
+      <h2 id="step2Title">Reçois l'accès à ton espace PG Protocol</h2>
+      <p class="muted" id="step2Text">Ton espace personnel se prépare en ce moment. Tu reçois une invitation Notion par e-mail (expéditeur : Notion) dans les 24 h. Pense à regarder tes spams. Tu y trouveras <span id="spaceContent">ta feuille de route, tes documents, ton tracker et la bibliothèque PG Protocol</span>.</p>
+    </li>
+    <li>
+      <h2 id="step3Title">Ta stratégie, puis ta visio</h2>
+      <p class="muted" id="step3Text">Dès que ton dossier est complet, je l'analyse en détail et je te prépare ta stratégie. On la passe ensuite en revue ensemble en visio.</p>
+    </li>
+  </ol>
+
+  <div class="box">Pas encore de bilan sanguin récent ? Pas de souci : indique-le dans le questionnaire, je te donne la liste exacte des marqueurs à faire, avec une version à montrer à ton médecin.</div>
+  <p class="muted">Une question ? Écris-moi sur WhatsApp ou sur Instagram, je te réponds en général dans la journée.</p>
+  <footer>Pierre Gourdon n'est pas médecin : l'accompagnement ne remplace pas un avis, un diagnostic ou un traitement médical. Urgence santé : 15 ou 112.</footer>
+</main>
+<script>
+(function () {
+  // Questionnaire d'onboarding Tally
+  var TALLY_URL = 'https://tally.so/r/WJOv1e';
+  var q = new URLSearchParams(location.search);
+  var offre = (q.get('offre') || '').toLowerCase();
+  var email = q.get('email') || '';
+  try { if (offre) localStorage.setItem('pg_offre', offre); } catch (e) {}
+  var copy = {
+    audit: { tally: 'https://tally.so/r/KpeLPz', t: 'Ton Audit démarre.', s3t: 'Ta visio d\'onboarding, puis ta stratégie', s3: "Dès que ton dossier est complet, on cale ta visio d'onboarding (45 min) pour approfondir ton questionnaire. Ta stratégie écrite et ta feuille de route arrivent dans ton espace quelques jours après. Ensuite, tu as 30 jours pour me poser tes questions par écrit sur WhatsApp, et j'ajuste ton plan si besoin.", sp: 'ta stratégie, ta feuille de route, ton tracker et la bibliothèque PG Protocol (accès 30 jours après la livraison de ta stratégie)' },
+    essentiel: { t: 'Ton accompagnement démarre.', s3t: 'Ta visio de lancement', s3: "Dès que ton dossier est complet, je l'analyse en détail et on cale ta visio de lancement. Tu repars avec ta stratégie complète, puis on avance ensemble semaine après semaine.", sp: 'ta feuille de route, tes documents, ton tracker et toute la bibliothèque PG Protocol' },
+    standard: { t: 'Ton accompagnement démarre.', s3t: 'Ta visio de lancement', s3: "Dès que ton dossier est complet, je l'analyse en détail et on cale ta visio de lancement. Tu repars avec ta stratégie complète, puis on avance ensemble semaine après semaine, jusqu'à ton objectif.", sp: 'ta feuille de route, tes documents, ton tracker et toute la bibliothèque PG Protocol' },
+    continuite: { t: 'Ta Continuité démarre.', s3t: 'Ta stratégie de la phase suivante', s3: "Dès que ton questionnaire est rempli, je prépare ta stratégie pour la phase qui arrive (plans, repères, ce qu'il faut prévoir). Tu la retrouves dans ton espace, et on en parle en visio si c'est utile.", sp: 'ta nouvelle stratégie, tes plans mis à jour, ton tracker et la bibliothèque PG Protocol', h1: 'Remplis ton questionnaire de Continuité', n: '20 à 30 min · confidentiel · lu par Pierre uniquement', s2t: 'Ton espace PG Protocol est mis à jour', s2: "Tu gardes ton espace actuel : je le mets à jour avec ta nouvelle phase dès que ta stratégie est prête.", tally: 'https://tally.so/r/7Xq6XZ' }
+  };
+  var c = copy[offre];
+  if (c) {
+    document.getElementById('offerTitle').textContent = c.t;
+    document.getElementById('step3Title').textContent = c.s3t;
+    document.getElementById('step3Text').textContent = c.s3;
+    document.getElementById('spaceContent').textContent = c.sp;
+    if (c.h1) document.getElementById('formTitle').textContent = c.h1;
+    if (c.n) document.getElementById('formNote').textContent = c.n;
+    if (c.s2t) { document.getElementById('step2Title').textContent = c.s2t; document.getElementById('step2Text').textContent = c.s2; }
+    if (c.tally) TALLY_URL = c.tally;
+  }
+  if (/^(1|oui|true)$/i.test(q.get('acompte') || '')) {
+    document.getElementById('eyebrow').textContent = 'Acompte confirmé';
+    document.getElementById('acompteBox').style.display = 'block';
+    document.getElementById('lead').textContent = "Ton reçu arrive par e-mail. Voici les 3 étapes, dans l'ordre. La première prend moins d'une heure et c'est elle qui me permet de construire une stratégie vraiment taillée pour toi.";
+  }
+  var btn = document.getElementById('formBtn');
+  if (TALLY_URL) {
+    var u = TALLY_URL + (TALLY_URL.indexOf('?') < 0 ? '?' : '&') + 'offre=' + encodeURIComponent(offre || 'inconnue') + (email ? '&email=' + encodeURIComponent(email) : '');
+    btn.href = u;
+  } else {
+    btn.style.display = 'none';
+    document.getElementById('formNote').textContent = "Le lien de ton questionnaire t'arrive par e-mail ou WhatsApp dans les 24 h.";
+  }
+})();
+</script>
+<script src="/v2/assets/ambre.js" defer></script>
+</body>
+</html>

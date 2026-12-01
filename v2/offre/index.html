@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="fr" data-noreveal>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ton plan · PG Protocol</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0E0D0B; --surface: #17140F; --surface2: #1D1913; --line: #2A251C;
+  --fg: #EFE8DC; --muted: #A0978A; --gold: #C9A45C; --gold-hi: #E2C285; --on-gold: #0B0B0B;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: radial-gradient(ellipse 70% 45% at 72% 0%, rgba(214,150,62,.17), transparent 70%) no-repeat,
+              radial-gradient(ellipse 60% 40% at 15% 100%, rgba(214,150,62,.07), transparent 70%) no-repeat, var(--bg);
+  color: var(--fg); font-family: var(--body); font-size: 1.125rem; line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 60rem; margin: 0 auto; padding: 0 max(16px, 4vw); }
+section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+.eyebrow { font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; line-height: 1.12; margin: .4rem 0 1rem; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
+h3 { font-size: 1.2rem; margin: 0 0 .35rem; }
+p { margin: 0 0 1rem; }
+.muted { color: var(--muted); }
+.gold { color: var(--gold-hi); }
+.valstack table{width:100%;border-collapse:collapse;font-size:.95rem}
+.valstack tr.grp td{color:var(--gold,#C9A45C);font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding-top:1rem}
+.valstack td{padding:.45rem .2rem;border-bottom:1px solid var(--line)}
+.valstack td:last-child{text-align:right;white-space:nowrap;text-decoration:line-through;opacity:.75}
+.valstack tr.tot td{font-weight:700;border-bottom:0;padding-top:.8rem}
+.valstack tr.tot td:last-child{text-decoration:none;opacity:1;color:var(--gold-hi)}
+
+/* Haut */
+.top { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; font-family: var(--mono); font-size: .8rem; color: var(--muted); letter-spacing: .08em; }
+.hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; padding: 3rem 0 4.5rem; }
+.hero img { width: 100%; border-radius: 22px; box-shadow: 0 30px 80px rgba(214,150,62,.18); }
+.lead { font-size: 1.25rem; color: #D9D0C2; }
+
+/* Résultats écran 01 */
+.facts-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; margin-top: 1.2rem; max-width: 520px; }
+.facts-row > div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem; }
+.facts-row b { display: block; white-space: nowrap; font-family: var(--display); font-size: 1.6rem; color: var(--gold); }
+.facts-row span { font-size: .85rem; color: var(--muted); }
+
+/* Cartes */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.grid.two { grid-template-columns: repeat(2, 1fr); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; }
+.card p { color: var(--muted); margin: 0; font-size: 1rem; }
+.num { font-family: var(--mono); color: var(--gold); font-size: .85rem; display: block; margin-bottom: .6rem; }
+
+/* Étapes */
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: .8rem; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.2rem; }
+.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); color: var(--gold); font-size: 1.1rem; padding-top: .1rem; }
+.steps p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+/* Preuves */
+.proof .card .who { font-family: var(--display); font-weight: 600; font-size: 1.15rem; }
+.proof .card .tag { color: var(--muted); font-size: .9rem; display: block; margin-bottom: .9rem; }
+.proof .big { font-family: var(--display); font-weight: 600; font-size: 1.35rem; color: var(--gold-hi); display: block; margin: .2rem 0; }
+.proof blockquote { margin: .9rem 0 0; padding-left: .9rem; border-left: 1px solid var(--gold); color: #D9D0C2; font-size: .98rem; }
+
+/* Garantie */
+.guarantee { background: linear-gradient(180deg, rgba(201,164,92,.12), rgba(201,164,92,.03)); border: 1px solid var(--gold); border-radius: 22px; padding: 2.2rem; }
+.guarantee .obj { font-family: var(--display); font-size: 1.6rem; font-weight: 600; color: var(--gold-hi); }
+
+/* Investissement */
+#prix { display: none; }
+body.show-price #prix { display: block; }
+body.show-price #reveal { display: none; }
+.reveal-btn { display: inline-block; background: var(--gold); color: var(--on-gold); border: 0; border-radius: 999px; padding: 1rem 1.8rem; font-family: var(--body); font-weight: 600; font-size: 1.05rem; cursor: pointer; }
+.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+.price { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.8rem; }
+.price.main { border-color: var(--gold); background: var(--surface2); }
+.price .amount { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 5vw, 3.2rem); letter-spacing: -.02em; display: block; margin: .3rem 0; }
+.price .amount small { display: block; font-size: 1rem; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-top: .2rem; }
+.price ul { margin: 1rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .98rem; }
+.tier { margin-top: 1.2rem; }
+.tier.hidden { display: none; }
+.pay { display: inline-block; margin-top: 1.4rem; background: var(--gold); color: var(--on-gold); border-radius: 999px; padding: .95rem 1.6rem; font-weight: 600; text-decoration: none; }
+.more { display: block; margin-top: 1rem; background: none; border: 0; padding: 0; color: var(--muted); font-family: var(--body); font-size: .95rem; text-decoration: underline; cursor: pointer; }
+.note { color: var(--muted); font-size: .95rem; margin: 1rem 0 0; }
+.cmp { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .95rem; }
+.cmp th { text-align: left; color: var(--gold); font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; padding: .5rem .4rem; border-bottom: 1px solid var(--gold); }
+.cmp td { padding: .55rem .4rem; border-bottom: 1px solid var(--line); color: var(--muted); }
+.cmp td:first-child { color: var(--fg); }
+.after { margin-top: 2rem; }
+.foot { padding: 2.5rem 0 4rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+.hint { position: fixed; bottom: 12px; right: 14px; font-family: var(--mono); font-size: .7rem; color: #4A4339; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero img { max-width: 260px; }
+  .grid, .grid.two, .facts-row, .price-grid { grid-template-columns: 1fr; }
+  section { padding: 3rem 0; }
+}
+.fitpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:1.2rem 0 1.6rem}
+.fitpair h3{font-size:1.05rem;margin:0 0 .6rem}
+.fitpair ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.fitpair li{padding-left:1.4rem;position:relative}
+.fitpair .fy li::before{content:"+";position:absolute;left:0;color:var(--gold)}
+.fitpair .fn li::before{content:"–";position:absolute;left:0;opacity:.6}
+.fitpair .fn li{opacity:.75}
+@media (max-width:640px){.fitpair{grid-template-columns:1fr}}
+</style>
+<style>
+/* V2 · présentation en écrans */
+html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+.slide { min-height: 100vh; display: flex; align-items: center; padding: 5rem 0; border-top: 1px solid var(--line); scroll-snap-align: start; }
+.slide > .wrap { width: 100%; }
+.slide.first { border-top: 0; padding-top: 2rem; }
+.big-line { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.25; letter-spacing: -.01em; margin: 2rem 0 0; }
+.stake { margin-top: 1rem; }
+.stake input { font-size: 1.15rem; font-family: var(--body); font-weight: 500; }
+.tried { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.tried .card { position: relative; }
+.tried .card h3 { font-size: 1.05rem; }
+.tried .x { font-family: var(--mono); color: #8A6A5A; font-size: .8rem; display: block; margin-bottom: .5rem; letter-spacing: .1em; }
+.pillars { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; margin-top: 1.5rem; }
+.pillars .card { text-align: center; padding: 1.2rem .8rem; }
+.pillars .card h3 { font-size: 1rem; margin: 0; }
+.pillars .card.mol { border-color: rgba(201,164,92,.5); }
+.data { margin-top: 1rem; background: var(--surface2); border: 1px solid var(--gold); border-radius: 18px; padding: 1.1rem 1.4rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.data b { font-family: var(--display); color: var(--gold-hi); font-size: 1.15rem; }
+.data span { color: var(--muted); font-size: .98rem; }
+.week { display: grid; gap: .8rem; margin-top: 1.5rem; }
+.week .row { display: grid; grid-template-columns: 11rem 1fr; gap: 1.2rem; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.3rem; }
+.week .when { font-family: var(--mono); color: var(--gold); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
+.week h3 { margin: 0; font-size: 1.1rem; }
+.week p { margin: .2rem 0 0; color: var(--muted); font-size: 1rem; }
+.vs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.vs .card.me { border-color: var(--gold); background: var(--surface2); }
+.vs .card h3 { font-size: 1.05rem; }
+.signals { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.chip { font-family: var(--mono); font-size: .8rem; letter-spacing: .06em; border: 1px solid var(--line); border-radius: 999px; padding: .35rem .8rem; color: #D9D0C2; }
+.chip.on { border-color: var(--gold); color: var(--gold-hi); }
+.recap { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
+.notes { display: none; margin-top: 2rem; background: #11100D; border: 1px dashed #5E564A; border-radius: 14px; padding: 1.2rem 1.4rem; font-size: 1rem; color: #CFC6B8; }
+.notes b { color: var(--gold-hi); }
+body.show-notes .notes { display: block; }
+.dots { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; z-index: 5; }
+.dots a { width: 9px; height: 9px; border-radius: 50%; background: #3A332A; display: block; }
+.dots a.on { background: var(--gold); }
+@media (max-width: 900px) {
+  .tried { grid-template-columns: 1fr 1fr; }
+  .pillars { grid-template-columns: 1fr 1fr; }
+  .vs { grid-template-columns: 1fr; }
+  .week .row { grid-template-columns: 1fr; gap: .2rem; }
+  .dots { display: none; }
+  .slide { min-height: auto; }
+}
+</style>
+<link rel="stylesheet" href="/v2/assets/ambre.css">
+</head>
+<body>
+<nav class="dots" aria-label="Écrans"></nav>
+
+<!-- 01 · TON OBJECTIF -->
+<section class="slide first" id="s1">
+<div class="wrap">
+  <div class="top"><span>Pierre Gourdon · PG Protocol</span><span></span></div>
+  <div class="hero">
+    <div>
+      <span class="eyebrow">01 · Ton objectif</span>
+      <h1>De là où tu es <span class="gold">à là où tu veux être.</span></h1>
+      <p class="lead" style="margin-top:1.5rem">Ton objectif, on le fixe ensemble, maintenant, avec tes mots et un chiffre. Et on vise grand : voici ce que des clients ont fait.</p>
+      <div class="facts-row">
+        <div><b>+13,9 kg</b><span>Thomas · prise de masse, 3,5 mois</span></div>
+        <div><b>−12 kg</b><span>Edgar · 3 mois</span></div>
+        <div><b>−20 kg</b><span>Nelson · 123 → 103 kg</span></div>
+        <div><b>+10 kg</b><span>Kevin · prise de masse</span></div>
+      </div>
+      <p class="big-line">Une transformation physique. <span class="gold">Et derrière, un changement de vie.</span></p>
+    </div>
+    <img src="/offre/img/pierre.jpg" alt="Pierre Gourdon">
+  </div>
+  <aside class="notes"><b>Script (≈ 1 min)</b><br>
+  « Avant de te montrer comment je travaille, je reprends ce qu'on vient de fixer ensemble : aujourd'hui tu es à <b>[X]</b>, ton objectif c'est <b>[Y]</b>, pour <b>[date]</b>. Et derrière, ce qui compte vraiment pour toi, c'est <b>[ses mots]</b>. » (à l'oral uniquement, rien n'est écrit sur l'écran)<br>
+  C'est pour ça que ce que je fais, ce n'est pas juste une transformation physique. Le physique, c'est la porte d'entrée. Ce que les gens viennent chercher en vrai, c'est ce que ça change dans leur vie. C'est bien ça, ton objectif ? »<br>
+  <i>(Attends son oui.)</i> → « Alors avant de te dire comment on y va, je veux te montrer pourquoi tu n'y es pas déjà. »</aside>
+</div>
+</section>
+
+<!-- 02 · POURQUOI TU BLOQUES -->
+<section class="slide" id="s2">
+<div class="wrap">
+  <span class="eyebrow">02 · Pourquoi tu bloques</span>
+  <h2>Tu as déjà essayé. Une pièce du puzzle à chaque fois.</h2>
+  <div class="tried">
+    <div class="card"><span class="x">01</span><h3>Des conseils à droite à gauche</h3><p>Chacun dit l'inverse du précédent.</p></div>
+    <div class="card"><span class="x">02</span><h3>Un protocole trouvé sur internet</h3><p>Fait pour quelqu'un d'autre que toi.</p></div>
+    <div class="card"><span class="x">03</span><h3>Un coach classique</h3><p>Un programme, mais pas la vue d'ensemble.</p></div>
+    <div class="card"><span class="x">04</span><h3>Un suivi médical</h3><p>Ta santé, oui. Ta performance, rarement.</p></div>
+  </div>
+  <p class="big-line">Tu ne manques pas d'effort. <span class="gold">Il te manque un système construit pour toi.</span></p>
+  <aside class="notes"><b>Script (≈ 1 min)</b><br>
+  « Ce que je vois chez quasiment tous ceux qui arrivent : ils ont essayé. Des conseils à droite à gauche, un protocole trouvé sur internet, un coach classique, parfois un suivi médical. Et à chaque fois, c'est une pièce du puzzle, jamais le puzzle entier. Et c'est fait pour quelqu'un d'autre.<br>
+  Toi, tu me l'as dit : <b>[son vécu : ex. le produit sans résultat, il reprend puis décroche]</b>. Ce n'est pas un problème de motivation. C'est qu'il n'y a jamais eu de système construit pour toi. »<br>
+  → « Et c'est exactement ce que je fais. »</aside>
+</div>
+</section>
+
+<!-- 03 · LA MÉTHODE -->
+<section class="slide" id="s3">
+<div class="wrap">
+  <span class="eyebrow">03 · La méthode</span>
+  <h2>Un système construit sur toi. <span class="gold">Tous les piliers, au même endroit.</span></h2>
+  <div class="pillars">
+    <div class="card"><h3>Entraînement</h3></div>
+    <div class="card"><h3>Nutrition</h3></div>
+    <div class="card"><h3>Récupération et sommeil</h3></div>
+    <div class="card"><h3>Supplémentation</h3></div>
+    <div class="card mol"><h3>Biohacking et protocole</h3></div>
+  </div>
+  <div class="data"><b>Piloté par tes chiffres</b><span>Poids · mensurations · photos · charges · sommeil · énergie · bilans sanguins</span></div>
+  <p class="big-line">On adapte le système à ta vie. <span class="gold">Pas l'inverse.</span></p>
+  <aside class="notes"><b>Script (≈ 1 min 30)</b><br>
+  « Ce que je mets en place, c'est un système. On part de toi : ta physiologie, tes mensurations, ton bilan sanguin, ton emploi du temps, tes contraintes.<br>
+  Et on travaille tous les piliers qui font le résultat : l'entraînement, la nutrition, la récup et le sommeil, la supplémentation, et le biohacking avec le protocole quand c'est pertinent pour toi. Le protocole, c'est une pièce du système. Pas le système.<br>
+  La règle : on adapte le système à ta vie, pas l'inverse. Tu gagnes du temps pour arriver au résultat, et du temps dans ton quotidien.<br>
+  Et tout est piloté par tes chiffres. On ne devine pas : on mesure, et on ajuste. »<br>
+  → « Concrètement, comment ça se passe, semaine après semaine ? »</aside>
+</div>
+</section>
+
+<!-- 04 · TA SEMAINE -->
+<section class="slide" id="s4">
+<div class="wrap">
+  <span class="eyebrow">04 · Le suivi</span>
+  <h2>Concrètement, avec moi, ça se passe comme ça.</h2>
+  <div class="week">
+    <div class="row"><span class="when">Au démarrage</span><div><h3>Questionnaire détaillé, puis visio d'onboarding</h3><p>On fixe ton objectif chiffré et daté. Je construis ta stratégie et tes plans, livrés dans ton espace.</p></div></div>
+    <div class="row"><span class="when">Chaque semaine</span><div><h3>Ton bilan, mon retour écrit, les ajustements</h3><p>Depuis ton téléphone. Tes plans évoluent avec tes résultats.</p></div></div>
+    <div class="row"><span class="when">Tous les jours</span><div><h3>WhatsApp direct avec moi, 7 j/7</h3><p>Une question, un blocage : réponse en général dans la journée.</p></div></div>
+    <div class="row"><span class="when">Dès que c'est utile</span><div><h3>Visios illimitées</h3><p>Lecture de tes bilans sanguins, changement de phase, blocage.</p></div></div>
+    <div class="row"><span class="when">Tout le temps</span><div><h3>Ton espace privé</h3><p>Ta stratégie, tes plans, ton tracker, ton protocole toujours à jour.</p></div></div>
+  </div>
+  <aside class="notes"><b>Script (≈ 1 min)</b><br>
+  « Au démarrage, tu remplis un questionnaire très détaillé, puis on fait une visio d'onboarding : on fixe ton objectif chiffré et daté, et je construis ta stratégie et tes plans.<br>
+  Ensuite, chaque semaine, tu m'envoies ton bilan depuis ton téléphone. Je te réponds par écrit, et j'ajuste.<br>
+  Entre deux, tu as accès à moi directement sur WhatsApp, 7 jours sur 7. Je réponds en général dans la journée.<br>
+  Dès qu'une visio est utile (un bilan sanguin, un changement de phase, un blocage), on la fait. Sans limite.<br>
+  Et tout est rangé dans ton espace : ta stratégie, tes plans, ton tracker, ton protocole à jour. »<br>
+  → « Maintenant, pourquoi moi et pas un autre coach ? »</aside>
+</div>
+</section>
+
+<!-- 05 · POURQUOI MOI -->
+<section class="slide" id="s5">
+<div class="wrap">
+  <span class="eyebrow">05 · Pourquoi c'est différent</span>
+  <h2>Une solution complète, <span class="gold">pour des gens qui ont une vraie vie.</span></h2>
+  <div class="vs">
+    <div class="card"><span class="num">Le coach classique</span><h3>L'entraînement et la nutrition</h3><p>Sans le biohacking ni la lecture de tes bilans.</p></div>
+    <div class="card"><span class="num">Le coach produit</span><h3>Le protocole</h3><p>Pensé pour le bodybuilding, pas pour ta vie.</p></div>
+    <div class="card me"><span class="num">PG Protocol</span><h3>Tous les piliers + l'expertise biohacking</h3><p>Pour des entrepreneurs, des cadres, des pères de famille. Rien n'est laissé au hasard.</p></div>
+  </div>
+  <div class="grid two" style="margin-top:1rem">
+    <div class="card"><span class="who" style="font-family:var(--display);font-weight:600">Edgar · 36 ans</span><p>Infirmier et investisseur, deux boulots, papa.</p><span class="big" style="font-family:var(--display);font-weight:600;font-size:1.3rem;color:var(--gold-hi);display:block;margin:.4rem 0">−12 kg, muscle gardé · Hyrox 1h15 → 1h09</span></div>
+    <div class="card"><span class="who" style="font-family:var(--display);font-weight:600">Jean-François · 51 ans</span><p>Deux tailles en moins, force doublée.</p><span class="big" style="font-family:var(--display);font-weight:600;font-size:1.3rem;color:var(--gold-hi);display:block;margin:.4rem 0">88 → 80 kg · « une fatigue qui a disparu »</span></div>
+  </div>
+  <p class="muted" style="margin:1.4rem 0 0">Ce que tu sens en premier, souvent avant la balance :</p>
+  <div class="signals"><span class="chip on">Énergie</span><span class="chip on">Sommeil</span><span class="chip on">Récupération</span><span class="chip on">Humeur</span><span class="chip">Le miroir</span><span class="chip">La balance</span></div>
+  <aside class="notes"><b>Script (≈ 1 min 30)</b><br>
+  « Il y a les coachs classiques : entraînement, nutrition, mais pas le biohacking. Il y a les coachs produits et les préparateurs : eux, c'est le bodybuilding.<br>
+  Moi, j'accompagne des gens de tous les jours : des entrepreneurs, des cadres, des gens avec une vie de famille et peu de temps. Je travaille tous les aspects de la transformation, avec une vraie expertise du biohacking. Avec moi, rien n'est laissé au hasard.<br>
+  Deux exemples. Edgar, 36 ans, infirmier et investisseur, deux boulots, papa : moins 12 kilos en gardant son muscle, et son Hyrox de 1h15 à 1h09. Jean-François, 51 ans : de 88 à 80 kilos, deux tailles en moins, et il te dirait lui-même que sa fatigue a disparu.<br>
+  Et ce que mes clients sentent en premier, souvent avant la balance : l'énergie, le sommeil, la récup, l'humeur. »<br>
+  → « Et comme je travaille au résultat, je m'engage dessus. »</aside>
+</div>
+</section>
+
+<!-- 06 · GARANTIE + RÉCAP -->
+<section class="slide" id="s6">
+<div class="wrap">
+  <span class="eyebrow">06 · Mon engagement</span>
+  <div class="guarantee">
+    <h2>Je t'accompagne jusqu'au résultat.</h2>
+    <p>Ton objectif, écrit dans ton contrat :</p>
+    <p class="obj">l'objectif chiffré et daté qu'on vient de fixer ensemble</p>
+    <p>S'il n'est pas atteint à la fin de ton accompagnement, je continue à t'accompagner sans surcoût jusqu'à ce qu'il le soit.</p>
+    <p class="muted" style="margin:0">Ta part : bilans de la semaine envoyés, plan appliqué, bilans sanguins faits. Modalités dans ton contrat.</p>
+  </div>
+  <p class="muted" style="margin:2rem 0 0">Tout ce que tu as :</p>
+  <div class="recap">
+    <span class="chip on">16+ documents construits pour toi</span><span class="chip on">Stratégie et plans sur mesure</span><span class="chip on">Bilan chaque semaine + ajustements</span><span class="chip on">WhatsApp 7 j/7</span><span class="chip on">Visios illimitées dès que c'est utile</span><span class="chip">Espace privé, tracker, protocole à jour</span><span class="chip">Près de 50 fiches + près de 200 fiches molécules</span><span class="chip">Accès à vie</span><span class="chip">Plan d'autonomie à la fin</span>
+  </div>
+  <div class="valstack">
+    <p class="muted" style="margin:2rem 0 .6rem">Ce que représente ce travail, élément par élément :</p>
+    <table>
+      <tr class="grp"><td colspan="2">Fait pour toi</td></tr>
+      <tr><td>Analyse complète de ton dossier de départ (questionnaire, photos, bilans, historique)</td><td>2 500 €</td></tr>
+      <tr><td>Visio d'onboarding + stratégie écrite sur les 5 piliers</td><td>5 000 €</td></tr>
+      <tr><td>6 plans sur mesure, mis à jour à chaque étape (entraînement, nutrition, repas et courses, récupération, supplémentation, restaurant et voyages)</td><td>6 000 €</td></tr>
+      <tr><td>Arbitrage biohacking : ce qui a sa place ou non dans ta stratégie, quand, et quand on arrête</td><td>6 000 €</td></tr>
+      <tr class="grp"><td colspan="2">Avec moi, chaque semaine</td></tr>
+      <tr><td>Ton bilan chaque semaine, lu par moi, retour écrit et ajustements</td><td>6 500 €</td></tr>
+      <tr><td>WhatsApp direct avec moi 7 j/7, réponse en général dans la journée</td><td>9 000 €</td></tr>
+      <tr><td>Visios illimitées, dès que c'est utile</td><td>3 500 €</td></tr>
+      <tr><td>Lecture de chacun de tes bilans sanguins</td><td>2 400 €</td></tr>
+      <tr><td>Compte rendu écrit après chaque visio</td><td>1 200 €</td></tr>
+      <tr><td>Garantie : je continue sans surcoût si ton objectif n'est pas atteint</td><td>3 000 €</td></tr>
+      <tr class="grp"><td colspan="2">Tes outils, à vie</td></tr>
+      <tr><td>Sortie accompagnée + plan d'autonomie écrit</td><td>2 000 €</td></tr>
+      <tr><td>Espace personnel à vie + ton protocole toujours à jour</td><td>1 500 €</td></tr>
+      <tr><td>Tracker PG (journal en 30 secondes, mesures, graphiques)</td><td>600 €</td></tr>
+      <tr><td>Bibliothèque PG, près de 50 fiches</td><td>1 000 €</td></tr>
+      <tr><td>Checklist bilan sanguin + liste pour ton médecin</td><td>Inclus</td></tr>
+      <tr><td>Molécules décodées, près de 200 fiches</td><td>Inclus</td></tr>
+      <tr class="tot"><td>Valeur estimée du travail sur ton dossier</td><td>50 200 €</td></tr>
+    </table>
+    <p class="muted" style="margin:.6rem 0 0;font-size:.85rem">Valeurs estimées, ces éléments ne sont pas vendus séparément. Aucun produit n'est vendu : tu paies la stratégie, le suivi et la sécurité.</p>
+  </div>
+  <aside class="notes"><b>Script (≈ 1 min)</b><br>
+  « On écrit ton objectif dans ton contrat : <b>[Y, date]</b>. Si à la fin de l'accompagnement on n'y est pas, alors que tu as fait ta part (tes bilans envoyés, le plan appliqué, tes bilans sanguins faits), je continue à t'accompagner sans surcoût jusqu'à ce qu'on y soit.<br>
+  Je te montre ce que ça représente, élément par élément [faire défiler le tableau] : plus de 50 000 € de travail sur ton dossier. Et je le redis clairement : aucun produit n'est vendu, tu paies la stratégie, le suivi et la sécurité.<br>Pour résumer, tu as : une stratégie et des plans faits pour toi, un bilan chaque semaine avec mes ajustements, WhatsApp avec moi 7 jours sur 7, des visios dès que c'est utile, ton espace avec tout dedans, à vie, et un plan d'autonomie à la fin pour garder tes résultats. »<br>
+  <b>Puis 2 questions, et tu attends les réponses :</b><br>
+  « Est-ce que tu vois comment ça t'amène à <b>[Y]</b> ? » → « Tu veux que je te montre l'investissement ? »</aside>
+</div>
+</section>
+
+<!-- 07 · INVESTISSEMENT -->
+<section class="slide" id="s7">
+<div class="wrap">
+  <span class="eyebrow">07 · Ton investissement</span>
+  <h2>L'accompagnement PG Protocol · 6 mois</h2>
+  <div class="fitpair">
+    <div><h3>C'est pour toi si</h3><ul class="fy">
+      <li>tu veux un résultat visible et durable, piloté par tes bilans&#8239;;</li>
+      <li>tu es prêt à suivre le protocole et à faire tes check-ins chaque semaine&#8239;;</li>
+      <li>tu veux quelqu'un qui lit tes chiffres et ajuste, pas un programme générique.</li></ul></div>
+    <div><h3>Ce n'est pas pour toi si</h3><ul class="fn">
+      <li>tu cherches une solution miracle ou un programme à petit prix&#8239;;</li>
+      <li>tu ne veux pas faire de bilan sanguin&#8239;;</li>
+      <li>tu n'es pas prêt à t'engager 6 mois.</li></ul></div>
+  </div>
+  <div id="reveal"><button class="reveal-btn" type="button" onclick="document.body.classList.add('show-price')">Voir l'investissement</button></div>
+    <div id="prix">
+      <div class="price main tier">
+        <span class="eyebrow">L'accompagnement complet · 6 mois</span>
+        <span class="amount">5 000 € <small>en une fois</small></span>
+        <p class="muted" style="margin:.3rem 0 0">L'équivalent de plus de 50 000 € de travail sur ton dossier.</p>
+        <ul><li>Suivi complet, ajustements à chaque étape, visios dès que c'est utile</li><li>Garantie : je t'accompagne jusqu'à ton objectif écrit au contrat</li><li>Espace client, tracker et ressources à vie</li></ul>
+        <a class="pay" href="https://buy.stripe.com/aFa8wQ89c2kN2U40nVgYU2q" target="_blank" rel="noopener">Je démarre · 5 000 €</a>
+      </div>
+
+      <div class="price tier hidden" id="t2">
+        <span class="eyebrow">Le même accompagnement, en plusieurs fois</span>
+        <span class="amount">2 × 2 500 € <small>réglés aujourd'hui</small></span>
+        <ul><li>Avec Klarna : environ 1 666,67 € aujourd'hui, à J+30 et à J+60 (si tu es éligible au moment du paiement)</li><li><b>Total : 5 000 €</b></li></ul>
+        <a class="pay" href="https://buy.stripe.com/3cIcN6exA7F7amwgmTgYU2A" target="_blank" rel="noopener">Je démarre · 2 500 € (×2)</a>
+      </div>
+
+      <div class="price tier hidden" id="t3">
+        <span class="eyebrow">Le même accompagnement, sur 6 mois</span>
+        <span class="amount">2 × 3 000 € <small>1re partie au démarrage, 2e partie à mi-parcours (3 mois)</small></span>
+        <ul><li>Avec Klarna : environ 1 000 € par mois pendant 6 mois (si tu es éligible)</li><li><b>Total : 6 000 €</b></li></ul>
+        <a class="pay" href="https://buy.stripe.com/14A8wQ6146B3bqA6MjgYU2r" target="_blank" rel="noopener">Je démarre · 1re partie 3 000 €</a>
+      </div>
+
+
+      <div class="after">
+        <span class="eyebrow">Ce qui se passe juste après</span>
+        <ol class="steps" style="margin-top:1rem">
+          <li><div><h3>Paiement sécurisé par carte</h3><p>Tu reçois ton reçu tout de suite.</p></div></li>
+          <li><div><h3>Ton questionnaire d'onboarding</h3><p>Il s'ouvre directement après le paiement.</p></div></li>
+          <li><div><h3>Ton espace client sous 24 h</h3><p>Puis tu réserves ta visio d'onboarding.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes"><b>Script</b><br>
+  « L'accompagnement complet, c'est 5 000 €. » <b>Puis silence.</b> C'est lui qui parle en premier.<br>
+  · Options cachées, rien à l'écran : touche <b>2</b> = 2 × 2 500 € Klarna (payés maintenant) · <b>3</b> = 2 × 3 000 € (dernier recours).<br>
+  · <b>Ordre : 1 fois → touche 2 → touche 3. Jamais de calcul en direct.</b><br>
+  · <b>Acompte : seulement avec la date et le moyen de règlement du solde fixés pendant l'appel.</b><br>
+  · Audit retiré de cette page (28/11) : s'il faut le repli après un non clair, envoie le lien Stripe Audit sur WhatsApp.<br>
+  · « Devis / contrat / virement » → « Tu auras ton contrat et ta facture. Je t'envoie le RIB maintenant, tu programmes le virement pendant qu'on est ensemble, et je t'envoie le contrat dans l'heure. »<br>
+  · « Je pense que oui » → « Sur 10, tu en es où pour démarrer ? Qu'est-ce qui manque pour être à 10 ? »<br>
+  · Plus d'Essentiel (gamme à 3 offres depuis le 27/11).</aside>
+</div>
+</section>
+
+<div class="foot"><div class="wrap">Pierre Gourdon · PG Protocol. Accompagnement réservé aux adultes (18 ans et plus). Je ne suis pas médecin : ton médecin reste ton premier interlocuteur pour ta santé.</div></div>
+<div class="hint">← → écrans · P = investissement · N = notes</div>
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('notes') === '1') document.body.classList.add('show-notes');
+  document.querySelectorAll('.more').forEach(function (b) {
+    b.addEventListener('click', function () { var t = document.getElementById(b.dataset.show); t.classList.remove('hidden'); b.style.display = 'none'; t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  });
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots = document.querySelector('.dots');
+  slides.forEach(function (s) { var a = document.createElement('a'); a.href = '#' + s.id; a.setAttribute('aria-label', s.id); dots.appendChild(a); });
+  var dotEls = dots.querySelectorAll('a');
+  function current() {
+    var mid = window.innerHeight / 2, idx = 0;
+    slides.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) idx = i; });
+    return idx;
+  }
+  function paint() { var i = current(); dotEls.forEach(function (d, j) { d.classList.toggle('on', i === j); }); }
+  window.addEventListener('scroll', paint, { passive: true }); paint();
+  function go(d) { var i = Math.max(0, Math.min(slides.length - 1, current() + d)); slides[i].scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'p' || e.key === 'P') document.body.classList.toggle('show-price');
+    else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('show-notes');
+    else if (e.key === '2' || e.key === '3') { document.body.classList.add('show-price'); var t = document.getElementById('t' + e.key); if (t) { t.classList.remove('hidden'); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+  });
+})();
+</script>
+<script src="/v2/assets/ambre.js" defer></script>
+</body>
+</html>

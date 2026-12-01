@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var o=(new URLSearchParams(location.search).get("offre")||"").toLowerCase();if(!o){try{o=localStorage.getItem("pg_offre")||""}catch(e){}}if(o==="audit")document.documentElement.setAttribute("data-theme","audit")}catch(e){}</script>
+<title>Questionnaire reçu · PG Protocol</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root { --bg:#0E0D0B; --surface:#17140F; --line:#2A251C; --fg:#EFE8DC; --muted:#A0978A; --gold:#C9A45C; color-scheme: dark; }
+* { box-sizing: border-box; } html, body { margin: 0; }
+body { background: radial-gradient(ellipse 70% 45% at 72% 0%, rgba(214,150,62,.17), transparent 70%) no-repeat, var(--bg); color: var(--fg); font-family: "Instrument Sans","Helvetica Neue",Arial,sans-serif; font-size: 1.0625rem; line-height: 1.65; }
+.wrap { max-width: 38rem; margin: 0 auto; padding: clamp(3rem,9vw,6rem) max(16px, env(safe-area-inset-right,0px)) 4rem max(16px, env(safe-area-inset-left,0px)); }
+.eyebrow { font-family: "IBM Plex Mono",monospace; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 1rem; }
+h1 { font-family: "Archivo",Arial,sans-serif; font-weight: 600; letter-spacing: -.025em; line-height: 1.05; font-size: clamp(2.2rem,7vw,3.4rem); margin: 0 0 1.2rem; }
+h1 span { color: var(--gold); }
+ul { padding-left: 1.2rem; color: var(--muted); } li { margin-bottom: .5rem; }
+.muted { color: var(--muted); font-size: .9rem; margin-top: 2.5rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem 1.4rem 1.6rem; margin: 1.8rem 0 1.4rem; }
+.card h2 { font-family: "Archivo",Arial,sans-serif; font-weight: 600; letter-spacing: -.015em; font-size: 1.35rem; margin: 0 0 .5rem; }
+.card p { margin: 0 0 .4rem; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: .5rem; background: var(--gold); color: #0B0B0B; text-decoration: none; font-weight: 600; padding: 1rem 1.4rem; border-radius: 999px; margin-top: .8rem; }
+.btn:hover { background: #D6B575; } .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Audit : charte inversée (même que la page de vente /audit/) */
+:root[data-theme="audit"] { --bg:#EFE8DC; --surface:#FBF8F2; --line:#D6CBB7; --fg:#0E0D0B; --muted:#4F473B; --gold:#7A5A1C; --gold-hi:#6A4E16; color-scheme: light; }
+:root[data-theme="audit"] body { background: radial-gradient(ellipse 70% 40% at 78% 0%, rgba(201,164,92,.28), transparent 70%) no-repeat, var(--bg); }
+:root[data-theme="audit"] .btn { background:#C9A45C; color:#0B0B0B; }
+:root[data-theme="audit"] .btn:hover { background:#D6B575; }
+:root[data-theme="audit"] .steps li.now { box-shadow: 0 24px 60px -36px rgba(122,90,28,.5); }
+</style>
+<link rel="stylesheet" href="/v2/assets/ambre.css">
+</head>
+<body>
+<main class="wrap">
+  <span class="eyebrow">Questionnaire reçu</span>
+  <h1>Merci. <span>Je prends le relais.</span></h1>
+  <p>J'ai bien reçu ton dossier. Je le reprends en détail avant qu'on se parle.</p>
+  <section class="card">
+    <span class="eyebrow">Étape suivante</span>
+    <h2>Réserve ta visio d'onboarding</h2>
+    <p>45 minutes en Google Meet pour approfondir ton dossier, avant de construire ta stratégie.</p>
+    <p>Les créneaux s'ouvrent 48 h à l'avance : réserve maintenant, ta stratégie arrive plus vite.</p>
+    <a class="btn" id="bookBtn" href="https://calendly.com/pgsarms/onboarding-client-pg-protocol" target="_blank" rel="noopener">Je réserve ma visio →</a>
+  </section>
+  <ul>
+    <li>Ton accès à ton espace PG Protocol arrive par e-mail (invitation Notion) : regarde aussi tes spams.</li>
+    <li>Il manque une analyse, une mesure ou une photo ? Envoie-la quand tu l'as, sur WhatsApp.</li>
+    <li>Le lien Google Meet de ta visio arrive par e-mail dès que tu as réservé.</li>
+  </ul>
+  <p class="muted">Urgence santé : 15 ou 112. Pierre Gourdon n'est pas médecin.</p>
+</main>
+<script>try{var q=new URLSearchParams(location.search),e=q.get("email")||"",n=q.get("name")||"",u=new URL(document.getElementById("bookBtn").href);if(e&&e.indexOf("@")>0)u.searchParams.set("email",e);if(n&&n.indexOf("@")<0)u.searchParams.set("name",n);document.getElementById("bookBtn").href=u.toString()}catch(err){}</script>
+<script src="/v2/assets/ambre.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="fr" data-noreveal>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'accompagnement · PG Protocol</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0E0D0B; --surface: #17140F; --surface2: #1D1913; --line: #2A251C;
+  --fg: #EFE8DC; --muted: #A0978A; --gold: #C9A45C; --gold-hi: #E2C285; --on-gold: #0B0B0B;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: radial-gradient(ellipse 70% 45% at 72% 0%, rgba(214,150,62,.17), transparent 70%) no-repeat,
+              radial-gradient(ellipse 60% 40% at 15% 100%, rgba(214,150,62,.07), transparent 70%) no-repeat, var(--bg);
+  color: var(--fg); font-family: var(--body); font-size: 1.125rem; line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 60rem; margin: 0 auto; padding: 0 max(16px, 4vw); }
+section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+.eyebrow { font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; line-height: 1.12; margin: .4rem 0 1rem; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
+h3 { font-size: 1.2rem; margin: 0 0 .35rem; }
+p { margin: 0 0 1rem; }
+.muted { color: var(--muted); }
+.gold { color: var(--gold-hi); }
+
+/* Haut */
+.top { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; font-family: var(--mono); font-size: .8rem; color: var(--muted); letter-spacing: .08em; }
+.hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; padding: 3rem 0 4.5rem; }
+.hero img { width: 100%; border-radius: 22px; box-shadow: 0 30px 80px rgba(214,150,62,.18); }
+.lead { font-size: 1.25rem; color: #D9D0C2; }
+
+/* Objectif remplissable */
+.goal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+.goal > div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; }
+.goal label { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
+.goal input { width: 100%; background: transparent; border: 0; border-bottom: 1px dashed var(--line); color: var(--fg); font-family: var(--display); font-size: 1.5rem; font-weight: 600; padding: .1rem 0; outline: none; }
+.goal input:focus { border-bottom-color: var(--gold); }
+.goal input::placeholder { color: #5E564A; }
+.goal > div.target { border-color: var(--gold); }
+
+/* Cartes */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.grid.two { grid-template-columns: repeat(2, 1fr); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; }
+.card p { color: var(--muted); margin: 0; font-size: 1rem; }
+.num { font-family: var(--mono); color: var(--gold); font-size: .85rem; display: block; margin-bottom: .6rem; }
+
+/* Étapes */
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: .8rem; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.2rem; }
+.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); color: var(--gold); font-size: 1.1rem; padding-top: .1rem; }
+.steps p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+/* Preuves */
+.proof .card .who { font-family: var(--display); font-weight: 600; font-size: 1.15rem; }
+.proof .card .tag { color: var(--muted); font-size: .9rem; display: block; margin-bottom: .9rem; }
+.proof .big { font-family: var(--display); font-weight: 600; font-size: 1.35rem; color: var(--gold-hi); display: block; margin: .2rem 0; }
+.proof blockquote { margin: .9rem 0 0; padding-left: .9rem; border-left: 1px solid var(--gold); color: #D9D0C2; font-size: .98rem; }
+
+/* Garantie */
+.guarantee { background: linear-gradient(180deg, rgba(201,164,92,.12), rgba(201,164,92,.03)); border: 1px solid var(--gold); border-radius: 22px; padding: 2.2rem; }
+.guarantee .obj { font-family: var(--display); font-size: 1.6rem; font-weight: 600; color: var(--gold-hi); }
+
+/* Investissement */
+#prix { display: none; }
+body.show-price #prix { display: block; }
+body.show-price #reveal { display: none; }
+.reveal-btn { display: inline-block; background: var(--gold); color: var(--on-gold); border: 0; border-radius: 999px; padding: 1rem 1.8rem; font-family: var(--body); font-weight: 600; font-size: 1.05rem; cursor: pointer; }
+.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+.price { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.8rem; }
+.price.main { border-color: var(--gold); background: var(--surface2); }
+.price .amount { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 5vw, 3.2rem); letter-spacing: -.02em; display: block; margin: .3rem 0; }
+.price .amount small { display: block; font-size: 1rem; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-top: .2rem; }
+.price ul { margin: 1rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .98rem; }
+.tier { margin-top: 1.2rem; }
+.tier.hidden { display: none; }
+.pay { display: inline-block; margin-top: 1.4rem; background: var(--gold); color: var(--on-gold); border-radius: 999px; padding: .95rem 1.6rem; font-weight: 600; text-decoration: none; }
+.more { display: block; margin-top: 1rem; background: none; border: 0; padding: 0; color: var(--muted); font-family: var(--body); font-size: .95rem; text-decoration: underline; cursor: pointer; }
+.note { color: var(--muted); font-size: .95rem; margin: 1rem 0 0; }
+.cmp { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .95rem; }
+.cmp th { text-align: left; color: var(--gold); font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; padding: .5rem .4rem; border-bottom: 1px solid var(--gold); }
+.cmp td { padding: .55rem .4rem; border-bottom: 1px solid var(--line); color: var(--muted); }
+.cmp td:first-child { color: var(--fg); }
+.after { margin-top: 2rem; }
+.foot { padding: 2.5rem 0 4rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+.hint { position: fixed; bottom: 12px; right: 14px; font-family: var(--mono); font-size: .7rem; color: #4A4339; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero img { max-width: 260px; }
+  .grid, .grid.two, .goal, .price-grid { grid-template-columns: 1fr; }
+  section { padding: 3rem 0; }
+}
+.proof .card .who { font-family: var(--display); font-weight: 600; font-size: 1.15rem; }
+.proof .card .tag { color: var(--muted); font-size: .9rem; display: block; margin-bottom: .9rem; }
+.proof .big { font-family: var(--display); font-weight: 600; font-size: 1.35rem; color: var(--gold-hi); display: block; margin: .2rem 0; }
+.proof blockquote { margin: .9rem 0 0; padding-left: .9rem; border-left: 1px solid var(--gold); color: #D9D0C2; font-size: .98rem; }
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:0 0 1.1rem;border:0;border-radius:12px;background:#000 center/cover no-repeat;cursor:pointer;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.65))}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+.yt-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--gold);z-index:1}
+.yt-play::before{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #0E0D0B}
+.yt-lbl{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-align:left}
+.yt-soon{display:table;margin:0 0 1rem;padding:.3rem .7rem;border:1px solid var(--gold);border-radius:999px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.proof .card .who{font-family:var(--display);font-weight:600;font-size:1.15rem}.proof .card .tag{color:var(--muted);font-size:.9rem;display:block;margin-bottom:.9rem}.proof .big{font-family:var(--display);font-weight:600;font-size:1.35rem;color:var(--gold-hi);display:block;margin:.2rem 0}.proof blockquote{margin:.9rem 0 0;padding-left:.9rem;border-left:1px solid var(--gold);color:#D9D0C2;font-size:.98rem}.pay{display:inline-block;margin-top:1rem;background:var(--gold);color:var(--on-gold);border-radius:999px;padding:.9rem 1.5rem;font-weight:600;text-decoration:none}
+
+/* résultats (page de vente) */
+.wide{ max-width: 64rem; }
+/* Résultats : fiches façon compte rendu */
+.results{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+.results{ grid-template-columns: 1fr; }
+.card header{ display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+.card h3{ font-size: 1.55rem; }
+.card .who{ font-family: var(--mono); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lab{ font-family: var(--mono); font-size: .88rem; font-variant-numeric: tabular-nums; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); padding-block: .6rem; display: grid; gap: .3rem; }
+.lab div{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .8rem; }
+.lab dt, .lab dd{ margin: 0; }
+.lab dt{ color: var(--muted); text-transform: uppercase; font-size: .76rem; letter-spacing: .06em; align-self: center; }
+.lab dd{ color: var(--fg); text-align: right; }
+.lab dd em{ font-style: normal; color: var(--gold); }
+.card.feature{ grid-column: 1 / -1; }
+.ages{ margin: 1rem 0 0; padding: .8rem 1rem; border-left: 2px solid var(--gold); font-size: 1.02rem; }
+.card.feature blockquote{ font-size: 1.2rem; }
+.quotes{ display: grid; gap: 1.6rem; margin-top: 3rem; }
+.quotes blockquote{ margin: 0; padding-left: 1.2rem; border-left: 1px solid var(--gold); }
+.quotes p{ margin: 0 0 .4rem; font-size: 1.08rem; }
+.quotes cite{ font-style: normal; font-family: var(--mono); font-size: .76rem; color: var(--muted); letter-spacing: .04em; }
+.disclaim{ font-size: .88rem; color: var(--muted); margin-top: 2.2rem; max-width: 70ch; }
+</style>
+<style>
+/* V2 · présentation en écrans */
+html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+.slide { min-height: 100vh; display: flex; align-items: center; padding: 5rem 0; border-top: 1px solid var(--line); scroll-snap-align: start; }
+.slide > .wrap { width: 100%; }
+.slide.first { border-top: 0; padding-top: 2rem; }
+.big-line { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.25; letter-spacing: -.01em; margin: 2rem 0 0; }
+.stake { margin-top: 1rem; }
+.stake input { font-size: 1.15rem; font-family: var(--body); font-weight: 500; }
+.tried { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.tried .card { position: relative; }
+.tried .card h3 { font-size: 1.05rem; }
+.tried .x { font-family: var(--mono); color: #8A6A5A; font-size: .8rem; display: block; margin-bottom: .5rem; letter-spacing: .1em; }
+.pillars { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; margin-top: 1.5rem; }
+.pillars .card { text-align: center; padding: 1.2rem .8rem; }
+.pillars .card h3 { font-size: 1rem; margin: 0; }
+.pillars .card.mol { border-color: rgba(201,164,92,.5); }
+.data { margin-top: 1rem; background: var(--surface2); border: 1px solid var(--gold); border-radius: 18px; padding: 1.1rem 1.4rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.data b { font-family: var(--display); color: var(--gold-hi); font-size: 1.15rem; }
+.data span { color: var(--muted); font-size: .98rem; }
+.week { display: grid; gap: .8rem; margin-top: 1.5rem; }
+.week .row { display: grid; grid-template-columns: 11rem 1fr; gap: 1.2rem; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.3rem; }
+.week .when { font-family: var(--mono); color: var(--gold); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
+.week h3 { margin: 0; font-size: 1.1rem; }
+.week p { margin: .2rem 0 0; color: var(--muted); font-size: 1rem; }
+.vs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.vs .card.me { border-color: var(--gold); background: var(--surface2); }
+.vs .card h3 { font-size: 1.05rem; }
+.signals { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.chip { font-family: var(--mono); font-size: .8rem; letter-spacing: .06em; border: 1px solid var(--line); border-radius: 999px; padding: .35rem .8rem; color: #D9D0C2; }
+.chip.on { border-color: var(--gold); color: var(--gold-hi); }
+.recap { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
+.notes { display: none; margin-top: 2rem; background: #11100D; border: 1px dashed #5E564A; border-radius: 14px; padding: 1.2rem 1.4rem; font-size: 1rem; color: #CFC6B8; }
+.notes b { color: var(--gold-hi); }
+body.show-notes .notes { display: block; }
+.dots { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; z-index: 5; }
+.dots a { width: 9px; height: 9px; border-radius: 50%; background: #3A332A; display: block; }
+.dots a.on { background: var(--gold); }
+@media (max-width: 900px) {
+  .tried { grid-template-columns: 1fr 1fr; }
+  .pillars { grid-template-columns: 1fr 1fr; }
+  .vs { grid-template-columns: 1fr; }
+  .week .row { grid-template-columns: 1fr; gap: .2rem; }
+  .dots { display: none; }
+  .slide { min-height: auto; }
+}
+</style>
+<link rel="stylesheet" href="/v2/assets/ambre.css">
+</head>
+<body>
+<nav class="dots" aria-label="Écrans"></nav>
+
+<!-- 01 · TON OBJECTIF -->
+<section class="slide first" id="s1">
+<div class="wrap">
+  <div class="top"><span>Pierre Gourdon · PG Protocol</span><span id="who-top"></span></div>
+  <div class="hero">
+    <div>
+      <span class="eyebrow">01 · Le PG Protocol</span>
+      <h1>De là où tu es <span class="gold">à là où tu veux être.</span></h1>
+      <div class="goal">
+        <div><label>Sur mesure</label><p style="margin:0;font-family:var(--display);font-size:1.15rem;font-weight:600">Un système construit autour de ta vie</p></div>
+        <div class="target"><label>Piloté par la data</label><p style="margin:0;font-family:var(--display);font-size:1.15rem;font-weight:600">Ajusté à chaque bilan</p></div>
+        <div><label>Suivi humain</label><p style="margin:0;font-family:var(--display);font-size:1.15rem;font-weight:600">Pierre, en direct, jusqu'au résultat</p></div>
+      </div>
+      <p class="big-line">Une transformation physique. <span class="gold">Et derrière, un changement de vie.</span></p>
+    </div>
+    <img src="/offre/img/pierre.jpg" alt="Pierre Gourdon">
+  </div>
+</div>
+</section>
+
+<!-- 02 · POURQUOI TU BLOQUES -->
+<section class="slide" id="s2">
+<div class="wrap">
+  <span class="eyebrow">02 · Pourquoi tu bloques</span>
+  <h2>Tu as déjà essayé. Une pièce du puzzle à chaque fois.</h2>
+  <div class="tried">
+    <div class="card"><span class="x">01</span><h3>Des conseils à droite à gauche</h3><p>Chacun dit l'inverse du précédent.</p></div>
+    <div class="card"><span class="x">02</span><h3>Un protocole trouvé sur internet</h3><p>Fait pour quelqu'un d'autre que toi.</p></div>
+    <div class="card"><span class="x">03</span><h3>Un coach classique</h3><p>Un programme, mais pas la vue d'ensemble.</p></div>
+    <div class="card"><span class="x">04</span><h3>Un suivi médical</h3><p>Ta santé, oui. Ta performance, rarement.</p></div>
+  </div>
+  <p class="big-line">Tu ne manques pas d'effort. <span class="gold">Il te manque un système construit pour toi.</span></p>
+</div>
+</section>
+
+<!-- 03 · LA MÉTHODE -->
+<section class="slide" id="s3">
+<div class="wrap">
+  <span class="eyebrow">03 · La méthode</span>
+  <h2>Un système construit sur toi. <span class="gold">Tous les piliers, au même endroit.</span></h2>
+  <div class="pillars">
+    <div class="card"><h3>Entraînement</h3></div>
+    <div class="card"><h3>Nutrition</h3></div>
+    <div class="card"><h3>Récupération et sommeil</h3></div>
+    <div class="card"><h3>Supplémentation</h3></div>
+    <div class="card mol"><h3>Biohacking et protocole</h3></div>
+  </div>
+  <div class="data"><b>Piloté par tes chiffres</b><span>Poids · mensurations · photos · charges · sommeil · énergie · bilans sanguins</span></div>
+  <p class="big-line">On adapte le système à ta vie. <span class="gold">Pas l'inverse.</span></p>
+</div>
+</section>
+
+<!-- 04 · TA SEMAINE -->
+<section class="slide" id="s4">
+<div class="wrap">
+  <span class="eyebrow">04 · Le suivi</span>
+  <h2>Concrètement, avec Pierre, ça se passe comme ça.</h2>
+  <div class="week">
+    <div class="row"><span class="when">Au démarrage</span><div><h3>Questionnaire détaillé, puis visio d'onboarding</h3><p>On fixe ton objectif chiffré et daté. Pierre construit ta stratégie et tes plans, livrés dans ton espace.</p></div></div>
+    <div class="row"><span class="when">Chaque semaine</span><div><h3>Ton bilan, mon retour écrit, les ajustements</h3><p>Depuis ton téléphone. Tes plans évoluent avec tes résultats.</p></div></div>
+    <div class="row"><span class="when">Tous les jours</span><div><h3>WhatsApp direct avec Pierre, 7 j/7</h3><p>Une question, un blocage : réponse en général dans la journée.</p></div></div>
+    <div class="row"><span class="when">Dès que c'est utile</span><div><h3>Visios illimitées</h3><p>Lecture de tes bilans sanguins, changement de phase, blocage.</p></div></div>
+    <div class="row"><span class="when">Tout le temps</span><div><h3>Ton espace privé</h3><p>Ta stratégie, tes plans, ton tracker, ton protocole toujours à jour.</p></div></div>
+  </div>
+</div>
+</section>
+
+<!-- 05 · POURQUOI MOI -->
+<section class="slide" id="s5">
+<div class="wrap">
+  <span class="eyebrow">05 · Pourquoi c'est différent</span>
+  <h2>Une solution complète, <span class="gold">pour des gens qui ont une vraie vie.</span></h2>
+  <div class="vs">
+    <div class="card"><span class="num">Le coach classique</span><h3>L'entraînement et la nutrition</h3><p>Sans le biohacking ni la lecture de tes bilans.</p></div>
+    <div class="card"><span class="num">Le coach produit</span><h3>Le protocole</h3><p>Pensé pour le bodybuilding, pas pour ta vie.</p></div>
+    <div class="card me"><span class="num">PG Protocol</span><h3>Tous les piliers + l'expertise biohacking</h3><p>Pour des entrepreneurs, des cadres, des pères de famille. Rien n'est laissé au hasard.</p></div>
+  </div>
+  <div class="grid two" style="margin-top:1rem">
+    <div class="card"><span class="who" style="font-family:var(--display);font-weight:600">Edgar · 36 ans</span><p>Infirmier et investisseur, deux boulots, papa.</p><span class="big" style="font-family:var(--display);font-weight:600;font-size:1.3rem;color:var(--gold-hi);display:block;margin:.4rem 0">−12 kg, muscle gardé · Hyrox 1h15 → 1h09</span></div>
+    <div class="card"><span class="who" style="font-family:var(--display);font-weight:600">Jean-François · 51 ans</span><p>Deux tailles en moins, force doublée.</p><span class="big" style="font-family:var(--display);font-weight:600;font-size:1.3rem;color:var(--gold-hi);display:block;margin:.4rem 0">88 → 80 kg · « une fatigue qui a disparu »</span></div>
+  </div>
+  <p class="muted" style="margin:1.4rem 0 0">Ce que tu sens en premier, souvent avant la balance :</p>
+  <div class="signals"><span class="chip on">Énergie</span><span class="chip on">Sommeil</span><span class="chip on">Récupération</span><span class="chip on">Humeur</span><span class="chip">Le miroir</span><span class="chip">La balance</span></div>
+</div>
+</section>
+
+<!-- 05b · TÉMOIGNAGES -->
+<section class="slide" id="s5b">
+  <div class="wrap wide">
+    <span class="eyebrow">06 · Ils l'ont fait</span>
+    <h2>Leurs chiffres. Leurs mots.</h2>
+    <p class="muted">Pesées et performances relevées pendant le suivi. Citations reprises mot pour mot des appels et des messages.</p>
+    <p class="ages">Nos clients ont de 21 à 51 ans : étudiants, salariés, sportifs, entrepreneurs. Ce qui compte, c'est ton point de départ, pas ton âge.</p>
+
+    <div class="results">
+      <article class="card feature">
+        <header><h3>Kevin</h3><span class="who">35 ans · frigoriste</span></header>
+        <button class="yt" type="button" data-yt="K8AqpLDQbZk" aria-label="Lire le témoignage vidéo de Kevin" style="background-image:url('https://i.ytimg.com/vi/K8AqpLDQbZk/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage vidéo</span></button>
+        <dl class="lab">
+          <div><dt>Poids</dt><dd><em>+10 kg</em></dd></div>
+          <div><dt>Développé couché</dt><dd>80 kg → <em>90 kg</em></dd></div>
+          <div><dt>Durée</dt><dd>environ 6 mois</dd></div>
+        </dl>
+        <blockquote>J'oscillais entre 68 kg et le maximum que j'avais atteint, c'était 72. Et les gens me disaient t'es quelqu'un de mince, de maigre. Là, depuis les bientôt 6 mois qu'on a collaboré, j'ai pris 10 kilos, mais 10 kilos de muscles quasiment.</blockquote>
+        <blockquote>J'en ai vraiment pour mon argent. Ils m'ont pas vendu du rêve. C'était tellement bien organisé, tellement bien structuré.</blockquote>
+      </article>
+
+      <article class="card">
+        <header><h3>Gary</h3><span class="who">31 ans · entrepreneur</span></header>
+        <button class="yt" type="button" data-yt="pVwwktBHAAw" aria-label="Lire le témoignage vidéo de Gary" style="background-image:url('https://i.ytimg.com/vi/pVwwktBHAAw/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage vidéo</span></button>
+        <dl class="lab">
+          <div><dt>Poids</dt><dd>73,5 kg → <em>78,6 kg</em></dd></div>
+          <div><dt>Développé couché</dt><dd>60 kg → <em>100 kg</em></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <header><h3>Edgar</h3><span class="who">36 ans · Hyrox</span></header>
+        <button class="yt" type="button" data-yt="6SNguWBrQ0Y" aria-label="Lire le témoignage vidéo d'Edgar" style="background-image:url('https://i.ytimg.com/vi/6SNguWBrQ0Y/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage vidéo</span></button>
+        <dl class="lab">
+          <div><dt>Poids</dt><dd><em>−12 kg</em>, muscle préservé</dd></div>
+          <div><dt>Temps Hyrox</dt><dd>1h15 → <em>1h09</em></dd></div>
+          <div><dt>Durée</dt><dd>3 mois</dd></div>
+        </dl>
+        <blockquote>J'ai quand même pas mal séché. J'ai gardé de la masse musculaire et perdu pas mal de gras. Je suis vraiment mieux physiquement, je me sens vraiment bien.</blockquote>
+      </article>
+
+      <article class="card">
+        <header><h3>Jean-François</h3><span class="who">51 ans</span></header>
+        <button class="yt" type="button" data-yt="Wde0vIMTZ4A" aria-label="Lire le témoignage vidéo de Jean-François" style="background-image:url('https://i.ytimg.com/vi/Wde0vIMTZ4A/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage vidéo</span></button>
+        <button class="yt" type="button" data-yt="d7djbxG919Y" aria-label="Lire la nouvelle vidéo de Jean-François" style="background-image:url('https://i.ytimg.com/vi/d7djbxG919Y/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Sa transformation à 51 ans</span></button>
+        <dl class="lab">
+          <div><dt>Poids</dt><dd>88 kg → <em>80 kg</em></dd></div>
+          <div><dt>Élévations latérales</dt><dd>10-12 kg → <em>18 kg</em></dd></div>
+          <div><dt>Tour de taille</dt><dd><em>2 tailles</em> en moins</dd></div>
+        </dl>
+        <blockquote>Un bien-être comme j'avais rarement connu. Une fatigue qui a disparu. Et une force doublée.</blockquote>
+        <blockquote>Est-ce qu'il y aura les mêmes résultats que quelqu'un de 20 ans ? J'en sais rien, mais c'est pas ça qu'il faut voir. Pour moi, c'est pas une question d'âge.</blockquote>
+      </article>
+
+      <article class="card">
+        <header><h3>Jonathan</h3><span class="who">Entrepreneur</span></header>
+        <button class="yt" type="button" data-yt="SIWLD5gcavw" aria-label="Lire le témoignage vidéo de Jonathan" style="background-image:url('https://i.ytimg.com/vi/SIWLD5gcavw/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage vidéo</span></button>
+        <dl class="lab">
+          <div><dt>Poids</dt><dd>77,5 kg → <em>71,5 kg</em></dd></div>
+          <div><dt>Durée</dt><dd>environ 2 mois</dd></div>
+        </dl>
+        <blockquote>Moi je suis quelqu'un de très méfiant, et en plus là on joue avec la santé. J'ai beaucoup cherché et je suis revenu à un constat simple : c'était toi le plus expérimenté sur le sujet.</blockquote>
+        <blockquote>Aujourd'hui je porte des t-shirts juste parce que je me sens mieux dans mon corps.</blockquote>
+      </article>
+
+      <article class="card">
+        <header><h3>Thomas</h3></header>
+        <button class="yt" type="button" data-yt="zp6zrBKKp6A" aria-label="Lire l'étude de cas complète de Thomas" style="background-image:url('https://i.ytimg.com/vi/zp6zrBKKp6A/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir l'étude de cas complète</span></button>
+        <dl class="lab">
+          <div><dt>Prise de masse</dt><dd>83,5 kg → <em>97,4 kg</em></dd></div>
+                    <div><dt>Tour de taille</dt><dd>85 → <em>88,5 cm</em> (+3,5 cm seulement)</dd></div>
+          <div><dt>Durée</dt><dd>3 mois et demi</dd></div>
+          <div><dt>La sèche</dt><dd>étude de cas <em>à venir</em> sur la chaîne</dd></div>
+        </dl>
+        <blockquote>Les prises de sang et tout, si j'ai personne pour les contrôler, il y a moyen que j'arrête. C'est quand même une sécurité.</blockquote>
+      </article>
+
+      <article class="card">
+        <header><h3>Sébastien</h3><span class="who">Manager audit en banque</span></header>
+        <p class="yt-soon">Témoignage vidéo à venir</p>
+        <dl class="lab">
+          <div><dt>Poids</dt><dd>94,4 kg → <em>86,0 kg</em></dd></div>
+          <div><dt>Incliné haltères</dt><dd>record à <em>110 kg</em></dd></div>
+          <div><dt>Durée</dt><dd>4 mois</dd></div>
+        </dl>
+        <blockquote>J'ai perdu 5 kg de gras et j'ai rajouté 40 kg de poids sur mes perfs. La seule remarque physique qu'on m'ait faite, en dehors de tu as pris de la carrure, c'est tu as l'air moins fatigué.</blockquote>
+      </article>
+
+      <article class="card">
+        <header><h3>Tanguy</h3><span class="who">Policier de nuit</span></header>
+        <p class="yt-soon">Témoignage vidéo à venir</p>
+        <dl class="lab">
+          <div><dt>Poids</dt><dd>70 kg → <em>79,2 kg</em></dd></div>
+          <div><dt>Développé incliné</dt><dd>objectif <em>atteint</em></dd></div>
+          <div><dt>Durée</dt><dd>11 semaines</dd></div>
+        </dl>
+        <blockquote>Depuis le début de l'accompagnement, j'en ai aucune, mais vraiment aucune [douleur], que ce soit au cou, aux épaules. Physiquement, je me sens vraiment bien et fort.</blockquote>
+      </article>
+
+      <article class="card">
+        <header><h3>Alexandre</h3></header>
+        <p class="yt-soon">Témoignage vidéo à venir</p>
+        <dl class="lab">
+          <div><dt>Poids</dt><dd>99 kg → <em>88,9 kg</em></dd></div>
+          <div><dt>Tour de taille</dt><dd>101 → <em>89 cm</em></dd></div>
+          <div><dt>Durée</dt><dd>6 mois</dd></div>
+        </dl>
+        <blockquote>Le contact rapide avec toi, un problème ou une question, tu réponds rapidement et c'est très satisfaisant et simple de communiquer.</blockquote>
+      </article>
+
+      <article class="card">
+        <header><h3>Julien</h3></header>
+        <dl class="lab">
+          <div><dt>Poids</dt><dd>73 kg → <em>83,8 kg</em></dd></div>
+          <div><dt>Sommeil profond</dt><dd>16 min → <em>1h12</em> par nuit</dd></div>
+          <div><dt>Durée</dt><dd>6 mois</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <div class="quotes">
+      <blockquote><p>« Au moins une fois dans sa vie, se rendre compte que c'est possible sans passer par des trucs complètement dingues où on s'en rend malade. Je sais qu'il est possible de faire plus, sans se détruire. »</p><cite>Florian · militaire, Hyrox</cite></blockquote>
+      <blockquote><p>« Les gens depuis 2 semaines me disent : tu as pris, tu as les bras. Les gens voient aussi la carrure. »</p><cite>Michael · 43 ans</cite></blockquote>
+      <blockquote><p>« Physiquement, c'est visible de tout le monde, même pas que de moi. Autour de moi tout le monde l'a remarqué. À poser des questions, à dire qu'est-ce que tu as fait. »</p><cite>Jean-François · 51 ans</cite></blockquote>
+      <blockquote><p>« Rien n'est laissé au hasard. »</p><cite>Client accompagné · 9/10 · avis anonyme</cite></blockquote>
+      <blockquote><p>« Le prix de prime abord. Mais au vu de la qualité de service, le prix est justifié. »</p><cite>Cliente · 9/10 · avis anonyme</cite></blockquote>
+      <blockquote><p>« Ce qui m'a décidé à dire oui, c'est la peur de regretter plus tard de ne pas être passé à l'action. »</p><cite>Client accompagné · avis anonyme</cite></blockquote>
+    </div>
+
+    <p class="disclaim">Résultats individuels, obtenus avec un suivi complet. Chaque corps réagit différemment.</p>
+  <p class="muted" style="margin-top:1.4rem">Et ce n'est qu'une partie : d'autres témoignages vidéo arrivent.</p>
+<a class="pay" href="https://www.youtube.com/playlist?list=PLdZmN2tL_oBJ4onvgqzEkSYXYWkPBkgSq" target="_blank" rel="noopener">Voir tous les témoignages sur YouTube</a>
+</div>
+
+</section>
+
+<!-- 06 · GARANTIE + RÉCAP -->
+<section class="slide" id="s6">
+<div class="wrap">
+  <span class="eyebrow">07 · Mon engagement</span>
+  <div class="guarantee">
+    <h2>Un accompagnement jusqu'au résultat.</h2>
+    <p class="obj">Ton objectif chiffré, écrit dans ton contrat.</p>
+    <p>S'il n'est pas atteint à la fin de ton accompagnement, l'accompagnement continue sans surcoût jusqu'à ce qu'il le soit.</p>
+    <p class="muted" style="margin:0">Ta part : bilans de la semaine envoyés, plan appliqué, bilans sanguins faits. Modalités dans ton contrat.</p>
+  </div>
+  <p class="muted" style="margin:2rem 0 0">Tout ce que tu as :</p>
+  <div class="recap">
+    <span class="chip on">Stratégie et plans sur mesure</span><span class="chip on">Bilan chaque semaine + ajustements</span><span class="chip on">WhatsApp 7 j/7</span><span class="chip on">Visios illimitées dès que c'est utile</span><span class="chip">Espace privé, tracker, protocole à jour</span><span class="chip">39 fiches + près de 200 fiches molécules</span><span class="chip">Accès à vie</span><span class="chip">Plan d'autonomie à la fin</span>
+  </div>
+</div>
+</section>
+
+<!-- 07 · TON ESPACE CLIENT -->
+<section class="slide" id="s7">
+<div class="wrap">
+  <span class="eyebrow">08 · Ton espace client</span>
+  <h2>Tout ton accompagnement, <span class="gold">au même endroit.</span></h2>
+  <p class="muted">Dès ton inscription, tu reçois ton espace privé PG Protocol. Il se remplit au fil de l'accompagnement et se met à jour après chaque bilan.</p>
+  <video src="/motion/pg-visite-16x9-web-ambre1.mp4" poster="/motion/poster-visite-16x9-ambre1.jpg" controls muted playsinline preload="metadata" style="width:100%;border-radius:18px;margin:1rem 0 1.2rem;box-shadow:0 20px 60px rgba(214,150,62,.15)"></video>
+  <div class="week">
+    <div class="row"><span class="when">Ta stratégie</span><div><h3>Tes plans sur mesure</h3><p>Entraînement, nutrition, repas et courses, récupération et sommeil, supplémentation, restaurant-voyages-imprévus, protocole toujours à jour, et le compte rendu de chaque visio.</p></div></div>
+    <div class="row"><span class="when">Ton tracker</span><div><h3>Tes chiffres en graphiques</h3><p>Poids, mensurations, sommeil, énergie, séances : 30 secondes par jour depuis ton téléphone.</p></div></div>
+    <div class="row"><span class="when">Tes retours</span><div><h3>Le retour écrit de Pierre à chaque bilan</h3><p>Près de 50 fiches pratiques et près de 200 fiches « Molécules décodées ».</p></div></div>
+  </div>
+  <a class="reveal-btn" href="https://app.notion.com/p/3fd461f779be81a3826ee2743e039b10" target="_blank" rel="noopener" style="display:inline-block;margin-top:1.2rem;text-decoration:none">Voir un exemple d'espace client</a>
+  <p class="muted" style="font-size:.9rem;margin-top:.6rem">Exemple réel avec un profil fictif. Ton espace à toi est privé.</p>
+</div>
+</section>
+
+<!-- 08 · LA SUITE -->
+<section class="slide" id="s8">
+<div class="wrap">
+  <span class="eyebrow">09 · Pour démarrer</span>
+  <h2>Ce qui se passe <span class="gold">dès que tu dis oui.</span></h2>
+  <ol class="steps" style="margin-top:1rem">
+    <li><div><h3>Paiement sécurisé</h3><p>Par carte ou virement, en toute sécurité.</p></div></li>
+    <li><div><h3>Ton questionnaire d'onboarding</h3><p>Il s'ouvre juste après le paiement. Tu peux le remplir en plusieurs fois.</p></div></li>
+    <li><div><h3>Ton espace client sous 24 h</h3><p>Puis tu réserves ta visio d'onboarding avec Pierre.</p></div></li>
+    <li><div><h3>Ta stratégie, livrée dans ton espace</h3><p>Et ton premier bilan de la semaine.</p></div></li>
+  </ol>
+</div>
+</section>
+
+<div class="foot"><div class="wrap">Pierre Gourdon · PG Protocol. Accompagnement réservé aux adultes (18 ans et plus). Je ne suis pas médecin : ton médecin reste ton premier interlocuteur pour ta santé.</div></div>
+<div class="hint">← → écrans</div>
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('notes') === '1') document.body.classList.add('show-notes');
+  var name = q.get('p') || '';
+  if (name) document.getElementById('who-top').textContent = 'Pour ' + name;
+  document.querySelectorAll('.more').forEach(function (b) {
+    b.addEventListener('click', function () { var t = document.getElementById(b.dataset.show); t.classList.remove('hidden'); b.style.display = 'none'; t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  });
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots = document.querySelector('.dots');
+  slides.forEach(function (s) { var a = document.createElement('a'); a.href = '#' + s.id; a.setAttribute('aria-label', s.id); dots.appendChild(a); });
+  var dotEls = dots.querySelectorAll('a');
+  function current() {
+    var mid = window.innerHeight / 2, idx = 0;
+    slides.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) idx = i; });
+    return idx;
+  }
+  function paint() { var i = current(); dotEls.forEach(function (d, j) { d.classList.toggle('on', i === j); }); }
+  window.addEventListener('scroll', paint, { passive: true }); paint();
+  function go(d) { var i = Math.max(0, Math.min(slides.length - 1, current() + d)); slides[i].scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+  });
+})();
+  document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){if(b.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.appendChild(f);});});
+</script>
+<script src="/v2/assets/ambre.js" defer></script>
+</body>
+</html>
