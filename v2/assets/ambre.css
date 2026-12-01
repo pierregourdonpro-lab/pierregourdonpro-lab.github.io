@@ -94,3 +94,6 @@ input[type=checkbox]{accent-color:#FF8A2A}
 :root[data-theme="audit"] .brand{background:rgba(255,251,245,.75);color:var(--muted)}
 :root[data-theme="audit"] .brand b{color:var(--fg)}
 :root[data-theme="audit"] .gtxt,:root[data-theme="audit"] h1 span{background:linear-gradient(135deg,#C2560A,#A82E06);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cal-wrap{border-radius:22px;padding:2px;background:conic-gradient(from var(--ang,0deg),rgba(255,255,255,.06) 0 55%,#FFB547 70%,#FF5A1F 80%,rgba(255,255,255,.06) 92%);animation:spin 8s linear infinite}
+.cal-wrap .calendly-inline-widget{border-radius:20px;overflow:hidden;background:#121014}
+@media (prefers-reduced-motion:reduce){.cal-wrap{animation:none}}
