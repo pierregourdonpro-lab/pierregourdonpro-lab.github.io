@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="ambre-light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -408,6 +408,7 @@ footer p { color: #A0978A; }
 .results{margin-top:2.4rem}
 
 </style>
+<link rel="stylesheet" href="/assets/ambre.css">
 </head>
 <body>
 
@@ -922,5 +923,6 @@ document.querySelectorAll('[data-bar]').forEach(function (e) { e.style.width = (
 <script>
 document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){if(b.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.appendChild(f);});});
 </script>
+<script src="/assets/ambre.js" defer></script>
 </body>
 </html>

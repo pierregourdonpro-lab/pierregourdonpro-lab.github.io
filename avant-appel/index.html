@@ -316,6 +316,7 @@ html { scroll-behavior: smooth; }
 .check b { display: block; font-size: 1.08rem; margin-bottom: .2rem; }
 .check p { margin: 0; color: var(--muted); }
 </style>
+<link rel="stylesheet" href="/assets/ambre.css">
 </head>
 <body>
 
@@ -350,8 +351,8 @@ html { scroll-behavior: smooth; }
 <!-- FILM -->
 <section class="film">
   <div class="wrap wide">
-    <video class="v-land" src="../motion/pg-motion-16x9-web-v7.mp4" poster="../motion/poster-16x9-v7.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Présentation animée de l'accompagnement PG Protocol"></video>
-    <video class="v-port" src="../motion/pg-motion-9x16-web-v7.mp4" poster="../motion/poster-9x16-v7.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Présentation animée de l'accompagnement PG Protocol"></video>
+    <video class="v-land" src="../motion/pg-motion-16x9-web-ambre1.mp4" poster="../motion/poster-16x9-ambre1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Présentation animée de l'accompagnement PG Protocol"></video>
+    <video class="v-port" src="../motion/pg-motion-9x16-web-ambre1.mp4" poster="../motion/poster-9x16-ambre1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Présentation animée de l'accompagnement PG Protocol"></video>
   </div>
 </section>
 
@@ -760,8 +761,8 @@ html { scroll-behavior: smooth; }
     <span class="eyebrow">L'accompagnement PG Protocol</span>
     <h2>Tout ce que tu reçois</h2>
     <div class="film tour">
-      <video class="v-land" src="../motion/pg-visite-16x9-web-v8.mp4" poster="../motion/poster-visite-16x9-v8.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Visite du programme : tout ce que tu reçois pendant ton accompagnement"></video>
-      <video class="v-port" src="../motion/pg-visite-9x16-web-v8.mp4" poster="../motion/poster-visite-9x16-v8.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Visite du programme : tout ce que tu reçois pendant ton accompagnement"></video>
+      <video class="v-land" src="../motion/pg-visite-16x9-web-ambre1.mp4" poster="../motion/poster-visite-16x9-ambre1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Visite du programme : tout ce que tu reçois pendant ton accompagnement"></video>
+      <video class="v-port" src="../motion/pg-visite-9x16-web-ambre1.mp4" poster="../motion/poster-visite-9x16-ambre1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Visite du programme : tout ce que tu reçois pendant ton accompagnement"></video>
     </div>
     <p class="muted" style="margin:1.2rem 0 0">Avant même ta première semaine de suivi, ton dossier est analysé, ta stratégie est écrite et tes plans sont dans ton espace. Toi, tu appliques et tu m'envoies ton bilan. Le reste, c'est moi.</p>
     <ul class="stack">
@@ -982,5 +983,6 @@ document.querySelectorAll('button.yt').forEach(function(b){b.addEventListener('c
 (function(){try{document.querySelectorAll('.results .card').forEach(function(c){var ok=0;c.querySelectorAll('dl.lab > div').forEach(function(r){var dt=(r.querySelector('dt')||{}).textContent||'';var t=((r.querySelector('dd')||{}).textContent||'').replace(/\s+/g,' ').trim();if(t.indexOf('→')>-1){var p=t.split('→');var x=p[0].trim(),y=(p[1]||'').trim();if(!y||x===y||y.indexOf(x)===0&&y.replace(x,'').trim()===''){r.style.display='none';return;}}if(!t){r.style.display='none';return;}if(!/durée|résultats en/i.test(dt))ok++;});if(!ok)c.style.display='none';});}catch(e){}})();</script>
 <script>/* Fiches résultats : disposition sans trous sur ordinateur (ordre conservé) */
 (function(){var g=document.querySelector('.results');if(!g)return;var mq=matchMedia('(min-width: 761px)');function lay(){var on=mq.matches;g.classList.toggle('masonry',on);[].forEach.call(g.children,function(c){c.style.gridRowEnd='';});if(!on)return;[].forEach.call(g.children,function(c){if(c.offsetParent===null)return;var h=c.getBoundingClientRect().height,mb=parseFloat(getComputedStyle(c).marginBottom)||0;c.style.gridRowEnd='span '+Math.ceil((h+mb)/2);});}window.pgMasonry=lay;lay();addEventListener('resize',lay);addEventListener('load',lay);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);})();</script>
+<script src="/assets/ambre.js" defer></script>
 </body>
 </html>

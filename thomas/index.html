@@ -49,6 +49,7 @@ a { color: var(--gold); }
 .obj li::before { content:"✓"; position:absolute; left:0; color:var(--gold); font-weight:700; }
 .obj b { color:var(--fg); }
 </style>
+<link rel="stylesheet" href="/assets/ambre.css">
 </head>
 <body>
 <main class="wrap">
@@ -68,5 +69,6 @@ a { color: var(--gold); }
 <script>try{var s=(new URLSearchParams(location.search).get("source")||"page").replace(/[^a-z0-9_-]/gi,"").slice(0,30)||"page";document.querySelectorAll("iframe[data-tally-src]").forEach(function(e){var u=e.dataset.tallySrc.replace(/&source=[^&]*/,"");e.dataset.tallySrc=u+"&source="+s;});document.querySelectorAll("a[href*='tally.so/r/']").forEach(function(a){var x=new URL(a.href);x.searchParams.set("source",s);a.href=x.toString();});}catch(e){}</script>
 <script src="https://tally.so/widgets/embed.js"></script>
 <script>try{if(typeof Tally!=="undefined"){Tally.loadEmbeds();}else{document.querySelectorAll("iframe[data-tally-src]").forEach(function(e){e.src=e.dataset.tallySrc;});}}catch(e){}</script>
+<script src="/assets/ambre.js" defer></script>
 </body>
 </html>

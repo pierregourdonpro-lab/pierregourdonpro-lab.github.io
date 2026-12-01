@@ -34,6 +34,7 @@ ul { padding-left: 1.2rem; color: var(--muted); } li { margin-bottom: .5rem; }
 .after p { color: var(--muted); }
 a { color: var(--gold); }
 </style>
+<link rel="stylesheet" href="/assets/ambre.css">
 </head>
 <body>
 <main class="wrap">
@@ -74,5 +75,6 @@ a { color: var(--gold); }
 try{var q=new URLSearchParams(location.search);var n=(q.get("invitee_first_name")||"").trim();if(n&&n.length<40){document.getElementById("hi").textContent="C'est calé, "+n+".";}
 var t=q.get("event_start_time");if(t){var d=new Date(t);if(!isNaN(d)){var s=d.toLocaleString("fr-FR",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});document.getElementById("when").textContent="📅 "+s;}}}catch(e){}
 </script>
+<script src="/assets/ambre.js" defer></script>
 </body>
 </html>
