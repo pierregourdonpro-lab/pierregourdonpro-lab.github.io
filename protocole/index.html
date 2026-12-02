@@ -506,7 +506,7 @@ footer p{margin:0 0 .5rem}
     <div class="pricebox rv">
       <span class="tag">Protocole PG</span>
       <div class="price"><b>597 €</b><span>ou 3 × 199 € sans frais avec Klarna*</span></div>
-      <!-- shortcut: tant que STRIPE_URL est vide, le bouton ouvre WhatsApp ; remplacer par le lien Stripe dès qu'il existe -->
+      
       <a class="btn" id="payer" href="https://wa.me/33762612321?text=Salut%20Pierre%2C%20je%20veux%20mon%20Protocole%20PG">Je veux mon Protocole PG →</a>
       <ul>
         <li>Écrit personnellement par Pierre</li>
@@ -566,7 +566,7 @@ footer p{margin:0 0 .5rem}
 
 <script>
 // shortcut: lien Stripe pas encore créé ; coller l'URL ici pour remplacer le bouton WhatsApp
-var STRIPE_URL = '';
+var STRIPE_URL = 'https://buy.stripe.com/00w4gA89c8JbeCM5IfgYU2D';
 (function(){
   var d = document;
   if (STRIPE_URL) { var p = d.getElementById('payer'); p.href = STRIPE_URL; }
