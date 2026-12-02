@@ -21,8 +21,8 @@
 <style>
 /* Identité « LABO » : charbon + fine grille dorée, or plein, étiquettes mono. Distincte de la page Ambre et de l'Audit clair. */
 :root{
-  --bg:#141210; --surface:#1B1815; --surface2:#221E19; --line:rgba(201,164,92,.18); --line2:rgba(255,255,255,.07);
-  --fg:#EFE8DC; --muted:#A79E90; --gold:#C9A45C; --gold-hi:#E2C285; --on-gold:#141210; --red:#D9826A;
+  --bg:#141210; --surface:#1B1815; --surface2:#221E19; --line:rgba(255,140,40,.18); --line2:rgba(255,255,255,.07);
+  --fg:#EFE8DC; --muted:#A79E90; --gold:#FFB547; --gold-hi:#FFC978; --on-gold:#141210; --red:#D9826A;
   --display:"Archivo","Helvetica Neue",Arial,sans-serif; --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:dark;
 }
@@ -32,7 +32,7 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
   background-color:var(--bg);
-  background-image:linear-gradient(rgba(201,164,92,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(201,164,92,.055) 1px,transparent 1px),radial-gradient(70% 40% at 80% 0%,rgba(201,164,92,.12),transparent 70%);
+  background-image:linear-gradient(rgba(255,140,40,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,140,40,.055) 1px,transparent 1px),radial-gradient(70% 40% at 80% 0%,rgba(255,140,40,.12),transparent 70%);
   background-size:40px 40px,40px 40px,100% 100%;
   color:var(--fg); font-family:var(--body); font-size:1.0625rem; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden;
 }
@@ -53,10 +53,10 @@ p{margin:0 0 1.1rem;max-width:65ch}
 .lead{font-size:1.2rem}
 .muted{color:var(--muted)}
 .gold{color:var(--gold)}
-.mark{background:linear-gradient(transparent 62%,rgba(201,164,92,.35) 62%);padding:0 .1em}
+.mark{background:linear-gradient(transparent 62%,rgba(255,140,40,.35) 62%);padding:0 .1em}
 
 /* Boutons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:var(--gold);color:var(--on-gold);text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.06rem;padding:1.05rem 1.6rem;border-radius:4px;box-shadow:0 14px 40px -16px rgba(201,164,92,.8);transition:background .15s,transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:var(--gold);color:var(--on-gold);text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.06rem;padding:1.05rem 1.6rem;border-radius:4px;box-shadow:0 14px 40px -16px rgba(255,140,40,.8);transition:background .15s,transform .15s}
 .btn:hover{background:var(--gold-hi)}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--gold-hi);border:1px solid var(--gold);box-shadow:none}
@@ -102,12 +102,12 @@ p{margin:0 0 1.1rem;max-width:65ch}
 /* Aperçus des livrables (CSS) */
 .docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:2.4rem}
 @media (max-width:900px){.docs{grid-template-columns:1fr}}
-.doc{background:#F1EBDF;color:#1D1A16;border-radius:3px;overflow:hidden;padding:1.1rem 1.1rem 1.3rem;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(201,164,92,.4);position:relative;min-width:0}
+.doc{background:#F1EBDF;color:#1D1A16;border-radius:3px;overflow:hidden;padding:1.1rem 1.1rem 1.3rem;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,140,40,.4);position:relative;min-width:0}
 .doc .dh{display:flex;justify-content:space-between;gap:.6rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#7A5A1C;border-bottom:1px solid #D8CBB0;padding-bottom:.55rem;margin-bottom:.8rem}
 .doc h4{font-family:var(--display);font-size:1.05rem;margin:0 0 .8rem;letter-spacing:-.02em}
 .ln{height:6px;border-radius:3px;background:#D9CFBE;margin:.35rem 0}
 .ln.s{width:62%}.ln.m{width:80%}.ln.x{width:45%}
-.phase{border-left:3px solid #B08A3E;padding:.45rem 0 .45rem .7rem;margin:.55rem 0;background:linear-gradient(90deg,rgba(201,164,92,.16),transparent)}
+.phase{border-left:3px solid #B08A3E;padding:.45rem 0 .45rem .7rem;margin:.55rem 0;background:linear-gradient(90deg,rgba(255,140,40,.16),transparent)}
 .phase b{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#7A5A1C}
 .phase.p2{border-color:#8E6A22}.phase.p3{border-color:#5E4614}
 .cal{display:grid;gap:.45rem;margin-top:.2rem}
@@ -201,7 +201,7 @@ p{margin:0 0 1.1rem;max-width:65ch}
 .total{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:.9rem;padding:1rem 1.1rem;border:1px solid var(--line);border-top:0;background:var(--surface)}
 .total b{color:var(--fg);font-weight:500}
 .valnote{font-size:.86rem;color:var(--muted);margin-top:.8rem}
-.pricebox{margin-top:3rem;padding:clamp(1.4rem,4vw,2.4rem);border:1px solid var(--gold);border-radius:4px;background:linear-gradient(180deg,rgba(201,164,92,.10),rgba(201,164,92,.02)),var(--surface);position:relative;overflow:hidden}
+.pricebox{margin-top:3rem;padding:clamp(1.4rem,4vw,2.4rem);border:1px solid var(--gold);border-radius:4px;background:linear-gradient(180deg,rgba(255,140,40,.10),rgba(255,140,40,.02)),var(--surface);position:relative;overflow:hidden}
 .pricebox .tag{display:block;margin-bottom:.8rem}
 .price b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(3rem,10vw,4.6rem);letter-spacing:-.04em;line-height:1;color:var(--fg)}
 .price span{display:block;margin-top:.5rem;color:var(--fg);font-size:1.05rem}
@@ -231,13 +231,14 @@ footer p{margin:0 0 .5rem}
 @media (min-width:900px){.sticky{display:none}}
 
 /* Révélation au défilement (seulement avec JS, et sans mouvement réduit) */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),filter .7s}
+.js .rv.in{opacity:1;transform:none;filter:none}
 @keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
-.doc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 40%,rgba(201,164,92,.18) 50%,transparent 60%);transform:translateY(-100%)}
+.doc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 40%,rgba(255,140,40,.18) 50%,transparent 60%);transform:translateY(-100%)}
 .js .doc.in::after{animation:scan 2.4s ease .3s 1 both}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .doc.in::after{animation:none}.sticky{transition:none}}
 </style>
+<link rel="stylesheet" href="/assets/ambre.css">
 </head>
 <body>
 
@@ -593,5 +594,6 @@ var STRIPE_URL = '';
   addEventListener('scroll', tick, { passive: true }); tick();
 })();
 </script>
+<script src="/assets/ambre.js" defer></script>
 </body>
 </html>
