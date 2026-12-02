@@ -31,7 +31,7 @@ def ambrify(rel, light=False, noreveal=False, preview=True, asset='/v2/assets', 
 PAGES={'index.html':{}, 'merci/index.html':{}, 'avant-appel/index.html':{}, 'offre/index.html':{'noreveal':True},
  'presentation/index.html':{'noreveal':True}, 'audit/index.html':{'light':True}, 'bienvenue/index.html':{}, 'bienvenue/merci/index.html':{},
  'suivi/index.html':{}, 'cgv/index.html':{}, 'molecules/index.html':{}, 'molecules/merci/index.html':{}, 'thomas/index.html':{},
- 'thomas/checklist/index.html':{}, 'bilan/index.html':{}, 'bilan/checklist/index.html':{}, 'outils/reconstitution/index.html':{}, 'protocole/index.html':{}}
+ 'thomas/checklist/index.html':{}, 'bilan/index.html':{}, 'bilan/checklist/index.html':{}, 'outils/reconstitution/index.html':{}}  # protocole/ = thème rouge (assets/rouge.css), hors build
 def live():
     import shutil; os.makedirs(os.path.join(ROOT,'assets'),exist_ok=True)
     for f in ('ambre.css','ambre.js'): shutil.copy(os.path.join(ROOT,'v2/assets',f), os.path.join(ROOT,'assets',f))
