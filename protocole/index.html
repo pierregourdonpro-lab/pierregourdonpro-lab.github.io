@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Protocole PG · Pierre Gourdon</title>
+<meta name="description" content="Un protocole construit sur ta situation, pas copié sur internet : quoi, dans quel ordre, comment démarrer, comment sortir proprement, et quoi contrôler.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Protocole PG · Pierre Gourdon">
+<meta property="og:description" content="Un protocole construit sur toi, pas copié sur internet. Écrit personnellement par Pierre Gourdon.">
+<meta property="og:image" content="https://pierregourdonpro-lab.github.io/og-image-ambre1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Identité « LABO » : charbon + fine grille dorée, or plein, étiquettes mono. Distincte de la page Ambre et de l'Audit clair. */
+:root{
+  --bg:#141210; --surface:#1B1815; --surface2:#221E19; --line:rgba(201,164,92,.18); --line2:rgba(255,255,255,.07);
+  --fg:#EFE8DC; --muted:#A79E90; --gold:#C9A45C; --gold-hi:#E2C285; --on-gold:#141210; --red:#D9826A;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif; --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  background-color:var(--bg);
+  background-image:linear-gradient(rgba(201,164,92,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(201,164,92,.055) 1px,transparent 1px),radial-gradient(70% 40% at 80% 0%,rgba(201,164,92,.12),transparent 70%);
+  background-size:40px 40px,40px 40px,100% 100%;
+  color:var(--fg); font-family:var(--body); font-size:1.0625rem; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+a{color:var(--gold-hi)}
+img{max-width:100%}
+.wrap{max-width:46rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wide{max-width:66rem}
+section{padding-block:clamp(4rem,9vw,7rem);border-top:1px solid var(--line)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.6vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.85rem,4.4vw,2.75rem);font-weight:700;margin-bottom:1.6rem;padding-bottom:.9rem;position:relative}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:3.2rem;height:3px;background:var(--gold)}
+h3{font-size:1.25rem;font-weight:700;letter-spacing:-.015em}
+p{margin:0 0 1.1rem;max-width:65ch}
+.tag,.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.eyebrow::before{content:"";width:18px;height:1px;background:var(--gold)}
+.lead{font-size:1.2rem}
+.muted{color:var(--muted)}
+.gold{color:var(--gold)}
+.mark{background:linear-gradient(transparent 62%,rgba(201,164,92,.35) 62%);padding:0 .1em}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:var(--gold);color:var(--on-gold);text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.06rem;padding:1.05rem 1.6rem;border-radius:4px;box-shadow:0 14px 40px -16px rgba(201,164,92,.8);transition:background .15s,transform .15s}
+.btn:hover{background:var(--gold-hi)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--gold-hi);border:1px solid var(--gold);box-shadow:none}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.cta-row{display:flex;flex-wrap:wrap;gap:.9rem 1.4rem;align-items:center;margin-top:2rem}
+.btn-note{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;color:var(--muted)}
+
+/* Hero */
+.hero{border-top:0;padding-block:clamp(1.5rem,5vw,3rem) clamp(3.5rem,8vw,6rem)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:clamp(2.2rem,6vw,4rem);font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:.9rem}
+.brand b{color:var(--fg);font-weight:500}
+.brand .ref{color:var(--gold)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.hero h1 .u{display:block;color:var(--gold)}
+.hero .lead{margin-top:1.5rem}
+.specs{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.specs li{background:var(--bg);padding:.8rem 1rem;font-size:.92rem;color:var(--muted);min-width:0}
+.specs b{display:block;font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.15rem}
+.hero-photo{margin:0;position:relative}
+.hero-photo img{display:block;width:100%;height:auto;border-radius:3px;border:1px solid var(--line);filter:saturate(.92)}
+.hero-photo figcaption{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.6rem;display:flex;justify-content:space-between}
+.hero-photo::before{content:"";position:absolute;inset:-10px 10px 10px -10px;border:1px solid var(--gold);border-radius:3px;z-index:-1;opacity:.6}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-photo{max-width:22rem;margin:1rem auto 0}.hero-photo img{max-height:52vh;object-fit:cover;object-position:50% 15%}}
+@media (max-width:420px){.specs{grid-template-columns:1fr}}
+
+/* Listes */
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:.9rem}
+.checks li{padding-left:1.8rem;position:relative}
+.checks li::before{content:"+";position:absolute;left:0;top:0;font-family:var(--mono);color:var(--gold)}
+.checks.no li::before{content:"✕";color:var(--muted);font-size:.85rem;top:.15rem}
+.pull{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3.4vw,1.9rem);line-height:1.2;letter-spacing:-.02em;border-left:3px solid var(--gold);padding-left:1.1rem;margin:2rem 0;max-width:none}
+
+/* Comparaison deux personnes */
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:2rem 0}
+.twin div{background:var(--surface);padding:1.2rem;min-width:0}
+.twin .tag{display:block;margin-bottom:.6rem}
+.twin ul{list-style:none;padding:0;margin:0;font-family:var(--mono);font-size:.82rem;display:grid;gap:.35rem;color:var(--muted)}
+.twin ul li span{color:var(--fg)}
+.twin .res{margin-top:.8rem;font-family:var(--display);font-weight:700;font-size:1.05rem}
+.twin .res.ok{color:var(--gold)} .twin .res.ko{color:var(--red)}
+@media (max-width:560px){.twin{grid-template-columns:1fr}}
+
+/* Aperçus des livrables (CSS) */
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:2.4rem}
+@media (max-width:900px){.docs{grid-template-columns:1fr}}
+.doc{background:#F1EBDF;color:#1D1A16;border-radius:3px;overflow:hidden;padding:1.1rem 1.1rem 1.3rem;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(201,164,92,.4);position:relative;min-width:0}
+.doc .dh{display:flex;justify-content:space-between;gap:.6rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#7A5A1C;border-bottom:1px solid #D8CBB0;padding-bottom:.55rem;margin-bottom:.8rem}
+.doc h4{font-family:var(--display);font-size:1.05rem;margin:0 0 .8rem;letter-spacing:-.02em}
+.ln{height:6px;border-radius:3px;background:#D9CFBE;margin:.35rem 0}
+.ln.s{width:62%}.ln.m{width:80%}.ln.x{width:45%}
+.phase{border-left:3px solid #B08A3E;padding:.45rem 0 .45rem .7rem;margin:.55rem 0;background:linear-gradient(90deg,rgba(201,164,92,.16),transparent)}
+.phase b{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#7A5A1C}
+.phase.p2{border-color:#8E6A22}.phase.p3{border-color:#5E4614}
+.cal{display:grid;gap:.45rem;margin-top:.2rem}
+.cal div{display:grid;grid-template-columns:1.3rem minmax(0,1fr);gap:.6rem;align-items:start;font-size:.8rem;line-height:1.35}
+.cal i{width:1.3rem;height:1.3rem;border-radius:50%;border:2px solid #B08A3E;display:block;margin-top:.05rem}
+.cal div:first-child i{background:#B08A3E}
+.cal small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#7A5A1C}
+.gate{display:flex;gap:.6rem;align-items:center;font-size:.82rem;padding:.42rem 0;border-bottom:1px dashed #D8CBB0}
+.gate:last-of-type{border-bottom:0}
+.gate .bx{flex:none;width:1rem;height:1rem;border:2px solid #8E6A22;border-radius:2px;position:relative}
+.gate .bx.on::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid #8E6A22;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.stop{margin-top:.8rem;padding:.55rem .7rem;border:1px solid #C9826A;color:#8A3A22;font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;border-radius:2px}
+.doc-cap{margin-top:.9rem;font-size:.95rem}
+.doc-cap b{display:block;font-family:var(--display);font-size:1.05rem}
+.doc-cap span{color:var(--muted);font-size:.92rem}
+
+/* Contenu détaillé */
+.contents{list-style:none;padding:0;margin:2.4rem 0 0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.contents li{background:var(--bg);padding:1rem 1.1rem;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.8rem}
+.contents .n{font-family:var(--mono);color:var(--gold);font-size:.82rem;padding-top:.15rem}
+.contents p{margin:.25rem 0 0;color:var(--muted);font-size:.98rem}
+
+/* Étapes */
+.steps{list-style:none;padding:0;margin:2rem 0 0;counter-reset:s;display:grid;gap:1.2rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:1.2rem;background:var(--surface);border:1px solid var(--line2);border-radius:3px}
+.steps li::before{content:"0" counter(s);font-family:var(--mono);color:var(--on-gold);background:var(--gold);width:2.4rem;height:2.4rem;display:grid;place-items:center;border-radius:2px;font-size:.85rem;font-weight:500}
+.steps p{margin:.35rem 0 0;color:var(--muted)}
+
+/* Comparatif */
+.cmp-wrap{margin-top:2rem;border:1px solid var(--line);overflow:hidden;border-radius:3px}
+.cmp{width:100%;border-collapse:collapse;font-size:.95rem}
+.cmp th,.cmp td{padding:.8rem .7rem;border-bottom:1px solid var(--line2);text-align:center;vertical-align:middle}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--surface)}
+.cmp thead th.me{color:var(--gold)}
+.cmp td.y{color:var(--gold);font-weight:700}
+.cmp td.n{color:var(--muted)}
+.cmp tr:last-child td{border-bottom:0}
+@media (max-width:480px){.cmp{font-size:.86rem}.cmp th,.cmp td{padding:.7rem .4rem}}
+
+/* Histoire */
+.ba{display:flex;gap:1rem;align-items:flex-end;margin:2rem 0}
+.ba figure{margin:0;min-width:0;flex:1 1 0}
+.ba img{display:block;width:100%;height:clamp(16rem,58vw,26rem);object-fit:cover;object-position:50% 20%;border-radius:3px;border:1px solid var(--line)}
+.ba figcaption{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.5rem}
+.ba figure:last-child figcaption{color:var(--gold)}
+
+/* Fiches clients */
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin-top:2rem;align-items:start}
+@media (max-width:760px){.results{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line2);border-top:2px solid var(--gold);padding:1.3rem;display:flex;flex-direction:column;gap:.9rem;min-width:0;border-radius:3px}
+.card header{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.card h3{font-size:1.45rem}
+.who{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lab{font-family:var(--mono);font-size:.84rem;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding-block:.55rem;display:grid;gap:.3rem;margin:0}
+.lab div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem}
+.lab dt,.lab dd{margin:0}
+.lab dt{color:var(--muted);text-transform:uppercase;font-size:.7rem;letter-spacing:.06em;align-self:center}
+.lab dd{text-align:right}
+.lab dd em{font-style:normal;color:var(--gold)}
+@media (max-width:560px){.lab div{grid-template-columns:1fr;gap:0}.lab dd{text-align:left}}
+.card blockquote{margin:0;font-size:1rem;line-height:1.55}
+.card blockquote::before{content:"« ";color:var(--gold)}
+.card blockquote::after{content:"\00a0»";color:var(--gold)}
+.disclaim{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:1.6rem;letter-spacing:.03em}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:3px;background:#1B1815 center/cover no-repeat;cursor:pointer;overflow:hidden;padding:0}
+.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.7))}
+.yt-play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--gold);z-index:1;transition:transform .2s}
+.yt-play::before{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #141210}
+.yt:hover .yt-play{transform:scale(1.08)}
+.yt-lbl{position:absolute;left:12px;bottom:10px;z-index:1;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.yt-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:#000}
+.yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* Santé */
+.safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2rem}
+.safe div{background:var(--surface);padding:1.2rem;min-width:0}
+.safe .tag{display:block;margin-bottom:.5rem}
+.safe p{margin:0;color:var(--muted);font-size:.97rem}
+@media (max-width:760px){.safe{grid-template-columns:1fr}}
+
+/* Value stack + prix */
+.stack{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.stack li{background:var(--bg);padding:1.1rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1rem;align-items:baseline}
+.stack h3{font-size:1.08rem}
+.stack .val{font-family:var(--mono);font-size:.8rem;color:var(--muted);white-space:nowrap}
+.stack .val s{color:var(--muted)}
+.stack .val b{color:var(--gold);font-weight:500}
+.stack p{grid-column:1/-1;margin:0;color:var(--muted);font-size:.95rem}
+@media (max-width:480px){.stack li{grid-template-columns:1fr}.stack .val{white-space:normal}}
+.total{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:.9rem;padding:1rem 1.1rem;border:1px solid var(--line);border-top:0;background:var(--surface)}
+.total b{color:var(--fg);font-weight:500}
+.valnote{font-size:.86rem;color:var(--muted);margin-top:.8rem}
+.pricebox{margin-top:3rem;padding:clamp(1.4rem,4vw,2.4rem);border:1px solid var(--gold);border-radius:4px;background:linear-gradient(180deg,rgba(201,164,92,.10),rgba(201,164,92,.02)),var(--surface);position:relative;overflow:hidden}
+.pricebox .tag{display:block;margin-bottom:.8rem}
+.price b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(3rem,10vw,4.6rem);letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.price span{display:block;margin-top:.5rem;color:var(--fg);font-size:1.05rem}
+.pricebox .btn{width:100%;margin-top:1.6rem;font-size:1.12rem}
+.pricebox ul{list-style:none;padding:0;margin:1.3rem 0 0;display:grid;gap:.4rem;font-size:.92rem;color:var(--muted)}
+.pricebox ul li::before{content:"— ";color:var(--gold)}
+.fine{font-size:.82rem;color:var(--muted);margin:1rem 0 0}
+
+/* FAQ */
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:1.1rem 2rem 1.1rem 0;position:relative;font-weight:600;font-size:1.05rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:1rem;font-family:var(--mono);color:var(--gold);font-size:1.2rem}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted)}
+
+/* Final, pied, barre collante */
+.final{background:var(--surface)}
+footer{padding:2.5rem 0 7rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+footer p{margin:0 0 .5rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem max(16px,env(safe-area-inset-right,0px)) calc(.7rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(20,18,16,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.sticky.show{transform:none}
+.sticky span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sticky span b{display:block;color:var(--fg);font-family:var(--body);font-size:.95rem;letter-spacing:0;text-transform:none;font-weight:600}
+.sticky .btn{padding:.8rem 1.15rem;font-size:.98rem;white-space:nowrap}
+@media (min-width:900px){.sticky{display:none}}
+
+/* Révélation au défilement (seulement avec JS, et sans mouvement réduit) */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+.doc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 40%,rgba(201,164,92,.18) 50%,transparent 60%);transform:translateY(-100%)}
+.js .doc.in::after{animation:scan 2.4s ease .3s 1 both}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .doc.in::after{animation:none}.sticky{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="wrap wide hero">
+  <div class="brand"><b>Pierre Gourdon · PG Protocol</b><span class="ref">Protocole PG · sur mesure</span></div>
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Protocole PG · écrit par Pierre, pour toi</span>
+      <h1>Un protocole construit sur toi. <span class="u">Pas copié sur internet.</span></h1>
+      <p class="lead">Tu gères déjà ton entraînement et ta nutrition. Ce qu'il te manque, c'est un protocole sérieux, pensé pour <b class="gold">ton</b> corps, <b class="gold">ton</b> objectif et <b class="gold">ta</b> santé&#8239;: quoi, dans quel ordre, comment démarrer, comment sortir proprement, et quoi contrôler à chaque prise de sang.</p>
+      <div class="cta-row">
+        <a class="btn" href="#prix">Je veux mon Protocole PG →</a>
+        <span class="btn-note">Écrit personnellement · tu appliques seul</span>
+      </div>
+      <ul class="specs">
+        <li><b>Format</b>Protocole écrit, à ton nom</li>
+        <li><b>Base</b>Ton questionnaire détaillé</li>
+        <li><b>Sécurité</b>Portes, contrôles, signaux d'arrêt</li>
+        <li><b>Accès</b>Espace PG pendant 60 jours</li>
+      </ul>
+    </div>
+    <figure class="hero-photo">
+      <img src="img/pierre.jpg" alt="Pierre Gourdon, fondateur du PG Protocol" width="900" height="1200">
+      <figcaption><span>Pierre Gourdon</span><span>Fondateur du PG Protocol</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- TU TE RECONNAIS -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Tu te reconnais&#8239;?</span>
+    <h2>C'est pour toi si…</h2>
+    <ul class="checks">
+      <li>Tu prends déjà des produits, ou tu envisages de commencer (SARMs, stéroïdes, peptides, GLP-1, protocole hormonal…).</li>
+      <li>Tu as copié un protocole trouvé sur un forum, une vidéo ou une IA, sans savoir s'il était fait pour toi.</li>
+      <li>Tu ne sais pas vraiment quoi contrôler, ni quand refaire ta prise de sang, ni ce qui doit te faire arrêter.</li>
+      <li>Tu stagnes alors que tu fais «&#8239;comme les autres&#8239;».</li>
+      <li>Tu es autonome sur ton entraînement et ta nutrition, et tu veux un protocole construit sur ton cas, pas un suivi.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- POURQUOI UN PROTOCOLE COPIÉ NE MARCHE PAS -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Le vrai problème</span>
+    <h2>Deux personnes, les mêmes produits, des résultats différents.</h2>
+    <p class="lead">Concrètement, un protocole copié a été pensé pour quelqu'un d'autre&#8239;: un autre âge, un autre point de départ, d'autres bilans, une autre tolérance.</p>
+    <div class="twin rv" aria-label="Exemple : deux profils avec le même protocole copié">
+      <div>
+        <span class="tag">Profil A · protocole copié</span>
+        <ul><li>Point de départ · <span>pas mesuré</span></li><li>Bilan sanguin · <span>aucun</span></li><li>Sortie · <span>improvisée</span></li></ul>
+        <p class="res ko">Plateau, effets subis, tout repart à l'arrêt.</p>
+      </div>
+      <div>
+        <span class="tag">Profil B · protocole calibré</span>
+        <ul><li>Point de départ · <span>son questionnaire</span></li><li>Bilan sanguin · <span>lu, contrôles datés</span></li><li>Sortie · <span>prévue dès le départ</span></li></ul>
+        <p class="res ok">Progression nette, risques surveillés.</p>
+      </div>
+    </div>
+    <p class="pull">Les produits sont des amplificateurs. Ils amplifient ce qui est bien réglé, et aussi ce qui ne l'est pas.</p>
+    <p>Ce n'est pas l'effort qui te manque, ni la motivation. Tu as déjà tous les ingrédients. Ce qui fait la différence, c'est le <span class="mark">calibrage</span>&#8239;: le bon choix, au bon moment, dans le bon ordre, avec les bons contrôles. L'objectif&#8239;: avancer le plus rapidement possible, mais aussi le plus sûrement possible, et pouvoir le maintenir dans le temps.</p>
+  </div>
+</section>
+
+<!-- CE QUE CONTIENT LE PROTOCOLE -->
+<section>
+  <div class="wrap wide">
+    <span class="eyebrow">Ce que tu reçois</span>
+    <h2>Ton Protocole PG, noir sur blanc.</h2>
+    <p class="lead">Un document écrit à ton nom, que tu peux relire, suivre et montrer à ton médecin.</p>
+    <div class="docs">
+      <div>
+        <div class="doc rv" aria-hidden="true">
+          <div class="dh"><span>Protocole PG</span><span>À ton nom</span></div>
+          <h4>Ton plan, phase par phase</h4>
+          <div class="phase"><b>Phase 1 · Démarrage</b><div class="ln m"></div><div class="ln s"></div></div>
+          <div class="phase p2"><b>Phase 2 · Plein régime</b><div class="ln"></div><div class="ln x"></div></div>
+          <div class="phase p3"><b>Phase 3 · Sortie</b><div class="ln m"></div><div class="ln s"></div></div>
+        </div>
+        <p class="doc-cap"><b>Le protocole</b><span>Quoi, dans quel ordre, combien de temps, comment démarrer et comment sortir proprement.</span></p>
+      </div>
+      <div>
+        <div class="doc rv" aria-hidden="true">
+          <div class="dh"><span>Contrôles sanguins</span><span>Calendrier</span></div>
+          <h4>Quand contrôler, et quoi regarder</h4>
+          <div class="cal">
+            <div><i></i><span><small>Avant de démarrer</small>Bilan de départ, marqueurs clés</span></div>
+            <div><i></i><span><small>Pendant</small>Contrôle de sécurité</span></div>
+            <div><i></i><span><small>Fin de phase</small>Ce qui doit être revenu</span></div>
+            <div><i></i><span><small>Après la sortie</small>Retour à ton équilibre</span></div>
+          </div>
+        </div>
+        <p class="doc-cap"><b>Le calendrier de contrôles</b><span>Les dates de tes prises de sang et les marqueurs à surveiller à chacune.</span></p>
+      </div>
+      <div>
+        <div class="doc rv" aria-hidden="true">
+          <div class="dh"><span>Portes de sécurité</span><span>Avant / pendant</span></div>
+          <h4>Ce qui doit être bon avant d'avancer</h4>
+          <div class="gate"><span class="bx on"></span>Bilan de départ lu</div>
+          <div class="gate"><span class="bx on"></span>Marqueurs clés dans les repères</div>
+          <div class="gate"><span class="bx on"></span>Médecin dans la boucle</div>
+          <div class="gate"><span class="bx"></span>Contrôle de mi-parcours fait</div>
+          <div class="stop">Signal d'arrêt → tu arrêtes et tu consultes</div>
+        </div>
+        <p class="doc-cap"><b>Les portes et les signaux d'arrêt</b><span>Les conditions pour démarrer et continuer, et ce qui doit te faire arrêter.</span></p>
+      </div>
+    </div>
+
+    <ul class="contents">
+      <li><span class="n">01</span><div><h3>L'analyse de ta situation</h3><p>Ton questionnaire très détaillé&#8239;: objectif, historique, ce que tu prends déjà ou envisages, ton quotidien, et ton bilan sanguin si tu en as un.</p></div></li>
+      <li><span class="n">02</span><div><h3>Ton protocole sur mesure</h3><p>Quoi, dans quel ordre, combien de temps. Comment démarrer, comment passer au plein régime, comment sortir proprement.</p></div></li>
+      <li><span class="n">03</span><div><h3>Ton calendrier de contrôles</h3><p>Quand faire tes prises de sang et quoi regarder à chacune.</p></div></li>
+      <li><span class="n">04</span><div><h3>Tes portes de sécurité et tes signaux d'arrêt</h3><p>Ce qui doit être bon avant de démarrer et de continuer, et ce qui doit te faire stopper.</p></div></li>
+      <li><span class="n">05</span><div><h3>Tes questions par écrit</h3><p>Une série de questions pour bien comprendre ton plan avant de l'appliquer.</p></div></li>
+      <li><span class="n">06</span><div><h3>60 jours d'accès à l'espace PG</h3><p>La bibliothèque de près de 50 fiches, le tracker, la checklist bilan sanguin de 48 points, le calculateur, et Molécules décodées (près de 200 fiches).</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DÉROULÉ -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Comment ça se passe</span>
+    <h2>Quatre étapes, tout par écrit.</h2>
+    <ol class="steps">
+      <li><div><h3>Tu commandes</h3><p>Paiement sécurisé, en une fois ou en 3 fois sans frais avec Klarna si tu es éligible. Tu reçois ton questionnaire.</p></div></li>
+      <li><div><h3>Tu remplis ton questionnaire</h3><p>Très détaillé, pour que ton protocole parte de toi et pas d'une moyenne. Si tu as un bilan sanguin récent, tu le joins.</p></div></li>
+      <li><div><h3>Je construis ton protocole</h3><p>Personnellement, par écrit. Tu le reçois dans ton espace PG, sous 7 jours après ton questionnaire complet.</p></div></li>
+      <li><div><h3>Tu poses tes questions, puis tu appliques seul</h3><p>Une série de questions écrites pour bien comprendre ton plan. Ensuite, tu avances en autonomie, avec ton espace PG pendant 60 jours.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CE QUE CE N'EST PAS -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">En toute franchise</span>
+    <h2>Ce que le Protocole PG n'est pas.</h2>
+    <p>Pas d'entraînement ni de nutrition sur mesure, pas de visio, pas de suivi chaque semaine, pas d'ajustement selon tes résultats, pas de garantie. <b>Tu appliques seul.</b> C'est ce qui permet ce format.</p>
+    <p class="muted">Si tu veux que je lise tes contrôles, que j'ajuste avec toi et que je te suive jusqu'au résultat, c'est l'accompagnement.</p>
+    <div class="cmp-wrap rv">
+      <table class="cmp">
+        <thead><tr><th scope="col"></th><th scope="col" class="me">Protocole PG</th><th scope="col">Accompagnement</th></tr></thead>
+        <tbody>
+          <tr><td>Protocole sur mesure, écrit</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Calendrier de contrôles, portes, signaux d'arrêt</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Questions écrites sur ton plan</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Espace PG, bibliothèque, tracker</td><td>60 jours</td><td class="y">✓</td></tr>
+          <tr><td>Entraînement et nutrition sur mesure</td><td class="n">✕</td><td class="y">✓</td></tr>
+          <tr><td>Lecture de tes contrôles et ajustements</td><td class="n">✕</td><td class="y">✓</td></tr>
+          <tr><td>Suivi chaque semaine et WhatsApp direct</td><td class="n">✕</td><td class="y">✓</td></tr>
+          <tr><td>Visios</td><td class="n">✕</td><td class="y">✓</td></tr>
+          <tr><td>Garantie</td><td class="n">✕</td><td class="y">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cta-row">
+      <a class="btn ghost" href="https://pierregourdonpro-lab.github.io/">Découvrir l'accompagnement · réserve un appel</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUI EST PIERRE -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Qui écrit ton protocole</span>
+    <h2>Je connais de l'intérieur ce que je recommande.</h2>
+    <p>Adolescent, j'ai passé un an hospitalisé en clinique à cause de l'anorexie. Au plus bas, je pesais 46&nbsp;kg. Aujourd'hui, j'en pèse 96&#8239;: 50 kg repris, en partant du pire.</p>
+    <div class="ba">
+      <figure><img src="img/avant.jpg" alt="Pierre adolescent, très mince" loading="lazy"><figcaption>Avant</figcaption></figure>
+      <figure><img src="img/apres.jpg" alt="Pierre aujourd'hui" loading="lazy"><figcaption>Aujourd'hui</figcaption></figure>
+    </div>
+    <p>Depuis 2020, j'expérimente sur moi et je documente tout en vidéo, bilans sanguins compris&#8239;: ce qui marche, ce qui ne marche pas, les effets secondaires, et ce que j'ai arrêté. Près de 300 vidéos, sans langue de bois.</p>
+    <p>C'est cette expérience, et celle de mes clients accompagnés, que je mets dans ton protocole. Je ne suis pas médecin&#8239;: je t'encourage à garder le tien dans la boucle, avec tes analyses.</p>
+    <p class="pull">«&#8239;Sa transparence, sa franchise et [son] retour terrain sans bullshit.&#8239;» <span class="muted" style="display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;margin-top:.5rem;font-weight:400">Avis client, sur ce qui l'a décidé</span></p>
+  </div>
+</section>
+
+<!-- PREUVES -->
+<section>
+  <div class="wrap wide">
+    <span class="eyebrow">Ils ont travaillé avec moi</span>
+    <h2>Des clients accompagnés par Pierre.</h2>
+    <p class="muted">Ces clients ont suivi l'accompagnement complet. Ils montrent comment je travaille&#8239;: mesurer, calibrer, contrôler.</p>
+    <div class="results">
+      <article class="card rv">
+        <header><h3>Thomas</h3><span class="who">Étude de cas</span></header>
+        <button class="yt" type="button" data-yt="zp6zrBKKp6A" aria-label="Lire l'étude de cas complète de Thomas" style="background-image:url('https://i.ytimg.com/vi/zp6zrBKKp6A/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir l'étude de cas</span></button>
+        <dl class="lab"><div><dt>Prise de masse</dt><dd>83,5 kg → <em>97,4 kg</em></dd></div><div><dt>Résultats en</dt><dd>3 mois et demi</dd></div></dl>
+        <blockquote>Les prises de sang et tout, si j'ai personne pour les contrôler, il y a moyen que j'arrête. C'est quand même une sécurité.</blockquote>
+        <blockquote>En vrai, je maîtrisais pas tant, c'est juste que tu m'as expliqué. Et après, c'est pas compliqué.</blockquote>
+      </article>
+      <article class="card rv">
+        <header><h3>Edgar</h3><span class="who">36 ans · Hyrox</span></header>
+        <button class="yt" type="button" data-yt="6SNguWBrQ0Y" aria-label="Lire le témoignage vidéo d'Edgar" style="background-image:url('https://i.ytimg.com/vi/6SNguWBrQ0Y/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage</span></button>
+        <dl class="lab"><div><dt>Poids</dt><dd><em>−12 kg</em>, muscle préservé</dd></div><div><dt>Temps Hyrox</dt><dd>1h15 → <em>1h09</em></dd></div></dl>
+        <blockquote>Avec toi, je pense que j'ai acheté du temps surtout. […] J'achète les erreurs des autres en fait, et du coup ça permet d'avancer plus vite.</blockquote>
+        <blockquote>Ça fait pas trop vendeur. Tu dis les choses en disant les côtés positifs et les côtés négatifs, les choses comme elles sont.</blockquote>
+      </article>
+      <article class="card rv">
+        <header><h3>Jonathan</h3><span class="who">Entrepreneur</span></header>
+        <button class="yt" type="button" data-yt="SIWLD5gcavw" aria-label="Lire le témoignage vidéo de Jonathan" style="background-image:url('https://i.ytimg.com/vi/SIWLD5gcavw/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage</span></button>
+        <dl class="lab"><div><dt>Poids</dt><dd>77,5 kg → <em>71,5 kg</em></dd></div><div><dt>Résultats en</dt><dd>2 mois</dd></div></dl>
+        <blockquote>Les recherches seules, ça peut être à double tranchant parce qu'on peut partir dans une mauvaise direction. […] Faut faire plus confiance à l'expérience qu'à l'IA.</blockquote>
+      </article>
+      <article class="card rv">
+        <header><h3>Kevin</h3><span class="who">35 ans</span></header>
+        <button class="yt" type="button" data-yt="K8AqpLDQbZk" aria-label="Lire le témoignage vidéo de Kevin" style="background-image:url('https://i.ytimg.com/vi/K8AqpLDQbZk/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage</span></button>
+        <dl class="lab"><div><dt>Poids</dt><dd><em>+10 kg</em></dd></div><div><dt>Développé couché</dt><dd>80 kg → <em>90 kg</em></dd></div></dl>
+        <blockquote>J'en ai vraiment pour mon argent. Ils m'ont pas vendu du rêve. C'était tellement bien organisé, tellement bien structuré.</blockquote>
+      </article>
+      <article class="card rv">
+        <header><h3>Sébastien</h3><span class="who">Manager audit en banque</span></header>
+        <dl class="lab"><div><dt>Poids</dt><dd>94,4 kg → <em>86,0 kg</em></dd></div><div><dt>Résultats en</dt><dd>4 mois</dd></div></dl>
+        <blockquote>C'est mon outil de travail, mon cerveau. Je peux pas me permettre, pour être beau, d'abîmer mon outil de travail. L'idée, c'est optimiser au max en restant dans la sécurité.</blockquote>
+        <blockquote>Tout ton discours autour des prises de sang, ça permet aussi d'avoir de la donnée.</blockquote>
+      </article>
+      <article class="card rv">
+        <header><h3>Jean-François</h3><span class="who">51 ans</span></header>
+        <button class="yt" type="button" data-yt="Wde0vIMTZ4A" aria-label="Lire le témoignage vidéo de Jean-François" style="background-image:url('https://i.ytimg.com/vi/Wde0vIMTZ4A/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage</span></button>
+        <dl class="lab"><div><dt>Poids</dt><dd>88 kg → <em>80 kg</em></dd></div><div><dt>Tour de taille</dt><dd>88 → <em>81 cm</em></dd></div></dl>
+        <blockquote>Moi tout seul, j'aurais pas vu d'où venait le problème. J'ai besoin d'avoir quelqu'un qui sait lire tout ça.</blockquote>
+      </article>
+    </div>
+    <p class="disclaim">Résultats individuels, obtenus avec un accompagnement complet. Chaque corps réagit différemment.</p>
+  </div>
+</section>
+
+<!-- SANTÉ -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Ta santé d'abord</span>
+    <h2>Mesurer avant de modifier.</h2>
+    <p>Ton bilan sanguin est <b>optionnel</b>, mais je te le conseille vraiment&#8239;: avec ton bilan, ton protocole est encore plus précis. Tu n'en as pas de récent&#8239;? La checklist bilan sanguin de 48 points est incluse, avec une version à montrer à ton médecin.</p>
+    <div class="safe">
+      <div class="rv"><span class="tag">01 · Bilan conseillé</span><p>Il permet de partir de tes vrais chiffres, et de savoir ce qui doit être surveillé chez toi.</p></div>
+      <div class="rv"><span class="tag">02 · Médecin dans la boucle</span><p>Ton médecin reste ton premier interlocuteur pour ta santé. Ton protocole écrit se montre facilement.</p></div>
+      <div class="rv"><span class="tag">03 · Signaux d'arrêt</span><p>Ton protocole liste ce qui doit te faire arrêter. Si l'un d'eux apparaît, tu arrêtes et tu consultes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE STACK + PRIX -->
+<section id="prix">
+  <div class="wrap">
+    <span class="eyebrow">Tout ce qui est inclus</span>
+    <h2>Ton Protocole PG, en détail.</h2>
+    <ul class="stack">
+      <li><h3>L'analyse de ton questionnaire (et de ton bilan si tu en as un)</h3><span class="val">Valeur <s>900 €</s> · <b>inclus</b></span><p>Ton objectif, ton historique, ce que tu prends déjà ou envisages, ton quotidien.</p></li>
+      <li><h3>Ton protocole sur mesure, écrit personnellement</h3><span class="val">Valeur <s>2 500 €</s> · <b>inclus</b></span><p>Démarrage, plein régime, sortie&#8239;: quoi, dans quel ordre, combien de temps.</p></li>
+      <li><h3>Tes portes de sécurité et tes signaux d'arrêt</h3><span class="val">Valeur <s>600 €</s> · <b>inclus</b></span><p>Ce qui doit être bon avant de démarrer et de continuer, et ce qui doit te faire arrêter.</p></li>
+      <li><h3>Ton calendrier de contrôles sanguins</h3><span class="val">Valeur <s>400 €</s> · <b>inclus</b></span><p>Quand refaire ta prise de sang, et quoi regarder à chaque fois.</p></li>
+      <li><h3>Une série de questions écrites sur ton plan</h3><span class="val">Valeur <s>500 €</s> · <b>inclus</b></span><p>Pour bien comprendre ton protocole avant de l'appliquer.</p></li>
+      <li><h3>Ton espace PG pendant 60 jours</h3><span class="val">Valeur <s>470 €</s> · <b>inclus</b></span><p>Ton protocole, ton tracker et le calculateur, sur ton téléphone.</p></li>
+      <li><h3>La bibliothèque PG Protocol</h3><span class="val">Valeur <s>500 €</s> · <b>inclus</b></span><p>Près de 50 fiches pratiques pour chaque situation.</p></li>
+      <li><h3>La checklist bilan sanguin (48 points)</h3><span class="val">Valeur <s>100 €</s> · <b>inclus</b></span><p>Les marqueurs à faire, et une version à montrer à ton médecin.</p></li>
+      <li><h3>Molécules décodées</h3><span class="val"><b>Inclus</b></span><p>Près de 200 fiches&#8239;: bénéfices, risques, suivi à faire.</p></li>
+    </ul>
+    <div class="total"><span>Valeur totale estimée</span><b>5 970 €</b></div>
+    <p class="valnote">Ces éléments ne sont pas vendus séparément.</p>
+
+    <div class="pricebox rv">
+      <span class="tag">Protocole PG</span>
+      <div class="price"><b>597 €</b><span>ou 3 × 199 € sans frais avec Klarna*</span></div>
+      <!-- shortcut: tant que STRIPE_URL est vide, le bouton ouvre WhatsApp ; remplacer par le lien Stripe dès qu'il existe -->
+      <a class="btn" id="payer" href="https://wa.me/33762612321?text=Salut%20Pierre%2C%20je%20veux%20mon%20Protocole%20PG">Je veux mon Protocole PG →</a>
+      <ul>
+        <li>Écrit personnellement par Pierre</li>
+        <li>Livré sous 7 jours après ton questionnaire complet</li>
+        <li>Déduit si tu démarres l'accompagnement dans les 30 jours</li>
+      </ul>
+      <p class="fine">* Paiement en 3 fois proposé par Klarna au moment du paiement, si tu es éligible (décision de Klarna). Sinon, paiement en une fois par carte. <a href="/cgv/">Conditions générales de vente</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <span class="eyebrow">Tes questions</span>
+    <h2>Questions fréquentes</h2>
+    <details><summary>Je n'ai pas de bilan sanguin. Je peux quand même commander&#8239;?</summary><p>Oui, le bilan est optionnel. Mais je te le conseille vraiment&#8239;: avec ton bilan, ton protocole est encore plus précis. La checklist bilan sanguin de 48 points est incluse pour le faire facilement.</p></details>
+    <details><summary>Je ne prends encore rien. C'est pour moi&#8239;?</summary><p>Oui. C'est même le meilleur moment&#8239;: tu pars d'un protocole construit sur toi, avec ta sortie et tes contrôles prévus dès le départ, au lieu de rattraper un protocole copié.</p></details>
+    <details><summary>Est-ce que tu me dis où acheter&#8239;?</summary><p>Je ne vends aucun produit et je ne te dirai pas où acheter&#8239;: tu choisis toi-même.</p></details>
+    <details><summary>En combien de temps je reçois mon protocole&#8239;?</summary><p>Sous 7 jours après ton questionnaire complet. Tu le reçois dans ton espace PG.</p></details>
+    <details><summary>Et si j'ai des questions après&#8239;?</summary><p>Tu as une série de questions écrites pour bien comprendre ton plan. Ce sont des questions de compréhension&#8239;: le Protocole PG ne comprend pas d'ajustement selon tes résultats.</p></details>
+    <details><summary>Et si je veux être suivi&#8239;?</summary><p>C'est l'accompagnement&#8239;: entraînement et nutrition sur mesure, lecture de tes contrôles, ajustements, WhatsApp direct et visios dès que c'est utile. Si tu le démarres dans les 30 jours, les 597 € sont déduits. <a href="https://pierregourdonpro-lab.github.io/">Réserve un appel</a>.</p></details>
+    <details><summary>Je fais du sport avec des contrôles antidopage.</summary><p>Dis-le dans ton questionnaire. Ton protocole en tiendra compte, et tu sauras clairement ce qui est compatible ou non avec ta pratique.</p></details>
+    <details><summary>Tout ça reste confidentiel&#8239;?</summary><p>Oui. Ton espace est privé, tes données de santé ne sont jamais partagées, et rien de ton parcours n'est publié sans ton accord écrit.</p></details>
+    <details><summary>Je peux payer en plusieurs fois&#8239;?</summary><p>Oui&#8239;: 3 × 199 € sans frais avec Klarna, si tu es éligible au moment du paiement. Klarna vérifie ton éligibilité en quelques secondes. Sinon, tu paies en une fois par carte.</p></details>
+    <details><summary>Et si je change d'avis&#8239;?</summary><p>Tout est détaillé dans les <a href="/cgv/">conditions générales de vente</a>, droit de rétractation compris.</p></details>
+    <details><summary>Il y a un âge minimum&#8239;?</summary><p>Oui&#8239;: 18 ans et plus, sans exception.</p></details>
+    <details><summary>Tu es médecin&#8239;?</summary><p>Non. Ton protocole ne remplace pas un avis médical&#8239;: ton médecin reste ton premier interlocuteur pour ta santé, et je t'encourage à le garder dans la boucle, avec tes analyses.</p></details>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <span class="eyebrow">À toi de jouer</span>
+    <h2>Arrête de copier. Commence à calibrer.</h2>
+    <p class="lead">Un protocole construit sur toi, avec tes contrôles et ta sortie prévus dès le départ. Écrit personnellement, livré sous 7 jours après ton questionnaire.</p>
+    <div class="cta-row">
+      <a class="btn" href="#prix">Je veux mon Protocole PG →</a>
+      <a class="btn ghost" href="https://pierregourdonpro-lab.github.io/">Je préfère être suivi</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Pierre Gourdon · PG Protocol</b></p>
+    <p>Je ne suis pas médecin. Contenu réservé aux 18 ans et plus. Urgence&#8239;: 15 / 112.</p>
+    <p>Aucun produit n'est vendu. <a href="/cgv/">Conditions générales de vente</a></p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <span>Protocole PG<b>Construit sur toi</b></span>
+  <a class="btn" href="#prix" tabindex="-1">Je le veux →</a>
+</div>
+
+<script>
+// shortcut: lien Stripe pas encore créé ; coller l'URL ici pour remplacer le bouton WhatsApp
+var STRIPE_URL = '';
+(function(){
+  var d = document;
+  if (STRIPE_URL) { var p = d.getElementById('payer'); p.href = STRIPE_URL; }
+  // Vidéos YouTube : lecture au clic
+  d.querySelectorAll('button.yt').forEach(function(b){ b.addEventListener('click', function(){
+    var w = d.createElement('div'); w.className = 'yt-frame';
+    var f = d.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    w.appendChild(f); b.replaceWith(w);
+  }); });
+  // Révélation au défilement (désactivée si mouvement réduit)
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    d.querySelectorAll('section h2, .steps > li, .contents > li, .faq details').forEach(function(el){ el.classList.add('rv'); });
+    d.documentElement.classList.add('js');
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+    d.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  }
+  // Barre collante mobile : visible après le hero, cachée près du prix
+  var st = d.getElementById('sticky'), hero = d.querySelector('.hero'), prix = d.getElementById('prix'), a = st.querySelector('a');
+  function tick(){
+    var show = hero.getBoundingClientRect().bottom < 0 && !(prix.getBoundingClientRect().top < innerHeight && prix.getBoundingClientRect().bottom > 0);
+    st.classList.toggle('show', show); st.setAttribute('aria-hidden', show ? 'false' : 'true'); a.tabIndex = show ? 0 : -1;
+  }
+  addEventListener('scroll', tick, { passive: true }); tick();
+})();
+</script>
+</body>
+</html>
