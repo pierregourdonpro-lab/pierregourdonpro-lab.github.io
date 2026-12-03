@@ -203,7 +203,18 @@ p{margin:0 0 1.1rem;max-width:65ch}
 .valnote{font-size:.86rem;color:var(--muted);margin-top:.8rem}
 .pricebox{margin-top:3rem;padding:clamp(1.4rem,4vw,2.4rem);border:1px solid var(--gold);border-radius:4px;background:linear-gradient(180deg,rgba(240,60,50,.10),rgba(240,60,50,.02)),var(--surface);position:relative;overflow:hidden}
 .pricebox .tag{display:block;margin-bottom:.8rem}
-.pricebox .launch{margin:1rem 0 0;padding:.7rem .9rem;border-left:3px solid var(--gold);background:rgba(240,60,50,.08);font-size:.98rem;color:var(--fg)}
+.cd{margin-top:1.4rem;padding:.9rem 1rem;border:1px solid var(--gold);border-radius:4px;background:rgba(240,60,50,.08)}
+.cd-l{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:.5rem}
+.cd-n{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.cd-n span{display:flex;flex-direction:column;align-items:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cd-n b{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.05;color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cd.done{display:none}
+.stat{margin-top:1.1rem;font-size:.98rem;color:var(--muted)}
+.stat b{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--gold);margin-right:.35rem}
+.compare{margin-top:1.1rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.compare span{background:var(--surface);padding:.65rem .7rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.compare b{display:block;font-family:var(--display);font-size:1.25rem;letter-spacing:-.01em;text-transform:none;color:var(--fg);margin-top:.2rem}
+.compare .save b{color:var(--gold)}
 .price b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(3rem,10vw,4.6rem);letter-spacing:-.04em;line-height:1;color:var(--fg)}
 .price span{display:block;margin-top:.5rem;color:var(--fg);font-size:1.05rem}
 .pricebox .btn{width:100%;margin-top:1.6rem;font-size:1.12rem}
@@ -255,6 +266,8 @@ footer p{margin:0 0 .5rem}
         <a class="btn" href="#prix">Je veux mon Protocole PG →</a>
         <span class="btn-note">597 € jusqu'au 31/12 · 797 € à partir du 1er janvier</span>
       </div>
+      <div class="cd" data-cd aria-live="off"><span class="cd-l">Le tarif de lancement se termine dans</span><div class="cd-n"><span><b data-d>--</b>jours</span><span><b data-h>--</b>heures</span><span><b data-m>--</b>min</span><span><b data-s>--</b>sec</span></div></div>
+      <p class="stat"><b>500+</b> protocoles conçus depuis mes débuts sur YouTube en 2022</p>
       <ul class="specs">
         <li><b>Format</b>Protocole écrit, à ton nom</li>
         <li><b>Base</b>Ton questionnaire détaillé</li>
@@ -416,6 +429,7 @@ footer p{margin:0 0 .5rem}
       <figure><img src="img/apres.jpg" alt="Pierre aujourd'hui" loading="lazy"><figcaption>Aujourd'hui</figcaption></figure>
     </div>
     <p>Depuis 2020, j'expérimente sur moi et je documente tout en vidéo, bilans sanguins compris&#8239;: ce qui marche, ce qui ne marche pas, les effets secondaires, et ce que j'ai arrêté. Près de 300 vidéos, sans langue de bois.</p>
+    <p>Depuis mes débuts sur YouTube en 2022, j'ai conçu <b class="gold">plus de 500 protocoles différents</b>. Chacun m'a appris quelque chose, et tout ça nourrit le tien.</p>
     <p>C'est cette expérience, et celle de mes clients accompagnés, que je mets dans ton protocole. Je ne suis pas médecin&#8239;: je t'encourage à garder le tien dans la boucle, avec tes analyses.</p>
     <p class="pull">«&#8239;Sa transparence, sa franchise et [son] retour terrain sans bullshit.&#8239;» <span class="muted" style="display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;margin-top:.5rem;font-weight:400">Avis client, sur ce qui l'a décidé</span></p>
   </div>
@@ -507,7 +521,8 @@ footer p{margin:0 0 .5rem}
     <div class="pricebox rv">
       <span class="tag">Protocole PG · tarif de lancement</span>
       <div class="price"><b>597 €</b><span>ou 3 × 199 € sans frais avec Klarna*</span></div>
-      <p class="launch">Prix de lancement jusqu'au <b>31 décembre 2026</b>. À partir du 1er janvier, le Protocole PG passe à <b>797 €</b>.</p>
+      <div class="compare"><span>Aujourd'hui<b>597 €</b></span><span>Dès le 1er janvier<b>797 €</b></span><span class="save">Tu économises<b>200 €</b></span></div>
+      <div class="cd" data-cd aria-live="off"><span class="cd-l">Le prix passe à 797 € dans</span><div class="cd-n"><span><b data-d>--</b>jours</span><span><b data-h>--</b>heures</span><span><b data-m>--</b>min</span><span><b data-s>--</b>sec</span></div></div>
       
       <a class="btn" id="payer" href="https://wa.me/33762612321?text=Salut%20Pierre%2C%20je%20veux%20mon%20Protocole%20PG">Je veux mon Protocole PG →</a>
       <ul>
@@ -562,7 +577,7 @@ footer p{margin:0 0 .5rem}
 </footer>
 
 <div class="sticky" id="sticky" aria-hidden="true">
-  <span>Lancement · jusqu'au 31/12<b>597 € · puis 797 €</b></span>
+  <span>597 € · puis 797 €<b data-cdmini>jusqu'au 31/12</b></span>
   <a class="btn" href="#prix" tabindex="-1">Je le veux →</a>
 </div>
 
@@ -594,6 +609,20 @@ var STRIPE_URL = 'https://buy.stripe.com/00w4gA89c8JbeCM5IfgYU2D';
     st.classList.toggle('show', show); st.setAttribute('aria-hidden', show ? 'false' : 'true'); a.tabIndex = show ? 0 : -1;
   }
   addEventListener('scroll', tick, { passive: true }); tick();
+  // Compte à rebours RÉEL : fin du tarif de lancement le 31/12/2026 à minuit (Paris), hausse à 797 € tenue le 01/01
+  var END = Date.parse('2027-01-01T00:00:00+01:00'), boxes = d.querySelectorAll('[data-cd]'), mini = d.querySelector('[data-cdmini]');
+  function z(n){ return (n < 10 ? '0' : '') + n; }
+  function cd(){
+    var t = Math.max(0, END - Date.now()), j = Math.floor(t/864e5), h = Math.floor(t/36e5)%24, m = Math.floor(t/6e4)%60, sec = Math.floor(t/1e3)%60;
+    boxes.forEach(function(b){
+      if (!t) { b.classList.add('done'); return; }
+      b.querySelector('[data-d]').textContent = j; b.querySelector('[data-h]').textContent = z(h);
+      b.querySelector('[data-m]').textContent = z(m); b.querySelector('[data-s]').textContent = z(sec);
+    });
+    if (mini) mini.textContent = t ? 'Fin dans ' + j + ' j ' + z(h) + ':' + z(m) + ':' + z(sec) : '';
+    if (t) setTimeout(cd, 1000);
+  }
+  cd();
 })();
 </script>
 <script src="/assets/rouge.js" defer></script>
