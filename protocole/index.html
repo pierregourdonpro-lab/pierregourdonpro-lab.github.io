@@ -76,7 +76,7 @@ p{margin:0 0 1.1rem;max-width:65ch}
 .specs li{background:var(--bg);padding:.8rem 1rem;font-size:.92rem;color:var(--muted);min-width:0}
 .specs b{display:block;font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.15rem}
 .hero-photo{margin:0;position:relative}
-.hero-photo img{display:block;width:100%;height:auto;border-radius:3px;border:1px solid var(--line);filter:saturate(.92)}
+.hero-photo img{display:block;width:100%;height:auto;max-height:78vh;object-fit:cover;object-position:50% 20%;border-radius:3px;border:1px solid var(--line);filter:saturate(.92)}
 .hero-photo figcaption{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.6rem;display:flex;justify-content:space-between}
 .hero-photo::before{content:"";position:absolute;inset:-10px 10px 10px -10px;border:1px solid var(--gold);border-radius:3px;z-index:-1;opacity:.6}
 @media (max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-photo{max-width:22rem;margin:1rem auto 0}.hero-photo img{max-height:52vh;object-fit:cover;object-position:50% 15%}}
@@ -209,6 +209,12 @@ p{margin:0 0 1.1rem;max-width:65ch}
 .cd-n span{display:flex;flex-direction:column;align-items:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .cd-n b{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.05;color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .cd.done{display:none}
+.gal{margin-top:1.4rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.gal figure{margin:0;overflow:hidden;border-radius:3px;border:1px solid var(--line);aspect-ratio:3/4}
+.gal img,.gal video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.gal .gal-v{grid-row:span 2;aspect-ratio:auto}
+.gal-cap{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.6rem}
+@media (max-width:520px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .gal-v{grid-column:span 2;grid-row:auto;aspect-ratio:4/5}}
 .stat{margin-top:1.1rem;font-size:.98rem;color:var(--muted)}
 .stat b{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--gold);margin-right:.35rem}
 .compare{margin-top:1.1rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
@@ -276,7 +282,7 @@ footer p{margin:0 0 .5rem}
       </ul>
     </div>
     <figure class="hero-photo">
-      <img src="img/pierre.jpg" alt="Pierre Gourdon, fondateur du PG Protocol" width="900" height="1200">
+      <img src="img/hero-v2.jpg" alt="Pierre Gourdon, fondateur du PG Protocol" width="900" height="1588">
       <figcaption><span>Pierre Gourdon</span><span>Fondateur du PG Protocol</span></figcaption>
     </figure>
   </div>
@@ -428,6 +434,14 @@ footer p{margin:0 0 .5rem}
       <figure><img src="img/avant.jpg" alt="Pierre adolescent, très mince" loading="lazy"><figcaption>Avant</figcaption></figure>
       <figure><img src="img/apres.jpg" alt="Pierre aujourd'hui" loading="lazy"><figcaption>Aujourd'hui</figcaption></figure>
     </div>
+    <div class="gal">
+      <figure class="gal-v"><video src="img/physique-loop.mp4" poster="img/physique-loop.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Pierre aujourd'hui, torse nu"></video></figure>
+      <figure><img src="img/entrainement.jpg" alt="Pierre à l'entraînement" loading="lazy"></figure>
+      <figure><img src="img/debardeur-rouge.jpg" alt="Pierre en débardeur" loading="lazy"></figure>
+      <figure><img src="img/profil.jpg" alt="Pierre de profil, en débardeur" loading="lazy"></figure>
+      <figure><img src="img/jambes.jpg" alt="Pierre, jambes" loading="lazy"></figure>
+    </div>
+    <p class="gal-cap">Aujourd'hui, à 96&nbsp;kg. Construit en mesurant tout, bilans sanguins compris.</p>
     <p>Depuis 2020, j'expérimente sur moi et je documente tout en vidéo, bilans sanguins compris&#8239;: ce qui marche, ce qui ne marche pas, les effets secondaires, et ce que j'ai arrêté. Près de 300 vidéos, sans langue de bois.</p>
     <p>Depuis mes débuts sur YouTube en 2022, j'ai conçu <b class="gold">plus de 500 protocoles différents</b>. Chacun m'a appris quelque chose, et tout ça nourrit le tien.</p>
     <p>C'est cette expérience, et celle de mes clients accompagnés, que je mets dans ton protocole. Je ne suis pas médecin&#8239;: je t'encourage à garder le tien dans la boucle, avec tes analyses.</p>
