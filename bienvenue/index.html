@@ -40,6 +40,7 @@ footer { margin-top: 3rem; font-size: .85rem; color: var(--muted); }
 :root[data-theme="audit"] .steps li.now { box-shadow: 0 24px 60px -36px rgba(122,90,28,.5); }
 </style>
 <link rel="stylesheet" href="/assets/ambre.css">
+<script>/* charte par offre : Pilotage léger en bleu, Protocole PG en rouge */try{var m=location.search.match(/[?&]offre=(pilotage|protocole)\b/i);if(m){var t={pilotage:"bleu",protocole:"rouge"}[m[1].toLowerCase()];document.querySelector('link[href="/assets/ambre.css"]').href="/assets/"+t+".css";document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
 <style id="pg-logo-style">.brand b.has-logo{display:inline-flex;align-items:center;gap:.75rem}.brand b.has-logo::before{content:none}.pg-logo{height:22px;width:auto;display:block;flex:none}.pg-logo .pg{fill:url(#pgLogoGrad)}.pg-logo .sm{fill:#fff}:root.ambre-light .pg-logo .sm,:root[data-theme="audit"] .pg-logo .sm{fill:var(--fg,#120D08)}.pg-topbar{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:18px 0 4px}.pg-topbar .pg-logo{height:20px}.brand b.has-logo span{white-space:nowrap}@media (max-width:640px){.brand:has(b.has-logo)>span{display:none}}@media print{.pg-topbar{display:none}}</style>
 </head>
 <body>
@@ -114,6 +115,6 @@ footer { margin-top: 3rem; font-size: .85rem; color: var(--muted); }
   }
 })();
 </script>
-<script src="/assets/ambre.js" defer></script>
+<script>document.write('<script src="/assets/'+({bleu:"bleu",rouge:"rouge"}[document.documentElement.getAttribute("data-theme")]||"ambre")+'.js" defer><\/script>')</script>
 </body>
 </html>
