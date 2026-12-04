@@ -97,3 +97,11 @@ input[type=checkbox]{accent-color:#FF8A2A}
 .cal-wrap{border-radius:22px;padding:2px;background:conic-gradient(from var(--ang,0deg),rgba(255,255,255,.06) 0 55%,#FFB547 70%,#FF5A1F 80%,rgba(255,255,255,.06) 92%);animation:spin 8s linear infinite}
 .cal-wrap .calendly-inline-widget{border-radius:20px;overflow:hidden;background:#121014}
 @media (prefers-reduced-motion:reduce){.cal-wrap{animation:none}}
+
+/* logo PG SARMS dans la pastille (couleurs = variables de la page) */
+.brand b.has-logo{display:inline-flex;align-items:center;gap:.75rem}
+.brand b.has-logo::before{content:none}
+.pg-logo{height:22px;width:auto;display:block;flex:none}
+.pg-logo .pg{fill:url(#pgLogoGrad)}
+.pg-logo .sm{fill:#fff}
+:root.ambre-light .pg-logo .sm{fill:var(--fg)}
