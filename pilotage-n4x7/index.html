@@ -220,6 +220,11 @@ p{margin:0 0 1.1rem;max-width:65ch}
 .compare .save b{color:var(--gold)}
 .price b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(3rem,10vw,4.6rem);letter-spacing:-.04em;line-height:1;color:var(--fg)}
 .price span{display:block;margin-top:.5rem;color:var(--fg);font-size:1.05rem}
+.pricebox ul.modes{margin:1.2rem 0 0;gap:.55rem;font-size:.98rem;color:var(--fg)}
+.pricebox ul.modes li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.pricebox ul.modes li::before{content:none}
+.pricebox ul.modes b{color:var(--gold);font-weight:700;white-space:nowrap}
+@media (max-width:560px){.pricebox ul.modes li{flex-direction:column;gap:.15rem}}
 .pricebox .btn{width:100%;margin-top:1.6rem;font-size:1.12rem}
 .pricebox ul{list-style:none;padding:0;margin:1.3rem 0 0;display:grid;gap:.4rem;font-size:.92rem;color:var(--muted)}
 .pricebox ul li::before{content:"— ";color:var(--gold)}
@@ -278,7 +283,7 @@ footer p{margin:0 0 .5rem}
       </ul>
     </div>
     <figure class="hero-photo">
-      <img src="../protocole/img/hero-v3.jpg" alt="Pierre Gourdon, fondateur du PG Protocol" width="900" height="1200">
+      <img src="../offre/img/pierre.jpg" alt="Pierre Gourdon, fondateur du PG Protocol" width="900" height="1200">
       <figcaption><span>Pierre Gourdon</span><span>Fondateur du PG Protocol</span></figcaption>
     </figure>
   </div>
@@ -380,7 +385,7 @@ footer p{margin:0 0 .5rem}
     <span class="eyebrow">Comment ça se passe</span>
     <h2>Six mois, quatre temps.</h2>
     <ol class="steps">
-      <li><div><h3>Tu démarres</h3><p>Paiement sécurisé, en une fois ou en 6 mensualités. Tu reçois ton questionnaire.</p></div></li>
+      <li><div><h3>Tu démarres</h3><p>Paiement sécurisé, en une fois, en 6 mensualités, ou sans frais avec Klarna ou PayPal si tu es éligible. Tu reçois ton questionnaire.</p></div></li>
       <li><div><h3>On lance ensemble</h3><p>Ton questionnaire, puis une visio de lancement pour poser ton objectif et ta stratégie.</p></div></li>
       <li><div><h3>Je construis ton protocole</h3><p>Personnellement, par écrit, dans ton espace PG.</p></div></li>
       <li><div><h3>On ajuste jusqu'au mois 6</h3><p>À chaque bilan sanguin et à chaque point du mois. Entre les deux, tu avances seul, avec WhatsApp si ça bloque.</p></div></li>
@@ -423,10 +428,10 @@ footer p{margin:0 0 .5rem}
       <figure><img src="../protocole/img/apres.jpg" alt="Pierre aujourd'hui" loading="lazy"><figcaption>Aujourd'hui</figcaption></figure>
     </div>
     <div class="gal">
-      <figure class="gal-v"><video src="../protocole/img/physique-loop-v2.mp4" poster="../protocole/img/physique-loop-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Pierre aujourd'hui, torse nu"></video></figure>
+      <figure class="gal-v"><img src="../offre/img/pierre-v2.jpg" alt="Pierre aujourd'hui, torse nu" loading="lazy"></figure>
       <figure><img src="../protocole/img/entrainement-v2.jpg" alt="Pierre à l'entraînement" loading="lazy"></figure>
       <figure><img src="../protocole/img/rouge-v2.jpg" alt="Pierre en débardeur" loading="lazy"></figure>
-      <figure><img src="../protocole/img/profil-v2.jpg" alt="Pierre de profil, en débardeur" loading="lazy"></figure>
+      <figure><img src="../protocole/img/hero-v3.jpg" alt="Pierre Gourdon" loading="lazy"></figure>
       <figure><img src="../protocole/img/jambes-v2.jpg" alt="Pierre, jambes" loading="lazy"></figure>
     </div>
     <p class="gal-cap">Aujourd'hui, à 96&nbsp;kg. Construit en mesurant tout, bilans sanguins compris.</p>
@@ -510,7 +515,13 @@ footer p{margin:0 0 .5rem}
     <h2>Le Pilotage léger, en détail.</h2>
     <div class="pricebox rv">
       <span class="tag">Pilotage léger · 6 mois</span>
-      <div class="price"><b>1 997 €</b><span>ou 6 × 333 €, prélevés chaque mois sur ta carte</span></div>
+      <div class="price"><b>1 997 €</b><span>en une fois, ou réparti comme tu préfères</span></div>
+      <ul class="modes">
+        <li><b>En une fois</b>1 997 €</li>
+        <li><b>6 mensualités</b>6 × 333 €, prélevés chaque mois sur ta carte</li>
+        <li><b>Klarna, 3 fois sans frais</b>environ 666 € par mois, si tu es éligible</li>
+        <li><b>PayPal, 4 fois sans frais</b>environ 500 € par mois, avec un compte PayPal en France, si tu es éligible</li>
+      </ul>
       <a class="btn" id="payer" href="https://wa.me/33762612321?text=Salut%20Pierre%2C%20je%20d%C3%A9marre%20mon%20Pilotage%20l%C3%A9ger">Je démarre mon Pilotage →</a>
       <ul>
         <li>Questionnaire et visio de lancement</li>
@@ -520,7 +531,7 @@ footer p{margin:0 0 .5rem}
         <li>WhatsApp dès qu'il y a un blocage, réponse sous 48 h</li>
         <li>Ton espace PG pendant 6 mois</li>
       </ul>
-      <p class="fine">Après le paiement, tu reçois ton questionnaire, puis ton accès à ton espace et ta visio de lancement. Les produits ne sont compris dans aucune formule. <a href="/cgv/">Conditions générales de vente</a>.</p>
+      <p class="fine">Klarna et PayPal décident seuls de ton éligibilité au moment du paiement&#8239;: si l'un refuse, essaie l'autre. Après le paiement, tu reçois ton questionnaire, puis ton accès à ton espace et ta visio de lancement. Les produits ne sont compris dans aucune formule. <a href="/cgv/">Conditions générales de vente</a>.</p>
     </div>
   </div>
 </section>
