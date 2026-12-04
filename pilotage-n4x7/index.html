@@ -2,205 +2,588 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Pilotage léger · PG Protocol</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Pilotage léger · Pierre Gourdon</title>
+<meta name="description" content="Ta stratégie sur mesure, ajustée à chacun de tes bilans sanguins, pendant 6 mois.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pilotage léger · Pierre Gourdon">
+<meta property="og:description" content="Ta stratégie sur mesure, pilotée par tes bilans sanguins, pendant 6 mois.">
+<meta property="og:image" content="https://pierregourdonpro-lab.github.io/og-image-ambre1.jpg">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root {
-  --bg: #0E0D0B; --surface: #17140F; --surface2: #1D1913; --line: #2A251C;
-  --fg: #EFE8DC; --muted: #A0978A; --gold: #C9A45C; --gold-hi: #E2C285; --on-gold: #0B0B0B;
-  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-  color-scheme: dark;
+/* Pilotage léger : même structure que le Protocole PG, en bleu acier (ni ambre ni rouge). */
+:root{
+  --bg:#141210; --surface:#1B1815; --surface2:#221E19; --line:rgba(60,160,255,.18); --line2:rgba(255,255,255,.07);
+  --fg:#EFE8DC; --muted:#A79E90; --gold:#5CC8FF; --gold-hi:#9ADDFF; --on-gold:#141210; --red:#D9826A;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif; --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body {
-  background: radial-gradient(ellipse 70% 45% at 72% 0%, rgba(214,150,62,.17), transparent 70%) no-repeat,
-              radial-gradient(ellipse 60% 40% at 15% 100%, rgba(214,150,62,.07), transparent 70%) no-repeat, var(--bg);
-  color: var(--fg); font-family: var(--body); font-size: 1.125rem; line-height: 1.6; -webkit-font-smoothing: antialiased;
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  background-color:var(--bg);
+  background-image:linear-gradient(rgba(60,160,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(60,160,255,.055) 1px,transparent 1px),radial-gradient(70% 40% at 80% 0%,rgba(60,160,255,.12),transparent 70%);
+  background-size:40px 40px,40px 40px,100% 100%;
+  color:var(--fg); font-family:var(--body); font-size:1.0625rem; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden;
 }
-.wrap { max-width: 60rem; margin: 0 auto; padding: 0 max(16px, 4vw); }
-section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
-.eyebrow { font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
-h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; line-height: 1.12; margin: .4rem 0 1rem; }
-h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
-h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
-h3 { font-size: 1.2rem; margin: 0 0 .35rem; }
-p { margin: 0 0 1rem; }
-.muted { color: var(--muted); }
-.gold { color: var(--gold-hi); }
+a{color:var(--gold-hi)}
+img{max-width:100%}
+.wrap{max-width:46rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wide{max-width:66rem}
+section{padding-block:clamp(4rem,9vw,7rem);border-top:1px solid var(--line)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.6vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.85rem,4.4vw,2.75rem);font-weight:700;margin-bottom:1.6rem;padding-bottom:.9rem;position:relative}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:3.2rem;height:3px;background:var(--gold)}
+h3{font-size:1.25rem;font-weight:700;letter-spacing:-.015em}
+p{margin:0 0 1.1rem;max-width:65ch}
+.tag,.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.eyebrow::before{content:"";width:18px;height:1px;background:var(--gold)}
+.lead{font-size:1.2rem}
+.muted{color:var(--muted)}
+.gold{color:var(--gold)}
+.mark{background:linear-gradient(transparent 62%,rgba(60,160,255,.35) 62%);padding:0 .1em}
 
-/* Haut */
-.top { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; font-family: var(--mono); font-size: .8rem; color: var(--muted); letter-spacing: .08em; }
-.hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; padding: 3rem 0 4.5rem; }
-.hero img { width: 100%; border-radius: 22px; box-shadow: 0 30px 80px rgba(214,150,62,.18); }
-.lead { font-size: 1.25rem; color: #D9D0C2; }
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:var(--gold);color:var(--on-gold);text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.06rem;padding:1.05rem 1.6rem;border-radius:4px;box-shadow:0 14px 40px -16px rgba(60,160,255,.8);transition:background .15s,transform .15s}
+.btn:hover{background:var(--gold-hi)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--gold-hi);border:1px solid var(--gold);box-shadow:none}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.cta-row{display:flex;flex-wrap:wrap;gap:.9rem 1.4rem;align-items:center;margin-top:2rem}
+.btn-note{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;color:var(--muted)}
 
-/* Objectif remplissable */
-.goal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
-.goal > div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; }
-.goal label { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
-.goal input { width: 100%; background: transparent; border: 0; border-bottom: 1px dashed var(--line); color: var(--fg); font-family: var(--display); font-size: 1.5rem; font-weight: 600; padding: .1rem 0; outline: none; }
-.goal input:focus { border-bottom-color: var(--gold); }
-.goal input::placeholder { color: #5E564A; }
-.goal > div.target { border-color: var(--gold); }
+/* Hero */
+.hero{border-top:0;padding-block:clamp(1.5rem,5vw,3rem) clamp(3.5rem,8vw,6rem)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:clamp(2.2rem,6vw,4rem);font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:.9rem}
+.brand b{color:var(--fg);font-weight:500}
+.brand .ref{color:var(--gold)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.hero h1 .u{display:block;color:var(--gold)}
+.hero .lead{margin-top:1.5rem}
+.specs{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.specs li{background:var(--bg);padding:.8rem 1rem;font-size:.92rem;color:var(--muted);min-width:0}
+.specs b{display:block;font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.15rem}
+.hero-photo{margin:0;position:relative}
+.hero-photo img{display:block;width:100%;height:auto;max-height:78vh;object-fit:cover;object-position:50% 20%;border-radius:3px;border:1px solid var(--line);filter:saturate(.92)}
+.hero-photo figcaption{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.6rem;display:flex;justify-content:space-between}
+.hero-photo::before{content:"";position:absolute;inset:-10px 10px 10px -10px;border:1px solid var(--gold);border-radius:3px;z-index:-1;opacity:.6}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-photo{max-width:22rem;margin:1rem auto 0}.hero-photo img{max-height:52vh;object-fit:cover;object-position:50% 15%}}
+@media (max-width:420px){.specs{grid-template-columns:1fr}}
 
-/* Cartes */
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.grid.two { grid-template-columns: repeat(2, 1fr); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; }
-.card p { color: var(--muted); margin: 0; font-size: 1rem; }
-.num { font-family: var(--mono); color: var(--gold); font-size: .85rem; display: block; margin-bottom: .6rem; }
+/* Listes */
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:.9rem}
+.checks li{padding-left:1.8rem;position:relative}
+.checks li::before{content:"+";position:absolute;left:0;top:0;font-family:var(--mono);color:var(--gold)}
+.checks.no li::before{content:"✕";color:var(--muted);font-size:.85rem;top:.15rem}
+.pull{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3.4vw,1.9rem);line-height:1.2;letter-spacing:-.02em;border-left:3px solid var(--gold);padding-left:1.1rem;margin:2rem 0;max-width:none}
+
+/* Comparaison deux personnes */
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:2rem 0}
+.twin div{background:var(--surface);padding:1.2rem;min-width:0}
+.twin .tag{display:block;margin-bottom:.6rem}
+.twin ul{list-style:none;padding:0;margin:0;font-family:var(--mono);font-size:.82rem;display:grid;gap:.35rem;color:var(--muted)}
+.twin ul li span{color:var(--fg)}
+.twin .res{margin-top:.8rem;font-family:var(--display);font-weight:700;font-size:1.05rem}
+.twin .res.ok{color:var(--gold)} .twin .res.ko{color:var(--red)}
+@media (max-width:560px){.twin{grid-template-columns:1fr}}
+
+/* Aperçus des livrables (CSS) */
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:2.4rem}
+@media (max-width:900px){.docs{grid-template-columns:1fr}}
+.doc{background:#F1EBDF;color:#1D1A16;border-radius:3px;overflow:hidden;padding:1.1rem 1.1rem 1.3rem;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(60,160,255,.4);position:relative;min-width:0}
+.doc .dh{display:flex;justify-content:space-between;gap:.6rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#163C94;border-bottom:1px solid #C8DCF0;padding-bottom:.55rem;margin-bottom:.8rem}
+.doc h4{font-family:var(--display);font-size:1.05rem;margin:0 0 .8rem;letter-spacing:-.02em}
+.ln{height:6px;border-radius:3px;background:#D9CFBE;margin:.35rem 0}
+.ln.s{width:62%}.ln.m{width:80%}.ln.x{width:45%}
+.phase{border-left:3px solid #2F6BFF;padding:.45rem 0 .45rem .7rem;margin:.55rem 0;background:linear-gradient(90deg,rgba(60,160,255,.16),transparent)}
+.phase b{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#163C94}
+.phase.p2{border-color:#1E50C8}.phase.p3{border-color:#0F2C6B}
+.cal{display:grid;gap:.45rem;margin-top:.2rem}
+.cal div{display:grid;grid-template-columns:1.3rem minmax(0,1fr);gap:.6rem;align-items:start;font-size:.8rem;line-height:1.35}
+.cal i{width:1.3rem;height:1.3rem;border-radius:50%;border:2px solid #2F6BFF;display:block;margin-top:.05rem}
+.cal div:first-child i{background:#2F6BFF}
+.cal small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#163C94}
+.gate{display:flex;gap:.6rem;align-items:center;font-size:.82rem;padding:.42rem 0;border-bottom:1px dashed #C8DCF0}
+.gate:last-of-type{border-bottom:0}
+.gate .bx{flex:none;width:1rem;height:1rem;border:2px solid #1E50C8;border-radius:2px;position:relative}
+.gate .bx.on::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid #1E50C8;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.stop{margin-top:.8rem;padding:.55rem .7rem;border:1px solid #C9826A;color:#8A3A22;font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;border-radius:2px}
+.doc-cap{margin-top:.9rem;font-size:.95rem}
+.doc-cap b{display:block;font-family:var(--display);font-size:1.05rem}
+.doc-cap span{color:var(--muted);font-size:.92rem}
+
+/* Contenu détaillé */
+.contents{list-style:none;padding:0;margin:2.4rem 0 0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.contents li{background:var(--bg);padding:1rem 1.1rem;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.8rem}
+.contents .n{font-family:var(--mono);color:var(--gold);font-size:.82rem;padding-top:.15rem}
+.contents p{margin:.25rem 0 0;color:var(--muted);font-size:.98rem}
 
 /* Étapes */
-.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: .8rem; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.2rem; }
-.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); color: var(--gold); font-size: 1.1rem; padding-top: .1rem; }
-.steps p { margin: 0; color: var(--muted); font-size: 1rem; }
+.steps{list-style:none;padding:0;margin:2rem 0 0;counter-reset:s;display:grid;gap:1.2rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:1.2rem;background:var(--surface);border:1px solid var(--line2);border-radius:3px}
+.steps li::before{content:"0" counter(s);font-family:var(--mono);color:var(--on-gold);background:var(--gold);width:2.4rem;height:2.4rem;display:grid;place-items:center;border-radius:2px;font-size:.85rem;font-weight:500}
+.steps p{margin:.35rem 0 0;color:var(--muted)}
 
-/* Preuves */
-.proof .card .who { font-family: var(--display); font-weight: 600; font-size: 1.15rem; }
-.proof .card .tag { color: var(--muted); font-size: .9rem; display: block; margin-bottom: .9rem; }
-.proof .big { font-family: var(--display); font-weight: 600; font-size: 1.35rem; color: var(--gold-hi); display: block; margin: .2rem 0; }
-.proof blockquote { margin: .9rem 0 0; padding-left: .9rem; border-left: 1px solid var(--gold); color: #D9D0C2; font-size: .98rem; }
+/* Comparatif */
+.cmp-wrap{margin-top:2rem;border:1px solid var(--line);overflow:hidden;border-radius:3px}
+.cmp{width:100%;border-collapse:collapse;font-size:.95rem}
+.cmp th,.cmp td{padding:.8rem .7rem;border-bottom:1px solid var(--line2);text-align:center;vertical-align:middle}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--surface)}
+.cmp thead th.me{color:var(--gold)}
+.cmp td.y{color:var(--gold);font-weight:700}
+.cmp td.n{color:var(--muted)}
+.cmp tr:last-child td{border-bottom:0}
+@media (max-width:480px){.cmp{font-size:.86rem}.cmp th,.cmp td{padding:.7rem .4rem}}
 
-/* Garantie */
-.guarantee { background: linear-gradient(180deg, rgba(201,164,92,.12), rgba(201,164,92,.03)); border: 1px solid var(--gold); border-radius: 22px; padding: 2.2rem; }
-.guarantee .obj { font-family: var(--display); font-size: 1.6rem; font-weight: 600; color: var(--gold-hi); }
+/* Histoire */
+.ba{display:flex;gap:1rem;align-items:flex-end;margin:2rem 0}
+.ba figure{margin:0;min-width:0;flex:1 1 0}
+.ba img{display:block;width:100%;height:clamp(16rem,58vw,26rem);object-fit:cover;object-position:50% 20%;border-radius:3px;border:1px solid var(--line)}
+.ba figcaption{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.5rem}
+.ba figure:last-child figcaption{color:var(--gold)}
 
-/* Investissement */
-#prix { display: none; }
-body.show-price #prix { display: block; }
-body.show-price #reveal { display: none; }
-.reveal-btn { display: inline-block; background: var(--gold); color: var(--on-gold); border: 0; border-radius: 999px; padding: 1rem 1.8rem; font-family: var(--body); font-weight: 600; font-size: 1.05rem; cursor: pointer; }
-.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
-.price { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.8rem; }
-.price.main { border-color: var(--gold); background: var(--surface2); }
-.price .amount { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 5vw, 3.2rem); letter-spacing: -.02em; display: block; margin: .3rem 0; }
-.price .amount small { display: block; font-size: 1rem; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-top: .2rem; }
-.price ul { margin: 1rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .98rem; }
-.tier { margin-top: 1.2rem; }
-.tier.hidden { display: none; }
-.pay { display: inline-block; margin-top: 1.4rem; background: var(--gold); color: var(--on-gold); border-radius: 999px; padding: .95rem 1.6rem; font-weight: 600; text-decoration: none; }
-.more { display: block; margin-top: 1rem; background: none; border: 0; padding: 0; color: var(--muted); font-family: var(--body); font-size: .95rem; text-decoration: underline; cursor: pointer; }
-.note { color: var(--muted); font-size: .95rem; margin: 1rem 0 0; }
-.cmp { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .95rem; }
-.cmp th { text-align: left; color: var(--gold); font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; padding: .5rem .4rem; border-bottom: 1px solid var(--gold); }
-.cmp td { padding: .55rem .4rem; border-bottom: 1px solid var(--line); color: var(--muted); }
-.cmp td:first-child { color: var(--fg); }
-.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:0 0 1.1rem;border:0;border-radius:12px;background:#000 center/cover no-repeat;cursor:pointer;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.65))}
-.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
-.yt-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--gold);z-index:1}
-.yt-play::before{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #0E0D0B}
-.yt-lbl{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-align:left}
-.yt-soon{display:table;margin:0 0 1rem;padding:.3rem .7rem;border:1px solid var(--gold);border-radius:999px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
-.after { margin-top: 2rem; }
-.foot { padding: 2.5rem 0 4rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
-.hint { position: fixed; bottom: 12px; right: 14px; font-family: var(--mono); font-size: .7rem; color: #4A4339; }
+/* Fiches clients */
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin-top:2rem;align-items:start}
+@media (max-width:760px){.results{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line2);border-top:2px solid var(--gold);padding:1.3rem;display:flex;flex-direction:column;gap:.9rem;min-width:0;border-radius:3px}
+.card header{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.card h3{font-size:1.45rem}
+.who{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lab{font-family:var(--mono);font-size:.84rem;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding-block:.55rem;display:grid;gap:.3rem;margin:0}
+.lab div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem}
+.lab dt,.lab dd{margin:0}
+.lab dt{color:var(--muted);text-transform:uppercase;font-size:.7rem;letter-spacing:.06em;align-self:center}
+.lab dd{text-align:right}
+.lab dd em{font-style:normal;color:var(--gold)}
+@media (max-width:560px){.lab div{grid-template-columns:1fr;gap:0}.lab dd{text-align:left}}
+.card blockquote{margin:0;font-size:1rem;line-height:1.55}
+.card blockquote::before{content:"« ";color:var(--gold)}
+.card blockquote::after{content:"\00a0»";color:var(--gold)}
+.disclaim{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:1.6rem;letter-spacing:.03em}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:3px;background:#1B1815 center/cover no-repeat;cursor:pointer;overflow:hidden;padding:0}
+.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.7))}
+.yt-play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--gold);z-index:1;transition:transform .2s}
+.yt-play::before{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #141210}
+.yt:hover .yt-play{transform:scale(1.08)}
+.yt-lbl{position:absolute;left:12px;bottom:10px;z-index:1;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.yt-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:#000}
+.yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
-@media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; gap: 1.5rem; }
-  .hero img { max-width: 260px; }
-  .grid, .grid.two, .goal, .price-grid { grid-template-columns: 1fr; }
-  section { padding: 3rem 0; }
-}
+/* Santé */
+.safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2rem}
+.safe div{background:var(--surface);padding:1.2rem;min-width:0}
+.safe .tag{display:block;margin-bottom:.5rem}
+.safe p{margin:0;color:var(--muted);font-size:.97rem}
+@media (max-width:760px){.safe{grid-template-columns:1fr}}
+
+/* Value stack + prix */
+.stack{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.stack li{background:var(--bg);padding:1.1rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1rem;align-items:baseline}
+.stack h3{font-size:1.08rem}
+.stack .val{font-family:var(--mono);font-size:.8rem;color:var(--muted);white-space:nowrap}
+.stack .val s{color:var(--muted)}
+.stack .val b{color:var(--gold);font-weight:500}
+.stack p{grid-column:1/-1;margin:0;color:var(--muted);font-size:.95rem}
+@media (max-width:480px){.stack li{grid-template-columns:1fr}.stack .val{white-space:normal}}
+.total{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:.9rem;padding:1rem 1.1rem;border:1px solid var(--line);border-top:0;background:var(--surface)}
+.total b{color:var(--fg);font-weight:500}
+.valnote{font-size:.86rem;color:var(--muted);margin-top:.8rem}
+.pricebox{margin-top:3rem;padding:clamp(1.4rem,4vw,2.4rem);border:1px solid var(--gold);border-radius:4px;background:linear-gradient(180deg,rgba(60,160,255,.10),rgba(60,160,255,.02)),var(--surface);position:relative;overflow:hidden}
+.pricebox .tag{display:block;margin-bottom:.8rem}
+.cd{margin-top:1.4rem;padding:.9rem 1rem;border:1px solid var(--gold);border-radius:4px;background:rgba(60,160,255,.08)}
+.cd-l{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:.5rem}
+.cd-n{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.cd-n span{display:flex;flex-direction:column;align-items:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cd-n b{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.05;color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cd.done{display:none}
+.gal{margin-top:1.4rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.gal figure{margin:0;overflow:hidden;border-radius:3px;border:1px solid var(--line);aspect-ratio:3/4}
+.gal img,.gal video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.gal .gal-v{grid-row:span 2;aspect-ratio:auto}
+.gal-cap{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.6rem}
+@media (max-width:520px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .gal-v{grid-column:span 2;grid-row:auto;aspect-ratio:4/5}}
+.stat{margin-top:1.1rem;font-size:.98rem;color:var(--muted)}
+.stat b{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--gold);margin-right:.35rem}
+.compare{margin-top:1.1rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.compare span{background:var(--surface);padding:.65rem .7rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.compare b{display:block;font-family:var(--display);font-size:1.25rem;letter-spacing:-.01em;text-transform:none;color:var(--fg);margin-top:.2rem}
+.compare .save b{color:var(--gold)}
+.price b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(3rem,10vw,4.6rem);letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.price span{display:block;margin-top:.5rem;color:var(--fg);font-size:1.05rem}
+.pricebox .btn{width:100%;margin-top:1.6rem;font-size:1.12rem}
+.pricebox ul{list-style:none;padding:0;margin:1.3rem 0 0;display:grid;gap:.4rem;font-size:.92rem;color:var(--muted)}
+.pricebox ul li::before{content:"— ";color:var(--gold)}
+.fine{font-size:.82rem;color:var(--muted);margin:1rem 0 0}
+
+/* FAQ */
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:1.1rem 2rem 1.1rem 0;position:relative;font-weight:600;font-size:1.05rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:1rem;font-family:var(--mono);color:var(--gold);font-size:1.2rem}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted)}
+
+/* Final, pied, barre collante */
+.final{background:var(--surface)}
+footer{padding:2.5rem 0 7rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+footer p{margin:0 0 .5rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem max(16px,env(safe-area-inset-right,0px)) calc(.7rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(20,18,16,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.sticky.show{transform:none}
+.sticky span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sticky span b{display:block;color:var(--fg);font-family:var(--body);font-size:.95rem;letter-spacing:0;text-transform:none;font-weight:600}
+.sticky .btn{padding:.8rem 1.15rem;font-size:.98rem;white-space:nowrap}
+@media (min-width:900px){.sticky{display:none}}
+
+/* Révélation au défilement (seulement avec JS, et sans mouvement réduit) */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),filter .7s}
+.js .rv.in{opacity:1;transform:none;filter:none}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+.doc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 40%,rgba(60,160,255,.18) 50%,transparent 60%);transform:translateY(-100%)}
+.js .doc.in::after{animation:scan 2.4s ease .3s 1 both}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .doc.in::after{animation:none}.sticky{transition:none}}
 </style>
-<style id="pg-logo-style">.brand b.has-logo{display:inline-flex;align-items:center;gap:.75rem}.brand b.has-logo::before{content:none}.pg-logo{height:22px;width:auto;display:block;flex:none}.pg-logo .pg{fill:url(#pgLogoGrad)}.pg-logo .sm{fill:#fff}:root.ambre-light .pg-logo .sm,:root[data-theme="audit"] .pg-logo .sm{fill:var(--fg,#120D08)}.pg-topbar{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:18px 0 4px}.pg-topbar .pg-logo{height:20px}.brand b.has-logo span{white-space:nowrap}@media (max-width:640px){.brand:has(b.has-logo)>span{display:none}}@media print{.pg-topbar{display:none}}.pg-pill{display:flex;flex:1;justify-content:space-between;align-items:center;gap:1rem;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.6rem 1.1rem;background:rgba(9,8,10,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-family:var(--mono,"IBM Plex Mono",ui-monospace,monospace);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#ADA49A);text-align:left}.pg-pill b{color:var(--fg,#F4EEE4);font-weight:500}:root.ambre-light .pg-pill{background:rgba(255,251,245,.75);border-color:rgba(0,0,0,.1)}@media (max-width:640px){.pg-pill{border-radius:16px}}</style>
+<link rel="stylesheet" href="/assets/bleu.css">
 </head>
-<body class="show-price">
-<div class="wrap">
-  <div class="top"><div class="brand pg-pill"><b class="has-logo"><svg class="pg-logo" viewBox="0 0 1642 302" role="img" aria-label="PG SARMS"><defs><linearGradient id="pgLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold,#FFB547)"/><stop offset="1" style="stop-color:var(--a2,var(--gold,#FF5A1F))"/></linearGradient></defs><path class="pg" d="M68,4c26.71-.07,53.43-.12,80.14-.16c12.4-.01,24.81-.03,37.21-.07c10.82-.03,21.64-.05,32.45-.05c5.73-.01,11.45-.02,17.17-.04c5.4-.02,10.8-.02,16.2-.02c1.97,0,3.94-.01,5.91-.02c23.37-.13,45.31,3.37,63.11,19.92C331.24,35.2,338.53,51.87,339,68c.04,.46,.04,.46,.22,2.77c1.46,30.78-11.85,63.52-32.22,86.23c-17.28,18.32-41.34,26.27-66.14,27.11c-3.62,.05-7.23,.08-10.85,.1c-1.38,0-2.76,.01-4.14,.03c-3.72,.02-7.44,.04-11.15,.06c-3.9,.03-7.8,.05-11.7,.08c-7.36,.05-14.73,.09-22.09,.14c-8.4,.05-16.79,.1-25.18,.16c-17.25,.11-34.5,.22-51.75,.32c-.22,.84-.44,1.69-.66,2.56c-2.07,7.99-4.15,15.98-6.23,23.96c-1.06,4.11-2.13,8.21-3.19,12.32c-1.03,3.97-2.06,7.94-3.1,11.91c-.39,1.5-.78,3.01-1.17,4.52c-.55,2.13-1.1,4.25-1.66,6.37c-.31,1.21-.62,2.42-.95,3.66c-1.2,4.27-2.63,8.48-4.04,12.7c-27.33,0-54.67,0-82,0c2.53-10.73,5.11-21.44,7.95-32.09c.37-1.41,.75-2.81,1.12-4.22c.79-2.99,1.58-5.97,2.38-8.96c2.15-8.08,4.28-16.17,6.42-24.25c.11-.42,.11-.42,.66-2.5c4.31-16.33,8.57-32.68,12.78-49.04c.17-.65,.34-1.3,.51-1.96c4.7-18.27,9.34-36.56,13.96-54.85c.5-1.99,1-3.97,1.5-5.95c2.21-8.77,4.42-17.54,6.62-26.32c.92-3.64,1.83-7.27,2.75-10.91c.42-1.68,.84-3.37,1.26-5.05c.59-2.34,1.18-4.69,1.77-7.03c.16-.65,.32-1.3,.49-1.97C63.21,19.87,65.64,11.94,68,4Zm65,65c-1.39,5.27-2.78,10.53-4.16,15.8c-.47,1.78-.95,3.57-1.42,5.36c-.68,2.58-1.36,5.16-2.04,7.75c-.1,.39-.1,.39-.63,2.39c-.4,1.51-.79,3.02-1.18,4.53c-.38,1.46-.77,2.92-1.16,4.37c-.9,3.42-1.41,6.24-1.41,9.8c14.87,.07,29.75,.12,44.62,.16c6.91,.01,13.81,.03,20.72,.07c6.66,.03,13.33,.05,19.99,.05c2.55,.01,5.09,.02,7.63,.04c3.56,.02,7.13,.02,10.69,.02c1.05,.01,2.1,.02,3.18,.03c7.86-.03,13.79-1.35,19.83-6.83c6.47-7.43,8.95-20.83,9.51-30.46c-.35-4.76-1.67-7.87-5.17-11.08c-3.43-1.64-6.15-2.25-9.93-2.24c-.97,0-1.93-.01-2.93-.01c-1.04,.01-2.09,.02-3.17,.02c-1.12,0-2.23,0-3.37,0c-3.68,0-7.35,.02-11.03,.03c-2.54,.01-5.09,.01-7.64,.01c-6.02,.01-12.04,.03-18.06,.05c-6.86,.02-13.72,.03-20.57,.04c-14.1,.02-28.2,.06-42.3,.1Z"/><path class="sm" d="M1199.58,45.88c.4,0,.4,0,2.43,.01c.84,0,1.68,0,2.54,0c2.79,0,5.57,0,8.36,.01c1.93,0,3.85,.01,5.78,.01c5.08,0,10.16,.01,15.24,.02c5.19,.01,10.37,.02,15.55,.02c10.17,.01,20.35,.03,30.52,.05c3,6.39,5.41,12.85,7.58,19.57c.17,.5,.17,.5,1.01,3.06c1.08,3.31,2.15,6.62,3.22,9.93c.75,2.3,1.5,4.61,2.25,6.91c5.95,18.29,11.72,36.63,17.38,55.01c.3,.97,.6,1.95,.91,2.95c.57,1.82,1.13,3.64,1.68,5.47c1.86,5.99,1.86,5.99,2.97,7.1c2.84-8.6,5.67-17.21,8.5-25.81c.21-.65,.42-1.29,.64-1.96c7.21-21.92,14.22-43.9,21.05-65.95c.32-1.02,.63-2.05,.96-3.11c.6-1.92,1.19-3.84,1.78-5.76c.26-.84,.52-1.67,.79-2.54c.11-.36,.11-.36,.68-2.2C1352,47,1352,47,1353,46c2.71-.1,5.39-.13,8.1-.11c.85,0,1.7,0,2.57,0c2.82,0,5.64,0,8.46,.01c1.95,0,3.9,.01,5.85,.01c5.14,0,10.28,.01,15.42,.02c5.24,.01,10.48,.02,15.72,.02c10.3,.01,20.59,.03,30.88,.05c1.59,3.19,1.14,6.63,1.13,10.13c0,.85,0,1.7,0,2.58c.01,2.86,0,5.73,0,8.59c0,2.05,0,4.1,0,6.15c.01,5.57,.01,11.15,0,16.72c0,5.82,0,11.64,.01,17.46c0,9.78,0,19.56-.01,29.33c-.01,11.32,0,22.64,0,33.96c.01,9.7,.01,19.41,0,29.11c0,5.8,0,11.6,.01,17.4c0,5.46,0,10.91-.01,16.36c0,2.01,0,4.02,0,6.02c.01,2.73,0,5.46,0,8.19c0,.8,0,1.61,0,2.44c-.02,5.45-.02,5.45-1.13,6.56c-1.96,.09-3.93,.12-5.9,.11c-1.28,0-2.55,0-3.87,0c-1.37,0-2.74-.01-4.11-.01c-1.24,0-2.47,0-3.75-.01c-4.64,0-9.29-.01-13.93-.03c-10.48-.02-20.96-.04-31.44-.06c-.33-37.67-.67-75.33-1-113c-10.48,31.83-20.88,63.65-30.83,95.65c-.17,.55-.17,.55-1.04,3.32c-.64,2.06-1.28,4.11-1.91,6.16c-.28,.9-.56,1.8-.85,2.72c-.12,.39-.12,.39-.73,2.37C1340,256,1340,256,1339,257c-1.44,.09-2.89,.12-4.34,.11c-.92,0-1.84,0-2.79,0c-1,0-2-.01-3.03-.01c-1.02,0-2.04-.01-3.09-.01c-3.27,0-6.54-.01-9.81-.03c-2.21,0-4.43-.01-6.64-.01c-5.43-.01-10.87-.03-16.3-.05c-7.88-23.32-15.43-46.74-22.91-70.2c-4.67-14.61-9.38-29.2-14.09-43.8c-.17,19-.17,19-1,114c-20.67,0-41.33,0-62,0c-.02-27.36-.04-54.73-.05-82.09c-.01-12.7-.01-25.41-.03-38.11c-.01-11.07-.01-22.14-.01-33.21c-.01-5.86-.01-11.73-.02-17.59c0-5.52,0-11.03,0-16.54c0-2.03-.01-4.06-.01-6.09c0-2.76,0-5.52,0-8.28c0-.81-.01-1.63-.01-2.46c.02-6.5,.21-6.74,6.71-6.75Z"/><path class="pg" d="M380.56,143.88c1.15,0,2.3,0,3.48,0c1.32,0,2.63,0,3.98,0c1.47,0,2.94,0,4.41,.01c1.54,0,3.08,0,4.62,0c4.18,0,8.37,0,12.55,.01c4.37,0,8.74,.01,13.11,.01c8.28,0,16.56,.01,24.84,.02c9.43,.01,18.85,.01,28.27,.02c19.4,.01,38.79,.03,58.18,.05c-1.21,4.57-2.42,9.14-3.62,13.71c-.41,1.55-.82,3.1-1.23,4.64c-3.98,15.08-8.08,30.12-12.21,45.15c-.54,1.97-1.08,3.94-1.62,5.9c-2.25,8.18-4.5,16.35-6.75,24.52c-.77,2.8-1.54,5.6-2.31,8.4c-2.24,8.15-4.48,16.29-6.73,24.44c-.53,1.92-1.06,3.85-1.59,5.77c-.98,3.56-1.96,7.11-2.94,10.67c-.29,1.06-.58,2.11-.88,3.2c-.27,.96-.53,1.93-.81,2.92c-.23,.84-.46,1.67-.7,2.53c-.49,1.73-1.04,3.44-1.61,5.15c-28.55,.07-57.11,.12-85.66,.15c-3.38,.01-6.75,.01-10.13,.01c-.67,.01-1.34,.01-2.04,.01c-10.86,.01-21.72,.03-32.58,.06c-11.16,.03-22.31,.05-33.47,.05c-6.26,.01-12.52,.02-18.79,.04c-5.9,.02-11.8,.02-17.7,.02c-2.16,0-4.32,.01-6.47,.02c-22.81,.11-44.05-3.3-61.36-19.4c-12.22-13.26-16.39-31.16-16.12-48.78c.79-13.74,4.91-27.23,9.32-40.18c.78-.02,1.57-.04,2.38-.06c28.14-.75,53.08-1.68,77.99-16.01c1.84-1.05,3.72-2.01,5.63-2.93c-.5,2.02-1,4.04-1.5,6.06c-.08,.34-.08,.34-.5,2.06c-1.12,4.51-2.3,9.01-3.53,13.5c-.75,2.75-1.48,5.49-2.22,8.24c-.37,1.38-.75,2.75-1.13,4.12C291,215.57,289.23,222.16,291,230c2.16,3.46,3.12,4.71,7,6c1.76,.09,3.53,.12,5.3,.12c.55,0,.55,0,3.32,0c.61,0,.61,0,3.65-.01c.64,0,.64,0,3.85,0c3.48,0,6.96,0,10.43-.01c3.64,0,7.28-.01,10.91-.01c6.89,0,13.77-.01,20.66-.02c7.83-.01,15.67-.01,23.51-.02c16.12-.01,32.25-.03,48.37-.05c.24-.84,.47-1.68,.72-2.54c.88-3.1,1.76-6.21,2.64-9.31c.38-1.35,.77-2.69,1.15-4.04c.54-1.93,1.09-3.86,1.64-5.79c.33-1.16,.66-2.32,1-3.52C436,208,436,208,437,206c-27.33,0-54.67,0-82,0c.76-4.55,1.59-8.02,3.15-12.27c.44-1.21,.89-2.41,1.34-3.66c.48-1.29,.97-2.59,1.45-3.88c.49-1.33,.98-2.67,1.47-4c3.3-8.88,6.71-17.71,10.22-26.5c.42-1.07,.85-2.14,1.28-3.23c3.4-8.43,3.4-8.43,6.65-8.58Z"/><path class="sm" d="M1001.42,45.86c.96-.01,1.91-.01,2.9-.02c.52,0,.52,0,3.2,0c.55,0,.55,0,3.36-.02c3.69-.01,7.38-.02,11.07-.02c2.57-.01,5.15-.01,7.72-.02c4.72-.01,9.44-.02,14.16-.02c6.9,0,13.8-.02,20.7-.05c6-.02,12.01-.03,18.01-.03c2.53-.01,5.07-.01,7.6-.03c25.36-.12,54.22-.11,74.02,18.31c12.62,13.96,15.24,30.57,15.22,48.73c-.01,.66-.01,1.32-.01,2c-.03,10.35-.68,19.59-4.37,29.31c-.35,.93-.7,1.86-1.06,2.82c-4.57,10.36-13.13,18.69-22.94,24.18c-1.98,.71-3.98,1.39-6,2c8.07,17.22,16.57,34.21,25.12,51.2C1185,253.8,1185,253.8,1185,257c-24.33,0-48.67,0-73,0c-4.62-9.24-9.09-18.49-13.25-27.94c-4.63-10.46-9.43-20.83-14.5-31.09c-.43-.88-.86-1.76-1.3-2.67c-.38-.76-.76-1.52-1.15-2.31c-.8-1.99-.8-1.99-.8-4.99c-6.33,0-12.67,0-19,0c0,23,0,46,0,69c-22,0-44,0-66,0c-.02-27.36-.04-54.73-.05-82.09c-.01-12.7-.01-25.41-.03-38.11c-.01-11.07-.01-22.14-.01-33.21c-.01-5.86-.01-11.73-.02-17.59c0-5.52,0-11.03,0-16.54c0-2.03-.01-4.06-.01-6.09c0-2.76,0-5.52,0-8.28c0-.81-.01-1.63-.01-2.46c.02-6.75,.02-6.75,5.55-6.77ZM1063,100c-1.17,3.51-1.13,6.65-1.1,10.29c0,.71,.01,1.42,.01,2.14c0,2.25,.01,4.51,.03,6.76c0,1.53,.01,3.05,.01,4.58c.01,3.74,.03,7.49,.05,11.23c5.41,.1,10.81,.17,16.22,.22c1.84,.02,3.68,.05,5.51,.08c2.66,.05,5.31,.07,7.96,.09c.81,.02,1.62,.04,2.46,.06c5.7,.01,10.13-1.17,14.85-4.45c4.54-5.59,5.47-9.89,5-17c-1-4.23-2.26-7.24-5.31-10.37c-5.74-3.48-10.85-3.91-17.37-3.83c-.81,.01-1.63,.01-2.46,.01c-2.58,.01-5.16,.04-7.73,.07c-1.76,.01-3.52,.01-5.27,.02c-4.29,.02-8.57,.06-12.86,.1Z"/><path class="sm" d="M1544.44,41.63c.44,0,.44,0,2.7,.01c26.23,.15,54.77,2.26,74.86,21.36c12.56,14.33,15.18,33.55,14,52c-1,1-1,1-3.51,1.12c-1.12,0-2.24,0-3.39-.01c-1.26,0-2.52,0-3.82,0c-1.39,0-2.77-.01-4.16-.01c-1.41,0-2.82-.01-4.23-.01c-3.72,0-7.44-.01-11.16-.02c-3.8-.01-7.59-.02-11.38-.02c-7.45-.01-14.9-.03-22.35-.05c-.12-.83-.25-1.66-.37-2.52c-.17-1.08-.34-2.17-.52-3.28c-.16-1.08-.33-2.16-.5-3.27c-.75-3.6-1.81-5.53-4.61-7.93c-9.82-5.17-26.59-4.65-37.06-1.69c-3.02,1.03-4.91,2.21-6.94,4.69c-1.05,3.97-1.29,6.24,.17,10.1c3.02,4.79,7.24,5.15,12.54,6.39c10.08,2.24,20.22,4.15,30.36,6.08c35.03,6.7,35.03,6.7,47.37,13.18c.65,.34,1.3,.67,1.98,1.02c12.94,6.96,19.93,16.89,24.82,30.49c5.05,18.17,3.53,41.72-4.93,58.68c-8.8,14.53-22.29,24.36-38.7,28.69c-16.02,3.77-31.78,4.58-48.17,4.56c-.85,0-1.69,0-2.56,0c-12.05-.03-23.99-.09-35.88-2.19c-.71-.12-1.41-.24-2.14-.36c-15.95-2.79-32.67-9.49-43.11-22.39C1452.94,220.56,1453,203.66,1453,185c21.33,0,42.67,0,64,0c.67,4.33,1.33,8.67,2,13c2,5,2,5,4.25,6.19c.91,.27,1.82,.53,2.75,.81c.9,.34,1.8,.68,2.73,1.03c5.41,1.61,10.93,1.34,16.53,1.34c2.1,0,4.21,.04,6.31,.08c7.44,.06,13.17-.15,19.43-4.45c2.84-4.26,2.74-8.01,2-13c-3.94-6.17-11.08-7.1-17.83-8.65c-3.05-.65-6.11-1.27-9.18-1.87c-2.31-.47-4.62-.94-6.93-1.41c-3.58-.72-7.17-1.44-10.76-2.16c-51.43-10.29-51.43-10.29-65.1-28.28c-10.62-16.48-11.45-38.17-8.14-57.07c3.21-14.76,10.71-26.75,23.32-35.25c19.58-12.36,43.5-13.89,66.06-13.68Z"/><path class="sm" d="M689.95,42.68c3.21,.01,6.43-.02,9.65-.04c24.63-.08,49.79,2.4,68.88,19.59C782.71,77.29,783,96.22,783,116c-21,0-42,0-63,0c-.67-4.33-1.33-8.67-2-13c-7.81-7.81-16.99-7.25-27.44-7.25C678.27,95.9,678.27,95.9,673,99c-2.6,2.77-3.43,4.71-3.44,8.5c-.01,.38-.01,.38-.06,2.28c.72,3.22,1.86,4.25,4.5,6.22c2.81,.94,5.43,1.64,8.31,2.25c.88,.2,1.77,.4,2.68,.61c6.43,1.43,12.9,2.73,19.37,4.03c60.25,12.08,60.25,12.08,74.45,30.45c10.76,16.56,11.61,39.26,8.06,58.22c-3.2,14.49-10.71,27.33-23.17,35.8c-20.95,13.11-45.56,13.87-69.57,13.89c-.82,0-1.63,0-2.47,0c-26.42-.03-55.24-1.72-75.43-20.83C602.02,224.97,603,204.8,603,185c21,0,42,0,63,0c.33,4,.67,8,1,12c2.21,4.51,4.47,6.85,9,9c5.47,1.77,11.42,1.26,17.11,1.3c1.42,.01,2.84,.03,4.26,.06c14.87,.31,14.87,.31,21.63-4.36c2.71-4.06,2.52-7.24,2-12c-1.39-3.76-2.42-4.71-6.01-6.5c-4.45-1.82-9-2.68-13.71-3.55c-1.91-.37-3.82-.74-5.73-1.11c-.99-.19-1.98-.38-3-.57C626.54,166.66,626.54,166.66,613,149c-7.43-12.28-9.36-23.01-9.32-37.34c.01-2.03-.02-4.05-.04-6.07C603.63,90.25,607,76.82,617,65c.24-.29,.24-.29,1.45-1.77c7.36-8.2,17.66-13,28.05-16.1c.64-.2,1.28-.39,1.94-.58c13.68-3.74,27.42-3.89,41.51-3.87Z"/><path class="sm" d="M842,46c2.9-.29,5.59-.38,8.49-.34c.44,0,.44,0,2.66,0c2.91,0,5.82,.02,8.73,.05c2.02,0,4.03,.01,6.05,.01c5.31,.01,10.62,.04,15.93,.07c5.41,.03,10.83,.05,16.25,.06c10.63,.04,21.26,.09,31.89,.15c1.68,3.82,3.28,7.52,4.37,11.56c.23,.83,.46,1.67,.7,2.53c.24,.89,.48,1.79,.72,2.71c.13,.48,.13,.48,.8,2.92c.57,2.09,1.14,4.19,1.7,6.28c.92,3.39,1.84,6.78,2.76,10.17c.98,3.59,1.96,7.19,2.94,10.79c3.23,11.87,6.5,23.74,9.78,35.6c.99,3.59,1.98,7.17,2.96,10.76c3.47,12.57,6.95,25.13,10.43,37.7c.61,2.19,1.22,4.38,1.82,6.57c3.27,11.8,3.27,11.8,4.71,16.99c2.11,7.59,4.21,15.18,6.3,22.77c.69,2.48,1.37,4.95,2.05,7.43c1,3.62,2,7.25,2.99,10.88c.3,1.09,.6,2.17,.91,3.3c.27,1,.55,2,.83,3.03c.23,.88,.47,1.75,.72,2.65C990,253,990,253,990,257c-22.33,0-44.67,0-67,0c-3.38-10.14-3.38-10.14-4.61-15.06c-.26-1.04-.52-2.09-.79-3.16c-.26-1.06-.52-2.13-.79-3.22c-.27-1.08-.54-2.17-.82-3.29c-1.99-8-1.99-8-1.99-10.27c-19.33,0-38.67,0-58,0c-.67,3.67-1.33,7.33-2,11c-.46,2.03-.95,4.06-1.47,6.07c-.26,1-.52,2-.79,3.02c-.26,1-.53,2-.8,3.04c-.27,1.03-.54,2.07-.82,3.14c-1.99,7.6-1.99,7.6-3.12,8.73c-2.06,.09-4.11,.12-6.17,.11c-.32,0-.32,0-1.95,0c-2.14,0-4.28,0-6.42-.01c-1.47,0-2.95-.01-4.43-.01c-3.9,0-7.8-.01-11.69-.02c-3.98-.01-7.95-.02-11.93-.02c-7.8-.01-15.61-.03-23.41-.05c1.14-5.31,2.37-10.55,3.9-15.77c.18-.64,.37-1.28,.56-1.94c.42-1.42,.83-2.84,1.25-4.26c.69-2.38,1.39-4.76,2.08-7.14c1.09-3.76,2.19-7.51,3.28-11.27c2.2-7.54,4.39-15.09,6.58-22.64c.2-.71,.41-1.42,.62-2.14c1.49-5.16,2.99-10.31,4.48-15.46c.22-.75,.43-1.49,.65-2.26c1.96-6.76,3.92-13.51,5.88-20.27c1.97-6.8,3.94-13.61,5.91-20.41c1.96-6.75,3.92-13.5,5.87-20.25c.3-1.05,.61-2.09,.92-3.17c3.18-10.98,6.3-21.97,9.32-33c.26-.95,.52-1.9,.78-2.88c1.21-4.43,2.41-8.87,3.6-13.31c.41-1.54,.83-3.08,1.25-4.62c.18-.69,.36-1.38,.55-2.1c.86-3.15,1.68-5.36,3.52-8.11Zm43,57c-1.79,7.13-3.58,14.26-5.37,21.39c-.83,3.31-1.66,6.62-2.5,9.93c-.96,3.82-1.92,7.64-2.87,11.45c-.15,.59-.15,.59-.9,3.56c-.28,1.12-.56,2.24-.85,3.39c-.24,.98-.49,1.95-.74,2.95c-1.02,4.42-1.88,8.88-2.77,13.33c11,0,22,0,33,0c-3.86-17.59-7.73-35.17-11.87-52.69c-.29-1.23-.58-2.46-.87-3.73c-.27-1.13-.54-2.25-.81-3.4c-.24-.98-.47-1.97-.71-2.98C887,104,887,104,885,103Z"/><path class="pg" d="M368.96,47.87c1.61,0,3.22,0,4.83,0c4.35-.01,8.71-.01,13.06,0c4.6,0,9.2,0,13.8-.01c7.75,0,15.5,0,23.26,.01c8.86,.01,17.72,0,26.58,0c7.68-.01,15.35-.01,23.02,0c4.56,0,9.11,0,13.66-.01c23.63-.01,47.22,.35,70.83,1.14c-.68,1.65-1.36,3.29-2.03,4.94c-.38,.91-.76,1.83-1.15,2.77C547,75.68,538.6,94.37,530,113c-62.67,0-125.33,0-188,0c1.12-8.92,1.12-8.92,1.97-11.95c4.61-17.43,4.24-34.56,.03-52.05c8.32-1.17,16.59-1.14,24.96-1.13Z"/></svg><span>Pierre Gourdon</span></b><span>Pilotage léger · 6 mois</span></div></div>
-  <div class="hero">
-    <div>
-      <span class="eyebrow">Le Pilotage léger PG Protocol · 6 mois</span>
-      <h1><span id="nm">Ton</span> pilotage <span class="gold">pour les 6 prochains mois.</span></h1>
-      <p class="lead">Ton entraînement et ta nutrition, tu les gères déjà seul. Ce qui te manque, c'est une stratégie construite pour toi et quelqu'un qui la surveille avec tes bilans sanguins. C'est exactement ce que fait le Pilotage léger : l'essentiel du suivi, sans le quotidien.</p>
-      <div class="goal">
-        <div><label for="g-now">Aujourd'hui</label><input id="g-now" placeholder="Ex. 70 kg"></div>
-        <div class="target"><label for="g-goal">Ton objectif</label><input id="g-goal" placeholder="Ex. 75 kg"></div>
-        <div><label for="g-date">Dans 6 mois</label><input id="g-date" placeholder="Date"></div>
-      </div>
-    </div>
-    <img src="../offre/img/pierre.jpg" alt="Pierre Gourdon">
-  </div>
-</div>
+<body>
 
+<!-- HERO -->
+<header class="wrap wide hero">
+  <div class="brand"><b class="has-logo"><svg class="pg-logo" viewBox="0 0 1642 302" role="img" aria-label="PG SARMS"><defs><linearGradient id="pgLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold,#FFB547)"/><stop offset="1" style="stop-color:var(--a2,var(--gold,#FF5A1F))"/></linearGradient></defs><path class="pg" d="M68,4c26.71-.07,53.43-.12,80.14-.16c12.4-.01,24.81-.03,37.21-.07c10.82-.03,21.64-.05,32.45-.05c5.73-.01,11.45-.02,17.17-.04c5.4-.02,10.8-.02,16.2-.02c1.97,0,3.94-.01,5.91-.02c23.37-.13,45.31,3.37,63.11,19.92C331.24,35.2,338.53,51.87,339,68c.04,.46,.04,.46,.22,2.77c1.46,30.78-11.85,63.52-32.22,86.23c-17.28,18.32-41.34,26.27-66.14,27.11c-3.62,.05-7.23,.08-10.85,.1c-1.38,0-2.76,.01-4.14,.03c-3.72,.02-7.44,.04-11.15,.06c-3.9,.03-7.8,.05-11.7,.08c-7.36,.05-14.73,.09-22.09,.14c-8.4,.05-16.79,.1-25.18,.16c-17.25,.11-34.5,.22-51.75,.32c-.22,.84-.44,1.69-.66,2.56c-2.07,7.99-4.15,15.98-6.23,23.96c-1.06,4.11-2.13,8.21-3.19,12.32c-1.03,3.97-2.06,7.94-3.1,11.91c-.39,1.5-.78,3.01-1.17,4.52c-.55,2.13-1.1,4.25-1.66,6.37c-.31,1.21-.62,2.42-.95,3.66c-1.2,4.27-2.63,8.48-4.04,12.7c-27.33,0-54.67,0-82,0c2.53-10.73,5.11-21.44,7.95-32.09c.37-1.41,.75-2.81,1.12-4.22c.79-2.99,1.58-5.97,2.38-8.96c2.15-8.08,4.28-16.17,6.42-24.25c.11-.42,.11-.42,.66-2.5c4.31-16.33,8.57-32.68,12.78-49.04c.17-.65,.34-1.3,.51-1.96c4.7-18.27,9.34-36.56,13.96-54.85c.5-1.99,1-3.97,1.5-5.95c2.21-8.77,4.42-17.54,6.62-26.32c.92-3.64,1.83-7.27,2.75-10.91c.42-1.68,.84-3.37,1.26-5.05c.59-2.34,1.18-4.69,1.77-7.03c.16-.65,.32-1.3,.49-1.97C63.21,19.87,65.64,11.94,68,4Zm65,65c-1.39,5.27-2.78,10.53-4.16,15.8c-.47,1.78-.95,3.57-1.42,5.36c-.68,2.58-1.36,5.16-2.04,7.75c-.1,.39-.1,.39-.63,2.39c-.4,1.51-.79,3.02-1.18,4.53c-.38,1.46-.77,2.92-1.16,4.37c-.9,3.42-1.41,6.24-1.41,9.8c14.87,.07,29.75,.12,44.62,.16c6.91,.01,13.81,.03,20.72,.07c6.66,.03,13.33,.05,19.99,.05c2.55,.01,5.09,.02,7.63,.04c3.56,.02,7.13,.02,10.69,.02c1.05,.01,2.1,.02,3.18,.03c7.86-.03,13.79-1.35,19.83-6.83c6.47-7.43,8.95-20.83,9.51-30.46c-.35-4.76-1.67-7.87-5.17-11.08c-3.43-1.64-6.15-2.25-9.93-2.24c-.97,0-1.93-.01-2.93-.01c-1.04,.01-2.09,.02-3.17,.02c-1.12,0-2.23,0-3.37,0c-3.68,0-7.35,.02-11.03,.03c-2.54,.01-5.09,.01-7.64,.01c-6.02,.01-12.04,.03-18.06,.05c-6.86,.02-13.72,.03-20.57,.04c-14.1,.02-28.2,.06-42.3,.1Z"/><path class="sm" d="M1199.58,45.88c.4,0,.4,0,2.43,.01c.84,0,1.68,0,2.54,0c2.79,0,5.57,0,8.36,.01c1.93,0,3.85,.01,5.78,.01c5.08,0,10.16,.01,15.24,.02c5.19,.01,10.37,.02,15.55,.02c10.17,.01,20.35,.03,30.52,.05c3,6.39,5.41,12.85,7.58,19.57c.17,.5,.17,.5,1.01,3.06c1.08,3.31,2.15,6.62,3.22,9.93c.75,2.3,1.5,4.61,2.25,6.91c5.95,18.29,11.72,36.63,17.38,55.01c.3,.97,.6,1.95,.91,2.95c.57,1.82,1.13,3.64,1.68,5.47c1.86,5.99,1.86,5.99,2.97,7.1c2.84-8.6,5.67-17.21,8.5-25.81c.21-.65,.42-1.29,.64-1.96c7.21-21.92,14.22-43.9,21.05-65.95c.32-1.02,.63-2.05,.96-3.11c.6-1.92,1.19-3.84,1.78-5.76c.26-.84,.52-1.67,.79-2.54c.11-.36,.11-.36,.68-2.2C1352,47,1352,47,1353,46c2.71-.1,5.39-.13,8.1-.11c.85,0,1.7,0,2.57,0c2.82,0,5.64,0,8.46,.01c1.95,0,3.9,.01,5.85,.01c5.14,0,10.28,.01,15.42,.02c5.24,.01,10.48,.02,15.72,.02c10.3,.01,20.59,.03,30.88,.05c1.59,3.19,1.14,6.63,1.13,10.13c0,.85,0,1.7,0,2.58c.01,2.86,0,5.73,0,8.59c0,2.05,0,4.1,0,6.15c.01,5.57,.01,11.15,0,16.72c0,5.82,0,11.64,.01,17.46c0,9.78,0,19.56-.01,29.33c-.01,11.32,0,22.64,0,33.96c.01,9.7,.01,19.41,0,29.11c0,5.8,0,11.6,.01,17.4c0,5.46,0,10.91-.01,16.36c0,2.01,0,4.02,0,6.02c.01,2.73,0,5.46,0,8.19c0,.8,0,1.61,0,2.44c-.02,5.45-.02,5.45-1.13,6.56c-1.96,.09-3.93,.12-5.9,.11c-1.28,0-2.55,0-3.87,0c-1.37,0-2.74-.01-4.11-.01c-1.24,0-2.47,0-3.75-.01c-4.64,0-9.29-.01-13.93-.03c-10.48-.02-20.96-.04-31.44-.06c-.33-37.67-.67-75.33-1-113c-10.48,31.83-20.88,63.65-30.83,95.65c-.17,.55-.17,.55-1.04,3.32c-.64,2.06-1.28,4.11-1.91,6.16c-.28,.9-.56,1.8-.85,2.72c-.12,.39-.12,.39-.73,2.37C1340,256,1340,256,1339,257c-1.44,.09-2.89,.12-4.34,.11c-.92,0-1.84,0-2.79,0c-1,0-2-.01-3.03-.01c-1.02,0-2.04-.01-3.09-.01c-3.27,0-6.54-.01-9.81-.03c-2.21,0-4.43-.01-6.64-.01c-5.43-.01-10.87-.03-16.3-.05c-7.88-23.32-15.43-46.74-22.91-70.2c-4.67-14.61-9.38-29.2-14.09-43.8c-.17,19-.17,19-1,114c-20.67,0-41.33,0-62,0c-.02-27.36-.04-54.73-.05-82.09c-.01-12.7-.01-25.41-.03-38.11c-.01-11.07-.01-22.14-.01-33.21c-.01-5.86-.01-11.73-.02-17.59c0-5.52,0-11.03,0-16.54c0-2.03-.01-4.06-.01-6.09c0-2.76,0-5.52,0-8.28c0-.81-.01-1.63-.01-2.46c.02-6.5,.21-6.74,6.71-6.75Z"/><path class="pg" d="M380.56,143.88c1.15,0,2.3,0,3.48,0c1.32,0,2.63,0,3.98,0c1.47,0,2.94,0,4.41,.01c1.54,0,3.08,0,4.62,0c4.18,0,8.37,0,12.55,.01c4.37,0,8.74,.01,13.11,.01c8.28,0,16.56,.01,24.84,.02c9.43,.01,18.85,.01,28.27,.02c19.4,.01,38.79,.03,58.18,.05c-1.21,4.57-2.42,9.14-3.62,13.71c-.41,1.55-.82,3.1-1.23,4.64c-3.98,15.08-8.08,30.12-12.21,45.15c-.54,1.97-1.08,3.94-1.62,5.9c-2.25,8.18-4.5,16.35-6.75,24.52c-.77,2.8-1.54,5.6-2.31,8.4c-2.24,8.15-4.48,16.29-6.73,24.44c-.53,1.92-1.06,3.85-1.59,5.77c-.98,3.56-1.96,7.11-2.94,10.67c-.29,1.06-.58,2.11-.88,3.2c-.27,.96-.53,1.93-.81,2.92c-.23,.84-.46,1.67-.7,2.53c-.49,1.73-1.04,3.44-1.61,5.15c-28.55,.07-57.11,.12-85.66,.15c-3.38,.01-6.75,.01-10.13,.01c-.67,.01-1.34,.01-2.04,.01c-10.86,.01-21.72,.03-32.58,.06c-11.16,.03-22.31,.05-33.47,.05c-6.26,.01-12.52,.02-18.79,.04c-5.9,.02-11.8,.02-17.7,.02c-2.16,0-4.32,.01-6.47,.02c-22.81,.11-44.05-3.3-61.36-19.4c-12.22-13.26-16.39-31.16-16.12-48.78c.79-13.74,4.91-27.23,9.32-40.18c.78-.02,1.57-.04,2.38-.06c28.14-.75,53.08-1.68,77.99-16.01c1.84-1.05,3.72-2.01,5.63-2.93c-.5,2.02-1,4.04-1.5,6.06c-.08,.34-.08,.34-.5,2.06c-1.12,4.51-2.3,9.01-3.53,13.5c-.75,2.75-1.48,5.49-2.22,8.24c-.37,1.38-.75,2.75-1.13,4.12C291,215.57,289.23,222.16,291,230c2.16,3.46,3.12,4.71,7,6c1.76,.09,3.53,.12,5.3,.12c.55,0,.55,0,3.32,0c.61,0,.61,0,3.65-.01c.64,0,.64,0,3.85,0c3.48,0,6.96,0,10.43-.01c3.64,0,7.28-.01,10.91-.01c6.89,0,13.77-.01,20.66-.02c7.83-.01,15.67-.01,23.51-.02c16.12-.01,32.25-.03,48.37-.05c.24-.84,.47-1.68,.72-2.54c.88-3.1,1.76-6.21,2.64-9.31c.38-1.35,.77-2.69,1.15-4.04c.54-1.93,1.09-3.86,1.64-5.79c.33-1.16,.66-2.32,1-3.52C436,208,436,208,437,206c-27.33,0-54.67,0-82,0c.76-4.55,1.59-8.02,3.15-12.27c.44-1.21,.89-2.41,1.34-3.66c.48-1.29,.97-2.59,1.45-3.88c.49-1.33,.98-2.67,1.47-4c3.3-8.88,6.71-17.71,10.22-26.5c.42-1.07,.85-2.14,1.28-3.23c3.4-8.43,3.4-8.43,6.65-8.58Z"/><path class="sm" d="M1001.42,45.86c.96-.01,1.91-.01,2.9-.02c.52,0,.52,0,3.2,0c.55,0,.55,0,3.36-.02c3.69-.01,7.38-.02,11.07-.02c2.57-.01,5.15-.01,7.72-.02c4.72-.01,9.44-.02,14.16-.02c6.9,0,13.8-.02,20.7-.05c6-.02,12.01-.03,18.01-.03c2.53-.01,5.07-.01,7.6-.03c25.36-.12,54.22-.11,74.02,18.31c12.62,13.96,15.24,30.57,15.22,48.73c-.01,.66-.01,1.32-.01,2c-.03,10.35-.68,19.59-4.37,29.31c-.35,.93-.7,1.86-1.06,2.82c-4.57,10.36-13.13,18.69-22.94,24.18c-1.98,.71-3.98,1.39-6,2c8.07,17.22,16.57,34.21,25.12,51.2C1185,253.8,1185,253.8,1185,257c-24.33,0-48.67,0-73,0c-4.62-9.24-9.09-18.49-13.25-27.94c-4.63-10.46-9.43-20.83-14.5-31.09c-.43-.88-.86-1.76-1.3-2.67c-.38-.76-.76-1.52-1.15-2.31c-.8-1.99-.8-1.99-.8-4.99c-6.33,0-12.67,0-19,0c0,23,0,46,0,69c-22,0-44,0-66,0c-.02-27.36-.04-54.73-.05-82.09c-.01-12.7-.01-25.41-.03-38.11c-.01-11.07-.01-22.14-.01-33.21c-.01-5.86-.01-11.73-.02-17.59c0-5.52,0-11.03,0-16.54c0-2.03-.01-4.06-.01-6.09c0-2.76,0-5.52,0-8.28c0-.81-.01-1.63-.01-2.46c.02-6.75,.02-6.75,5.55-6.77ZM1063,100c-1.17,3.51-1.13,6.65-1.1,10.29c0,.71,.01,1.42,.01,2.14c0,2.25,.01,4.51,.03,6.76c0,1.53,.01,3.05,.01,4.58c.01,3.74,.03,7.49,.05,11.23c5.41,.1,10.81,.17,16.22,.22c1.84,.02,3.68,.05,5.51,.08c2.66,.05,5.31,.07,7.96,.09c.81,.02,1.62,.04,2.46,.06c5.7,.01,10.13-1.17,14.85-4.45c4.54-5.59,5.47-9.89,5-17c-1-4.23-2.26-7.24-5.31-10.37c-5.74-3.48-10.85-3.91-17.37-3.83c-.81,.01-1.63,.01-2.46,.01c-2.58,.01-5.16,.04-7.73,.07c-1.76,.01-3.52,.01-5.27,.02c-4.29,.02-8.57,.06-12.86,.1Z"/><path class="sm" d="M1544.44,41.63c.44,0,.44,0,2.7,.01c26.23,.15,54.77,2.26,74.86,21.36c12.56,14.33,15.18,33.55,14,52c-1,1-1,1-3.51,1.12c-1.12,0-2.24,0-3.39-.01c-1.26,0-2.52,0-3.82,0c-1.39,0-2.77-.01-4.16-.01c-1.41,0-2.82-.01-4.23-.01c-3.72,0-7.44-.01-11.16-.02c-3.8-.01-7.59-.02-11.38-.02c-7.45-.01-14.9-.03-22.35-.05c-.12-.83-.25-1.66-.37-2.52c-.17-1.08-.34-2.17-.52-3.28c-.16-1.08-.33-2.16-.5-3.27c-.75-3.6-1.81-5.53-4.61-7.93c-9.82-5.17-26.59-4.65-37.06-1.69c-3.02,1.03-4.91,2.21-6.94,4.69c-1.05,3.97-1.29,6.24,.17,10.1c3.02,4.79,7.24,5.15,12.54,6.39c10.08,2.24,20.22,4.15,30.36,6.08c35.03,6.7,35.03,6.7,47.37,13.18c.65,.34,1.3,.67,1.98,1.02c12.94,6.96,19.93,16.89,24.82,30.49c5.05,18.17,3.53,41.72-4.93,58.68c-8.8,14.53-22.29,24.36-38.7,28.69c-16.02,3.77-31.78,4.58-48.17,4.56c-.85,0-1.69,0-2.56,0c-12.05-.03-23.99-.09-35.88-2.19c-.71-.12-1.41-.24-2.14-.36c-15.95-2.79-32.67-9.49-43.11-22.39C1452.94,220.56,1453,203.66,1453,185c21.33,0,42.67,0,64,0c.67,4.33,1.33,8.67,2,13c2,5,2,5,4.25,6.19c.91,.27,1.82,.53,2.75,.81c.9,.34,1.8,.68,2.73,1.03c5.41,1.61,10.93,1.34,16.53,1.34c2.1,0,4.21,.04,6.31,.08c7.44,.06,13.17-.15,19.43-4.45c2.84-4.26,2.74-8.01,2-13c-3.94-6.17-11.08-7.1-17.83-8.65c-3.05-.65-6.11-1.27-9.18-1.87c-2.31-.47-4.62-.94-6.93-1.41c-3.58-.72-7.17-1.44-10.76-2.16c-51.43-10.29-51.43-10.29-65.1-28.28c-10.62-16.48-11.45-38.17-8.14-57.07c3.21-14.76,10.71-26.75,23.32-35.25c19.58-12.36,43.5-13.89,66.06-13.68Z"/><path class="sm" d="M689.95,42.68c3.21,.01,6.43-.02,9.65-.04c24.63-.08,49.79,2.4,68.88,19.59C782.71,77.29,783,96.22,783,116c-21,0-42,0-63,0c-.67-4.33-1.33-8.67-2-13c-7.81-7.81-16.99-7.25-27.44-7.25C678.27,95.9,678.27,95.9,673,99c-2.6,2.77-3.43,4.71-3.44,8.5c-.01,.38-.01,.38-.06,2.28c.72,3.22,1.86,4.25,4.5,6.22c2.81,.94,5.43,1.64,8.31,2.25c.88,.2,1.77,.4,2.68,.61c6.43,1.43,12.9,2.73,19.37,4.03c60.25,12.08,60.25,12.08,74.45,30.45c10.76,16.56,11.61,39.26,8.06,58.22c-3.2,14.49-10.71,27.33-23.17,35.8c-20.95,13.11-45.56,13.87-69.57,13.89c-.82,0-1.63,0-2.47,0c-26.42-.03-55.24-1.72-75.43-20.83C602.02,224.97,603,204.8,603,185c21,0,42,0,63,0c.33,4,.67,8,1,12c2.21,4.51,4.47,6.85,9,9c5.47,1.77,11.42,1.26,17.11,1.3c1.42,.01,2.84,.03,4.26,.06c14.87,.31,14.87,.31,21.63-4.36c2.71-4.06,2.52-7.24,2-12c-1.39-3.76-2.42-4.71-6.01-6.5c-4.45-1.82-9-2.68-13.71-3.55c-1.91-.37-3.82-.74-5.73-1.11c-.99-.19-1.98-.38-3-.57C626.54,166.66,626.54,166.66,613,149c-7.43-12.28-9.36-23.01-9.32-37.34c.01-2.03-.02-4.05-.04-6.07C603.63,90.25,607,76.82,617,65c.24-.29,.24-.29,1.45-1.77c7.36-8.2,17.66-13,28.05-16.1c.64-.2,1.28-.39,1.94-.58c13.68-3.74,27.42-3.89,41.51-3.87Z"/><path class="sm" d="M842,46c2.9-.29,5.59-.38,8.49-.34c.44,0,.44,0,2.66,0c2.91,0,5.82,.02,8.73,.05c2.02,0,4.03,.01,6.05,.01c5.31,.01,10.62,.04,15.93,.07c5.41,.03,10.83,.05,16.25,.06c10.63,.04,21.26,.09,31.89,.15c1.68,3.82,3.28,7.52,4.37,11.56c.23,.83,.46,1.67,.7,2.53c.24,.89,.48,1.79,.72,2.71c.13,.48,.13,.48,.8,2.92c.57,2.09,1.14,4.19,1.7,6.28c.92,3.39,1.84,6.78,2.76,10.17c.98,3.59,1.96,7.19,2.94,10.79c3.23,11.87,6.5,23.74,9.78,35.6c.99,3.59,1.98,7.17,2.96,10.76c3.47,12.57,6.95,25.13,10.43,37.7c.61,2.19,1.22,4.38,1.82,6.57c3.27,11.8,3.27,11.8,4.71,16.99c2.11,7.59,4.21,15.18,6.3,22.77c.69,2.48,1.37,4.95,2.05,7.43c1,3.62,2,7.25,2.99,10.88c.3,1.09,.6,2.17,.91,3.3c.27,1,.55,2,.83,3.03c.23,.88,.47,1.75,.72,2.65C990,253,990,253,990,257c-22.33,0-44.67,0-67,0c-3.38-10.14-3.38-10.14-4.61-15.06c-.26-1.04-.52-2.09-.79-3.16c-.26-1.06-.52-2.13-.79-3.22c-.27-1.08-.54-2.17-.82-3.29c-1.99-8-1.99-8-1.99-10.27c-19.33,0-38.67,0-58,0c-.67,3.67-1.33,7.33-2,11c-.46,2.03-.95,4.06-1.47,6.07c-.26,1-.52,2-.79,3.02c-.26,1-.53,2-.8,3.04c-.27,1.03-.54,2.07-.82,3.14c-1.99,7.6-1.99,7.6-3.12,8.73c-2.06,.09-4.11,.12-6.17,.11c-.32,0-.32,0-1.95,0c-2.14,0-4.28,0-6.42-.01c-1.47,0-2.95-.01-4.43-.01c-3.9,0-7.8-.01-11.69-.02c-3.98-.01-7.95-.02-11.93-.02c-7.8-.01-15.61-.03-23.41-.05c1.14-5.31,2.37-10.55,3.9-15.77c.18-.64,.37-1.28,.56-1.94c.42-1.42,.83-2.84,1.25-4.26c.69-2.38,1.39-4.76,2.08-7.14c1.09-3.76,2.19-7.51,3.28-11.27c2.2-7.54,4.39-15.09,6.58-22.64c.2-.71,.41-1.42,.62-2.14c1.49-5.16,2.99-10.31,4.48-15.46c.22-.75,.43-1.49,.65-2.26c1.96-6.76,3.92-13.51,5.88-20.27c1.97-6.8,3.94-13.61,5.91-20.41c1.96-6.75,3.92-13.5,5.87-20.25c.3-1.05,.61-2.09,.92-3.17c3.18-10.98,6.3-21.97,9.32-33c.26-.95,.52-1.9,.78-2.88c1.21-4.43,2.41-8.87,3.6-13.31c.41-1.54,.83-3.08,1.25-4.62c.18-.69,.36-1.38,.55-2.1c.86-3.15,1.68-5.36,3.52-8.11Zm43,57c-1.79,7.13-3.58,14.26-5.37,21.39c-.83,3.31-1.66,6.62-2.5,9.93c-.96,3.82-1.92,7.64-2.87,11.45c-.15,.59-.15,.59-.9,3.56c-.28,1.12-.56,2.24-.85,3.39c-.24,.98-.49,1.95-.74,2.95c-1.02,4.42-1.88,8.88-2.77,13.33c11,0,22,0,33,0c-3.86-17.59-7.73-35.17-11.87-52.69c-.29-1.23-.58-2.46-.87-3.73c-.27-1.13-.54-2.25-.81-3.4c-.24-.98-.47-1.97-.71-2.98C887,104,887,104,885,103Z"/><path class="pg" d="M368.96,47.87c1.61,0,3.22,0,4.83,0c4.35-.01,8.71-.01,13.06,0c4.6,0,9.2,0,13.8-.01c7.75,0,15.5,0,23.26,.01c8.86,.01,17.72,0,26.58,0c7.68-.01,15.35-.01,23.02,0c4.56,0,9.11,0,13.66-.01c23.63-.01,47.22,.35,70.83,1.14c-.68,1.65-1.36,3.29-2.03,4.94c-.38,.91-.76,1.83-1.15,2.77C547,75.68,538.6,94.37,530,113c-62.67,0-125.33,0-188,0c1.12-8.92,1.12-8.92,1.97-11.95c4.61-17.43,4.24-34.56,.03-52.05c8.32-1.17,16.59-1.14,24.96-1.13Z"/></svg><span>Pierre Gourdon</span></b><span class="ref">Pilotage léger · 6 mois</span></div>
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Pilotage léger · 6 mois</span>
+      <h1><span id="nm">Ta</span> stratégie, pilotée par tes bilans. <span class="u">Pas à l'aveugle.</span></h1>
+      <p class="lead">Ton entraînement et ta nutrition, tu les gères déjà seul. Ce qui te manque, c'est une stratégie construite pour <b class="gold">ton</b> corps et <b class="gold">ton</b> objectif, et quelqu'un qui la surveille avec <b class="gold">tes</b> bilans sanguins. L'essentiel du suivi, sans le quotidien.</p>
+      <div class="cta-row">
+        <a class="btn" href="#prix">Je démarre mon Pilotage →</a>
+        <span class="btn-note">Format proposé uniquement en appel</span>
+      </div>
+      <p class="stat"><b>500+</b> protocoles conçus depuis mes débuts sur YouTube en 2022</p>
+      <ul class="specs">
+        <li><b>Durée</b>6 mois</li>
+        <li><b>Départ</b>Questionnaire et visio de lancement</li>
+        <li><b>Ajustement</b>À chaque bilan sanguin</li>
+        <li><b>Contact</b>WhatsApp dès qu'il y a un blocage</li>
+      </ul>
+    </div>
+    <figure class="hero-photo">
+      <img src="../protocole/img/hero-v3.jpg" alt="Pierre Gourdon, fondateur du PG Protocol" width="900" height="1200">
+      <figcaption><span>Pierre Gourdon</span><span>Fondateur du PG Protocol</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- POUR QUI -->
 <section>
   <div class="wrap">
-    <span class="eyebrow">01 · Comment ça se passe</span>
-    <h2>Une stratégie faite pour toi, pilotée par tes bilans.</h2>
+    <span class="eyebrow">Tu te reconnais&#8239;?</span>
+    <h2>C'est pour toi si…</h2>
+    <ul class="checks">
+      <li>Tu es autonome sur ton entraînement et ta nutrition, et tu n'as pas besoin qu'on te les construise.</li>
+      <li>Tu veux une stratégie faite pour ton cas, pas copiée sur un forum, une vidéo ou une IA.</li>
+      <li>Tu veux que quelqu'un lise tes bilans sanguins et ajuste avec toi, plutôt que de deviner seul.</li>
+      <li>Tu n'as pas besoin d'un échange au quotidien&#8239;: un point par mois et un contact quand ça bloque te suffisent.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- LE VRAI PROBLÈME -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Le vrai problème</span>
+    <h2>Un plan figé ne suit pas ton corps.</h2>
+    <p class="lead">Un protocole écrit une fois, même bon, finit par ne plus coller&#8239;: ton corps change, tes marqueurs bougent, ton objectif avance.</p>
+    <div class="twin rv" aria-label="Exemple : deux façons d'avancer">
+      <div>
+        <span class="tag">Profil A · seul, à vue</span>
+        <ul><li>Bilan sanguin · <span>fait, mais pas lu</span></li><li>Ajustements · <span>au ressenti</span></li><li>Quand ça bloque · <span>personne</span></li></ul>
+        <p class="res ko">Plateau, doutes, risques mal surveillés.</p>
+      </div>
+      <div>
+        <span class="tag">Profil B · piloté</span>
+        <ul><li>Bilan sanguin · <span>lu et expliqué</span></li><li>Ajustements · <span>à partir de tes chiffres</span></li><li>Quand ça bloque · <span>réponse sous 48 h</span></li></ul>
+        <p class="res ok">Progression nette, santé surveillée.</p>
+      </div>
+    </div>
+    <p class="pull">Ce n'est pas l'effort qui te manque. C'est un pilote qui regarde tes chiffres.</p>
+  </div>
+</section>
+
+<!-- CE QUE TU REÇOIS -->
+<section>
+  <div class="wrap wide">
+    <span class="eyebrow">Ce que tu reçois</span>
+    <h2>Ton Pilotage, noir sur blanc.</h2>
+    <p class="lead">Tout est écrit et rangé dans ton espace privé, sur ton téléphone.</p>
+    <div class="docs">
+      <div>
+        <div class="doc rv" aria-hidden="true">
+          <div class="dh"><span>Ta stratégie</span><span>À ton nom</span></div>
+          <h4>Ton protocole, phase par phase</h4>
+          <div class="phase"><b>Phase 1 · Démarrage</b><div class="ln m"></div><div class="ln s"></div></div>
+          <div class="phase p2"><b>Phase 2 · Ajustée au bilan</b><div class="ln"></div><div class="ln x"></div></div>
+          <div class="phase p3"><b>Phase 3 · Consolidation</b><div class="ln m"></div><div class="ln s"></div></div>
+        </div>
+        <p class="doc-cap"><b>Ton protocole sur mesure</b><span>Construit sur ton profil et ton objectif, puis mis à jour à chaque bilan.</span></p>
+      </div>
+      <div>
+        <div class="doc rv" aria-hidden="true">
+          <div class="dh"><span>Bilans sanguins</span><span>Lecture écrite</span></div>
+          <h4>Chaque bilan lu, chaque écart expliqué</h4>
+          <div class="cal">
+            <div><i></i><span><small>Au départ</small>Ton bilan de référence</span></div>
+            <div><i></i><span><small>En cours</small>Contrôle et ajustement</span></div>
+            <div><i></i><span><small>Fin de phase</small>Ce qui doit être revenu</span></div>
+            <div><i></i><span><small>Mois 6</small>Où tu en es</span></div>
+          </div>
+        </div>
+        <p class="doc-cap"><b>La lecture de tes bilans</b><span>La liste des marqueurs à faire, et une analyse écrite de chaque résultat.</span></p>
+      </div>
+      <div>
+        <div class="doc rv" aria-hidden="true">
+          <div class="dh"><span>Point du mois</span><span>Par écrit</span></div>
+          <h4>Ce qui avance, ce qu'on ajuste</h4>
+          <div class="gate"><span class="bx on"></span>Tes chiffres du mois relus</div>
+          <div class="gate"><span class="bx on"></span>Ce qui avance</div>
+          <div class="gate"><span class="bx on"></span>Ce qui bloque</div>
+          <div class="gate"><span class="bx"></span>Ce qu'on change le mois prochain</div>
+          <div class="stop">Signal d'arrêt → tu arrêtes et tu consultes</div>
+        </div>
+        <p class="doc-cap"><b>Un point écrit chaque mois</b><span>Tu m'envoies tes chiffres, je te dis ce qu'on garde et ce qu'on change.</span></p>
+      </div>
+    </div>
+    <ul class="contents">
+      <li><span class="n">01</span><div><h3>Questionnaire et visio de lancement</h3><p>Ton historique, ce que tu fais déjà, tes bilans et ton quotidien. On fixe ensemble ton objectif chiffré et daté.</p></div></li>
+      <li><span class="n">02</span><div><h3>Ton protocole sur mesure</h3><p>Quoi, dans quel ordre, combien de temps, avec les contrôles à faire et les signaux d'arrêt.</p></div></li>
+      <li><span class="n">03</span><div><h3>La lecture de chaque bilan sanguin</h3><p>Une analyse écrite, et ton protocole ajusté en conséquence.</p></div></li>
+      <li><span class="n">04</span><div><h3>Un point écrit chaque mois</h3><p>Ce qui avance, ce qui bloque, ce qu'on ajuste.</p></div></li>
+      <li><span class="n">05</span><div><h3>WhatsApp dès qu'il y a un blocage</h3><p>Tu m'écris, je te réponds sous 48 h.</p></div></li>
+      <li><span class="n">06</span><div><h3>Ton espace PG pendant 6 mois</h3><p>Ton protocole à jour, ton tracker, la bibliothèque de fiches et la checklist bilan sanguin.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DÉROULÉ -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Comment ça se passe</span>
+    <h2>Six mois, quatre temps.</h2>
     <ol class="steps">
-      <li><div><h3>Questionnaire détaillé, puis visio de lancement</h3><p>Ton historique, ton entraînement, ta nutrition, tes bilans et ton rythme de vie. On fixe ensemble ton objectif chiffré et daté.</p></div></li>
-      <li><div><h3>Ton protocole sur mesure, livré dans ton espace</h3><p>Construit à partir de ton profil, de ton objectif et de tes bilans, avec le suivi santé à faire.</p></div></li>
-      <li><div><h3>Chaque bilan sanguin lu et expliqué</h3><p>La liste des marqueurs à faire, l'analyse écrite de chaque bilan, et ton protocole ajusté en conséquence.</p></div></li>
-      <li><div><h3>Un point écrit chaque mois</h3><p>Tu m'envoies tes chiffres, je fais le point par écrit et je te dis ce qu'on garde et ce qu'on change.</p></div></li>
+      <li><div><h3>Tu démarres</h3><p>Paiement sécurisé, en une fois ou en 6 mensualités. Tu reçois ton questionnaire.</p></div></li>
+      <li><div><h3>On lance ensemble</h3><p>Ton questionnaire, puis une visio de lancement pour poser ton objectif et ta stratégie.</p></div></li>
+      <li><div><h3>Je construis ton protocole</h3><p>Personnellement, par écrit, dans ton espace PG.</p></div></li>
+      <li><div><h3>On ajuste jusqu'au mois 6</h3><p>À chaque bilan sanguin et à chaque point du mois. Entre les deux, tu avances seul, avec WhatsApp si ça bloque.</p></div></li>
     </ol>
   </div>
 </section>
 
+<!-- CE QUE CE N'EST PAS -->
 <section>
   <div class="wrap">
-    <span class="eyebrow">02 · Ce qui est inclus</span>
-    <h2>L'essentiel pour avancer sans erreur.</h2>
-    <div class="grid">
-      <div class="card"><span class="num">100 % humain</span><h3>C'est moi qui suis ton dossier</h3><p>Pas de coach junior, pas de modèle copié-collé.</p></div>
-      <div class="card"><span class="num">Protocole</span><h3>Ajusté à chaque bilan sanguin</h3><p>On ne pilote jamais à l'aveugle : chaque ajustement part de tes résultats.</p></div>
-      <div class="card"><span class="num">Visio</span><h3>Une visio de lancement</h3><p>Pour poser ton objectif et ta stratégie. Ensuite, tout se règle par écrit.</p></div>
-      <div class="card"><span class="num">Chaque mois</span><h3>Un point écrit</h3><p>Ce qui avance, ce qui bloque, ce qu'on ajuste.</p></div>
-      <div class="card"><span class="num">WhatsApp</span><h3>Dès qu'il y a un blocage</h3><p>Tu m'écris, je te réponds sous 48 h.</p></div>
-      <div class="card"><span class="num">Ton espace privé</span><h3>Tout au même endroit, 6 mois</h3><p>Ton protocole à jour, tes bilans et ton tracker, sur ton téléphone.</p></div>
+    <span class="eyebrow">En toute franchise</span>
+    <h2>Ce que le Pilotage léger n'est pas.</h2>
+    <p>Pas de plan d'entraînement ni de nutrition, pas de bilan chaque semaine, pas de visios régulières, pas de garantie. <b>Tu gères ton quotidien seul.</b> C'est ce qui permet ce format.</p>
+    <div class="cmp-wrap rv">
+      <table class="cmp">
+        <thead><tr><th scope="col"></th><th scope="col" class="me">Pilotage léger</th><th scope="col">Accompagnement</th></tr></thead>
+        <tbody>
+          <tr><td>Protocole sur mesure, ajusté à chaque bilan</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Lecture de tes bilans sanguins</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Espace PG, bibliothèque, tracker</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Point écrit</td><td>Chaque mois</td><td>Chaque semaine</td></tr>
+          <tr><td>WhatsApp</td><td>En cas de blocage, sous 48 h</td><td>7 j/7, en général dans la journée</td></tr>
+          <tr><td>Visios</td><td>Lancement</td><td>Dès que c'est utile</td></tr>
+          <tr><td>Entraînement et nutrition sur mesure</td><td class="n">✕</td><td class="y">✓</td></tr>
+          <tr><td>Garantie</td><td class="n">✕</td><td class="y">✓</td></tr>
+        </tbody>
+      </table>
     </div>
-    <p class="note">Ce que le Pilotage léger ne comprend pas : de plan d'entraînement ou de nutrition, de bilan chaque semaine, de visios régulières, ni de garantie de résultat. Ça, c'est l'accompagnement complet. Les produits ne sont compris dans aucune formule : c'est toi qui gères ça de ton côté. Ce que je t'apporte, c'est la stratégie, le suivi et la sécurité autour.</p>
   </div>
 </section>
 
-<section class="proof">
+<!-- QUI EST PIERRE -->
+<section>
   <div class="wrap">
-    <span class="eyebrow">03 · La méthode, sur de vrais dossiers</span>
-    <h2>Des résultats mesurés, bilans à l'appui.</h2>
-    <div class="grid">
-      <div class="card"><button class="yt" type="button" data-yt="6SNguWBrQ0Y" aria-label="Lire le témoignage vidéo" style="background-image:url('https://i.ytimg.com/vi/6SNguWBrQ0Y/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Edgar · −12 kg en 3 mois</span></button><span class="who">Edgar</span><span class="tag">36 ans · infirmier et investisseur</span><span class="big">−12 kg, muscle préservé</span><span class="muted">Hyrox 1h15 → 1h09</span></div>
-      <div class="card"><button class="yt" type="button" data-yt="K8AqpLDQbZk" aria-label="Lire le témoignage vidéo" style="background-image:url('https://i.ytimg.com/vi/K8AqpLDQbZk/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Kevin · 71,1 → 80 kg</span></button><span class="who">Kevin</span><span class="tag">35 ans · frigoriste</span><span class="big">71,1 → 80,0 kg</span><span class="muted">Développé couché 80 → 90 kg</span></div>
-      <div class="card"><button class="yt" type="button" data-yt="Wde0vIMTZ4A" aria-label="Lire le témoignage vidéo" style="background-image:url('https://i.ytimg.com/vi/Wde0vIMTZ4A/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Jean-François · 51 ans</span></button><span class="who">Jean-François</span><span class="tag">51 ans</span><span class="big">86,7 → 80,9 kg</span><span class="muted">2 tailles en moins, force doublée</span></div>
+    <span class="eyebrow">Qui pilote ton dossier</span>
+    <h2>Je connais de l'intérieur ce que je recommande.</h2>
+    <p>Adolescent, j'ai passé un an hospitalisé en clinique à cause de l'anorexie. Au plus bas, je pesais 46&nbsp;kg. Aujourd'hui, j'en pèse 96&#8239;: 50 kg repris, en partant du pire.</p>
+    <div class="ba">
+      <figure><img src="../protocole/img/avant.jpg" alt="Pierre adolescent, très mince" loading="lazy"><figcaption>Avant</figcaption></figure>
+      <figure><img src="../protocole/img/apres.jpg" alt="Pierre aujourd'hui" loading="lazy"><figcaption>Aujourd'hui</figcaption></figure>
+    </div>
+    <div class="gal">
+      <figure class="gal-v"><video src="../protocole/img/physique-loop-v2.mp4" poster="../protocole/img/physique-loop-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Pierre aujourd'hui, torse nu"></video></figure>
+      <figure><img src="../protocole/img/entrainement-v2.jpg" alt="Pierre à l'entraînement" loading="lazy"></figure>
+      <figure><img src="../protocole/img/rouge-v2.jpg" alt="Pierre en débardeur" loading="lazy"></figure>
+      <figure><img src="../protocole/img/profil-v2.jpg" alt="Pierre de profil, en débardeur" loading="lazy"></figure>
+      <figure><img src="../protocole/img/jambes-v2.jpg" alt="Pierre, jambes" loading="lazy"></figure>
+    </div>
+    <p class="gal-cap">Aujourd'hui, à 96&nbsp;kg. Construit en mesurant tout, bilans sanguins compris.</p>
+    <p>Depuis 2020, j'expérimente sur moi et je documente tout en vidéo, bilans sanguins compris&#8239;: ce qui marche, ce qui ne marche pas, les effets secondaires, et ce que j'ai arrêté. Près de 300 vidéos, sans langue de bois.</p>
+    <p>Depuis mes débuts sur YouTube en 2022, j'ai conçu <b class="gold">plus de 500 protocoles différents</b>. Chacun m'a appris quelque chose, et tout ça nourrit ton pilotage.</p>
+    <p>C'est cette expérience, et celle de mes clients accompagnés, que je mets dans ton pilotage. Je ne suis pas médecin&#8239;: je t'encourage à garder le tien dans la boucle, avec tes analyses.</p>
+    <p class="pull">«&#8239;Sa transparence, sa franchise et [son] retour terrain sans bullshit.&#8239;» <span class="muted" style="display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;margin-top:.5rem;font-weight:400">Avis client, sur ce qui l'a décidé</span></p>
+  </div>
+</section>
+
+
+<!-- PREUVES -->
+<section>
+  <div class="wrap wide">
+    <span class="eyebrow">Ils ont travaillé avec moi</span>
+    <h2>Des clients accompagnés par Pierre.</h2>
+    <p class="muted">Ces clients ont suivi l'accompagnement complet. Ils montrent comment je travaille&#8239;: mesurer, calibrer, contrôler.</p>
+    <div class="results">
+      <article class="card rv">
+        <header><h3>Thomas</h3><span class="who">Étude de cas</span></header>
+        <button class="yt" type="button" data-yt="zp6zrBKKp6A" aria-label="Lire l'étude de cas complète de Thomas" style="background-image:url('https://i.ytimg.com/vi/zp6zrBKKp6A/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir l'étude de cas</span></button>
+        <dl class="lab"><div><dt>Prise de masse</dt><dd>83,5 kg → <em>97,4 kg</em></dd></div><div><dt>Résultats en</dt><dd>3 mois et demi</dd></div></dl>
+        <blockquote>Les prises de sang et tout, si j'ai personne pour les contrôler, il y a moyen que j'arrête. C'est quand même une sécurité.</blockquote>
+        <blockquote>En vrai, je maîtrisais pas tant, c'est juste que tu m'as expliqué. Et après, c'est pas compliqué.</blockquote>
+      </article>
+      <article class="card rv">
+        <header><h3>Edgar</h3><span class="who">36 ans · Hyrox</span></header>
+        <button class="yt" type="button" data-yt="6SNguWBrQ0Y" aria-label="Lire le témoignage vidéo d'Edgar" style="background-image:url('https://i.ytimg.com/vi/6SNguWBrQ0Y/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage</span></button>
+        <dl class="lab"><div><dt>Poids</dt><dd><em>−12 kg</em>, muscle préservé</dd></div><div><dt>Temps Hyrox</dt><dd>1h15 → <em>1h09</em></dd></div></dl>
+        <blockquote>Avec toi, je pense que j'ai acheté du temps surtout. […] J'achète les erreurs des autres en fait, et du coup ça permet d'avancer plus vite.</blockquote>
+        <blockquote>Ça fait pas trop vendeur. Tu dis les choses en disant les côtés positifs et les côtés négatifs, les choses comme elles sont.</blockquote>
+      </article>
+      <article class="card rv">
+        <header><h3>Jonathan</h3><span class="who">Entrepreneur</span></header>
+        <button class="yt" type="button" data-yt="SIWLD5gcavw" aria-label="Lire le témoignage vidéo de Jonathan" style="background-image:url('https://i.ytimg.com/vi/SIWLD5gcavw/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage</span></button>
+        <dl class="lab"><div><dt>Poids</dt><dd>77,5 kg → <em>71,5 kg</em></dd></div><div><dt>Résultats en</dt><dd>2 mois</dd></div></dl>
+        <blockquote>Les recherches seules, ça peut être à double tranchant parce qu'on peut partir dans une mauvaise direction. […] Faut faire plus confiance à l'expérience qu'à l'IA.</blockquote>
+      </article>
+      <article class="card rv">
+        <header><h3>Kevin</h3><span class="who">35 ans</span></header>
+        <button class="yt" type="button" data-yt="K8AqpLDQbZk" aria-label="Lire le témoignage vidéo de Kevin" style="background-image:url('https://i.ytimg.com/vi/K8AqpLDQbZk/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage</span></button>
+        <dl class="lab"><div><dt>Poids</dt><dd><em>+10 kg</em></dd></div><div><dt>Développé couché</dt><dd>80 kg → <em>90 kg</em></dd></div></dl>
+        <blockquote>J'en ai vraiment pour mon argent. Ils m'ont pas vendu du rêve. C'était tellement bien organisé, tellement bien structuré.</blockquote>
+      </article>
+      <article class="card rv">
+        <header><h3>Sébastien</h3><span class="who">Manager audit en banque</span></header>
+        <dl class="lab"><div><dt>Poids</dt><dd>94,4 kg → <em>86,0 kg</em></dd></div><div><dt>Résultats en</dt><dd>4 mois</dd></div></dl>
+        <blockquote>C'est mon outil de travail, mon cerveau. Je peux pas me permettre, pour être beau, d'abîmer mon outil de travail. L'idée, c'est optimiser au max en restant dans la sécurité.</blockquote>
+        <blockquote>Tout ton discours autour des prises de sang, ça permet aussi d'avoir de la donnée.</blockquote>
+      </article>
+      <article class="card rv">
+        <header><h3>Jean-François</h3><span class="who">51 ans</span></header>
+        <button class="yt" type="button" data-yt="Wde0vIMTZ4A" aria-label="Lire le témoignage vidéo de Jean-François" style="background-image:url('https://i.ytimg.com/vi/Wde0vIMTZ4A/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage</span></button>
+        <dl class="lab"><div><dt>Poids</dt><dd>88 kg → <em>80 kg</em></dd></div><div><dt>Tour de taille</dt><dd>88 → <em>81 cm</em></dd></div></dl>
+        <blockquote>Moi tout seul, j'aurais pas vu d'où venait le problème. J'ai besoin d'avoir quelqu'un qui sait lire tout ça.</blockquote>
+      </article>
+    </div>
+    <p class="disclaim">Résultats individuels, obtenus avec l'accompagnement complet. Chaque corps réagit différemment.</p>
+  </div>
+</section>
+
+
+<!-- SANTÉ -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Ta santé d'abord</span>
+    <h2>Mesurer avant de modifier.</h2>
+    <p>Ton pilotage repose sur tes bilans sanguins&#8239;: sans eux, on avance à l'aveugle. La checklist bilan sanguin est incluse, avec une version à montrer à ton médecin.</p>
+    <div class="safe">
+      <div class="rv"><span class="tag">01 · Bilan de départ</span><p>On part de tes vrais chiffres, et on sait ce qui doit être surveillé chez toi.</p></div>
+      <div class="rv"><span class="tag">02 · Médecin dans la boucle</span><p>Ton médecin reste ton premier interlocuteur pour ta santé. Tout est écrit et se montre facilement.</p></div>
+      <div class="rv"><span class="tag">03 · Signaux d'arrêt</span><p>Ton protocole liste ce qui doit te faire arrêter. Si l'un d'eux apparaît, tu arrêtes et tu consultes.</p></div>
     </div>
   </div>
 </section>
 
+<!-- PRIX -->
 <section id="prix">
   <div class="wrap">
-    <span class="eyebrow">04 · Ton investissement</span>
-    <h2>Le Pilotage léger · 6&nbsp;mois</h2>
-    <div class="price main">
-      <span class="amount">1 997 €<small>ou 6 × 333 €, prélevés chaque mois sur ta carte</small></span>
+    <span class="eyebrow">Ton investissement</span>
+    <h2>Le Pilotage léger, en détail.</h2>
+    <div class="pricebox rv">
+      <span class="tag">Pilotage léger · 6 mois</span>
+      <div class="price"><b>1 997 €</b><span>ou 6 × 333 €, prélevés chaque mois sur ta carte</span></div>
+      <a class="btn" id="payer" href="https://wa.me/33762612321?text=Salut%20Pierre%2C%20je%20d%C3%A9marre%20mon%20Pilotage%20l%C3%A9ger">Je démarre mon Pilotage →</a>
       <ul>
         <li>Questionnaire et visio de lancement</li>
         <li>Protocole sur mesure, ajusté à chaque bilan sanguin</li>
         <li>Lecture écrite de chacun de tes bilans</li>
         <li>Un point écrit chaque mois</li>
         <li>WhatsApp dès qu'il y a un blocage, réponse sous 48 h</li>
-        <li>Ton espace client pendant 6 mois</li>
+        <li>Ton espace PG pendant 6 mois</li>
       </ul>
-      <p class="note">Je t'envoie ton lien de paiement sur WhatsApp pendant notre appel. Après le paiement, tu reçois ton questionnaire, puis ton accès à ton espace et ta visio de lancement.</p>
+      <p class="fine">Après le paiement, tu reçois ton questionnaire, puis ton accès à ton espace et ta visio de lancement. Les produits ne sont compris dans aucune formule. <a href="/cgv/">Conditions générales de vente</a>.</p>
     </div>
   </div>
 </section>
 
-<div class="wrap foot">Pierre Gourdon · PG Protocol. Pierre Gourdon n'est pas médecin : l'accompagnement ne remplace pas un avis, un diagnostic ou un traitement médical. Réservé aux personnes majeures. <a href="../cgv/" style="color:var(--muted)">Conditions générales de vente</a>.</div>
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <span class="eyebrow">Tes questions</span>
+    <h2>Questions fréquentes</h2>
+    <details><summary>Quelle différence avec l'accompagnement&#8239;?</summary><p>L'accompagnement construit aussi ton entraînement et ta nutrition, te suit chaque semaine, avec WhatsApp au quotidien, des visios dès que c'est utile et une garantie. Le Pilotage léger garde l'essentiel&#8239;: ta stratégie, tes bilans, un point par mois.</p></details>
+    <details><summary>Je n'ai pas de bilan sanguin récent.</summary><p>Pas de souci&#8239;: la checklist est incluse. Tu fais ton bilan de départ, et on construit à partir de là.</p></details>
+    <details><summary>Est-ce que tu me dis où acheter&#8239;?</summary><p>Je ne vends aucun produit et je ne te dirai pas où acheter&#8239;: tu choisis toi-même.</p></details>
+    <details><summary>Je peux passer à l'accompagnement en cours de route&#8239;?</summary><p>Oui. Écris-le-moi et on regarde ensemble.</p></details>
+    <details><summary>Je fais du sport avec des contrôles antidopage.</summary><p>Dis-le dans ton questionnaire. Ta stratégie en tiendra compte, et tu sauras clairement ce qui est compatible ou non avec ta pratique.</p></details>
+    <details><summary>Tout ça reste confidentiel&#8239;?</summary><p>Oui. Ton espace est privé, tes données de santé ne sont jamais partagées, et rien de ton parcours n'est publié sans ton accord écrit.</p></details>
+    <details><summary>Et si je change d'avis&#8239;?</summary><p>Tout est détaillé dans les <a href="/cgv/">conditions générales de vente</a>, droit de rétractation compris.</p></details>
+    <details><summary>Il y a un âge minimum&#8239;?</summary><p>Oui&#8239;: 18 ans et plus, sans exception.</p></details>
+    <details><summary>Tu es médecin&#8239;?</summary><p>Non. Le Pilotage ne remplace pas un avis médical&#8239;: ton médecin reste ton premier interlocuteur pour ta santé, et je t'encourage à le garder dans la boucle, avec tes analyses.</p></details>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <span class="eyebrow">À toi de jouer</span>
+    <h2>Arrête de deviner. Fais-toi piloter.</h2>
+    <p class="lead">Ta stratégie sur mesure, ajustée à chacun de tes bilans, pendant 6 mois.</p>
+    <div class="cta-row">
+      <a class="btn" href="#prix">Je démarre mon Pilotage →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Pierre Gourdon · PG Protocol</b></p>
+    <p>Je ne suis pas médecin. Contenu réservé aux 18 ans et plus. Urgence&#8239;: 15 / 112.</p>
+    <p>Aucun produit n'est vendu. <a href="/cgv/">Conditions générales de vente</a></p>
+  </div>
+</footer>
 
 <script>
-  document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){if(b.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.appendChild(f);});});
-
-
-  // Préremplissage : ?p=Prénom&now=…&goal=…&date=…
-  (function(){var q=new URLSearchParams(location.search),p=q.get('p');
-  if(p){document.getElementById('nm').textContent=p+', ton';document.title='Pilotage léger · '+p+' · PG Protocol';}
-  [['now','g-now'],['goal','g-goal'],['date','g-date']].forEach(function(a){var v=q.get(a[0]);if(v)document.getElementById(a[1]).value=v;});})();
+// shortcut: liens Stripe Pilotage pas encore créés ; coller l'URL ici pour remplacer le bouton WhatsApp
+var STRIPE_URL = '';
+(function(){
+  var d = document, q = new URLSearchParams(location.search), p = q.get('p');
+  if (p) { d.getElementById('nm').textContent = p + ', ta'; d.title = 'Pilotage léger · ' + p; }
+  if (STRIPE_URL) { d.getElementById('payer').href = STRIPE_URL; }
+  d.querySelectorAll('button.yt').forEach(function(b){ b.addEventListener('click', function(){
+    var w = d.createElement('div'); w.className = 'yt-frame';
+    var f = d.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    w.appendChild(f); b.replaceWith(w);
+  }); });
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    d.querySelectorAll('section h2, .steps > li, .contents > li, .faq details').forEach(function(el){ el.classList.add('rv'); });
+    d.documentElement.classList.add('js');
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+    d.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  }
+})();
 </script>
+<script src="/assets/bleu.js" defer></script>
 </body>
 </html>
