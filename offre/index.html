@@ -37,7 +37,8 @@ p { margin: 0 0 1rem; }
 .valstack table{width:100%;border-collapse:collapse;font-size:.95rem}
 .valstack tr.grp td{color:var(--gold,#C9A45C);font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding-top:1rem}
 .valstack td{padding:.45rem .2rem;border-bottom:1px solid var(--line)}
-.valstack td:last-child{text-align:right;white-space:nowrap;text-decoration:line-through;opacity:.75}
+.valstack td:last-child{text-align:right;white-space:nowrap;opacity:.75}
+.valstack td.strike{text-decoration:line-through}
 .valstack tr.tot td{font-weight:700;border-bottom:0;padding-top:.8rem}
 .valstack tr.tot td:last-child{text-decoration:none;opacity:1;color:var(--gold-hi)}
 
@@ -98,6 +99,7 @@ body.show-price #reveal { display: none; }
 .cmp td:first-child { color: var(--fg); }
 .after { margin-top: 2rem; }
 .foot { padding: 2.5rem 0 4rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+body:not(.show-notes) .hint{display:none}
 .hint { position: fixed; bottom: 12px; right: 14px; font-family: var(--mono); font-size: .7rem; color: #4A4339; }
 
 @media (max-width: 760px) {
@@ -302,22 +304,22 @@ body.show-notes .notes { display: block; }
     <p class="muted" style="margin:2rem 0 .6rem">Ce que représente ce travail, élément par élément :</p>
     <table>
       <tr class="grp"><td colspan="2">Fait pour toi</td></tr>
-      <tr><td>Analyse complète de ton dossier de départ (questionnaire, photos, bilans, historique)</td><td>2 500 €</td></tr>
-      <tr><td>Visio d'onboarding + stratégie écrite sur les 5 piliers</td><td>5 000 €</td></tr>
-      <tr><td>6 plans sur mesure, mis à jour à chaque étape (entraînement, nutrition, repas et courses, récupération, supplémentation, restaurant et voyages)</td><td>6 000 €</td></tr>
-      <tr><td>Arbitrage biohacking : ce qui a sa place ou non dans ta stratégie, quand, et quand on arrête</td><td>6 000 €</td></tr>
+      <tr><td>Analyse complète de ton dossier de départ (questionnaire, photos, bilans, historique)</td><td class="strike">2 500 €</td></tr>
+      <tr><td>Visio d'onboarding + stratégie écrite sur les 5 piliers</td><td class="strike">5 000 €</td></tr>
+      <tr><td>6 plans sur mesure, mis à jour à chaque étape (entraînement, nutrition, repas et courses, récupération, supplémentation, restaurant et voyages)</td><td class="strike">6 000 €</td></tr>
+      <tr><td>Arbitrage biohacking : ce qui a sa place ou non dans ta stratégie, quand, et quand on arrête</td><td class="strike">6 000 €</td></tr>
       <tr class="grp"><td colspan="2">Avec moi, chaque semaine</td></tr>
-      <tr><td>Ton bilan chaque semaine, lu par moi, retour écrit et ajustements</td><td>6 500 €</td></tr>
-      <tr><td>WhatsApp direct avec moi 7 j/7, réponse en général dans la journée</td><td>9 000 €</td></tr>
-      <tr><td>Visios illimitées, dès que c'est utile</td><td>3 500 €</td></tr>
-      <tr><td>Lecture de chacun de tes bilans sanguins</td><td>2 400 €</td></tr>
-      <tr><td>Compte rendu écrit après chaque visio</td><td>1 200 €</td></tr>
-      <tr><td>Garantie : je continue sans surcoût si ton objectif n'est pas atteint</td><td>3 000 €</td></tr>
+      <tr><td>Ton bilan chaque semaine, lu par moi, retour écrit et ajustements</td><td class="strike">6 500 €</td></tr>
+      <tr><td>WhatsApp direct avec moi 7 j/7, réponse en général dans la journée</td><td class="strike">9 000 €</td></tr>
+      <tr><td>Visios illimitées, dès que c'est utile</td><td class="strike">3 500 €</td></tr>
+      <tr><td>Lecture de chacun de tes bilans sanguins</td><td class="strike">2 400 €</td></tr>
+      <tr><td>Compte rendu écrit après chaque visio</td><td class="strike">1 200 €</td></tr>
+      <tr><td>Garantie : je continue sans surcoût si ton objectif n'est pas atteint</td><td class="strike">3 000 €</td></tr>
       <tr class="grp"><td colspan="2">Tes outils, à vie</td></tr>
-      <tr><td>Sortie accompagnée + plan d'autonomie écrit</td><td>2 000 €</td></tr>
-      <tr><td>Espace personnel à vie + ton protocole toujours à jour</td><td>1 500 €</td></tr>
-      <tr><td>Tracker PG (journal en 30 secondes, mesures, graphiques)</td><td>600 €</td></tr>
-      <tr><td>Bibliothèque PG, près de 50 fiches</td><td>1 000 €</td></tr>
+      <tr><td>Sortie accompagnée + plan d'autonomie écrit</td><td class="strike">2 000 €</td></tr>
+      <tr><td>Espace personnel à vie + ton protocole toujours à jour</td><td class="strike">1 500 €</td></tr>
+      <tr><td>Tracker PG (journal en 30 secondes, mesures, graphiques)</td><td class="strike">600 €</td></tr>
+      <tr><td>Bibliothèque PG, près de 50 fiches</td><td class="strike">1 000 €</td></tr>
       <tr><td>Checklist bilan sanguin + liste pour ton médecin</td><td>Inclus</td></tr>
       <tr><td>Molécules décodées, près de 200 fiches</td><td>Inclus</td></tr>
       <tr class="tot"><td>Valeur estimée du travail sur ton dossier</td><td>50 200 €</td></tr>

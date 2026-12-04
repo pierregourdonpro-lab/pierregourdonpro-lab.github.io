@@ -99,7 +99,8 @@ svg{width:100%;height:auto;display:block;margin:16px 0 6px}
   <span class="k">Ton résultat</span>
   <p class="empty" id="empty">Réponds aux 4 questions pour voir ton résultat.</p>
   <div id="out" hidden>
-   <p class="big">Remplis ta seringue jusqu'au trait <em id="rUnits"></em></p>
+   <p class="big" id="rBig">Remplis ta seringue jusqu'au trait <em id="rUnits"></em></p>
+   <p class="big" id="rStop" hidden>⚠ Ne prépare rien : corrige d'abord ce qui suit, ou écris-moi sur WhatsApp.</p>
    <p class="sub" id="rSub"></p>
    <svg id="svg" viewBox="0 0 640 96" aria-hidden="true"></svg>
    <div id="warn"></div>
@@ -162,6 +163,8 @@ function calc(){
  if(S.water>5)w.push('Plus de 5 mL d\'eau : vérifie que ton flacon peut contenir autant.');
  if(Math.abs(units-r)>0.01&&units<=S.cap&&units>=3)w.push(`Le calcul exact donne ${fmt(units,2)} traits : on a arrondi au demi-trait le plus proche.`);
  $('warn').innerHTML=w.map(t=>`<div class="warn">${t}</div>`).join('');
+ const stop=dose>=powder||units>S.cap||units<3;
+ $('rBig').hidden=stop;$('rStop').hidden=!stop;$('rSub').hidden=stop;$('svg').style.display=stop?'none':'';
  draw(units,S.cap);
 }
 calc();

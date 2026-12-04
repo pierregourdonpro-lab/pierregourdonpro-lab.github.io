@@ -41,7 +41,7 @@ ul { padding-left: 1.2rem; color: var(--muted); } li { margin-bottom: .5rem; }
   <span class="eyebrow">Questionnaire reçu</span>
   <h1>Merci. <span>Je prends le relais.</span></h1>
   <p>J'ai bien reçu ton dossier. Je le reprends en détail avant qu'on se parle.</p>
-  <section class="card">
+  <section class="card" id="nextCard">
     <span class="eyebrow">Étape suivante</span>
     <h2>Réserve ta visio d'onboarding</h2>
     <p>45 minutes en Google Meet pour approfondir ton dossier, avant de construire ta stratégie.</p>
@@ -51,11 +51,12 @@ ul { padding-left: 1.2rem; color: var(--muted); } li { margin-bottom: .5rem; }
   <ul>
     <li>Ton accès à ton espace PG Protocol arrive par e-mail (invitation Notion) : regarde aussi tes spams.</li>
     <li>Il manque une analyse, une mesure ou une photo ? Envoie-la quand tu l'as, sur WhatsApp.</li>
-    <li>Le lien Google Meet de ta visio arrive par e-mail dès que tu as réservé.</li>
+    <li id="meetLi">Le lien Google Meet de ta visio arrive par e-mail dès que tu as réservé.</li>
   </ul>
   <p class="muted">Urgence santé : 15 ou 112. Pierre Gourdon n'est pas médecin.</p>
 </main>
 <script>try{var q=new URLSearchParams(location.search),e=q.get("email")||"",n=q.get("name")||"",u=new URL(document.getElementById("bookBtn").href);if(e&&e.indexOf("@")>0)u.searchParams.set("email",e);if(n&&n.indexOf("@")<0)u.searchParams.set("name",n);document.getElementById("bookBtn").href=u.toString()}catch(err){}</script>
+<script>try{var o2=(new URLSearchParams(location.search).get("offre")||"").toLowerCase();if(!o2){try{o2=localStorage.getItem("pg_offre")||""}catch(e){}}var T={protocole:["Je construis ton protocole","Je pars de ton dossier pour écrire ton Protocole PG. Il arrive directement dans ton espace : tu n'as rien à réserver.","Tes questions sur ton protocole, c'est par écrit sur WhatsApp."],continuite:["Je prépare ta phase suivante","Je reprends ton bilan et tes chiffres pour construire la suite de ton accompagnement. Elle arrive dans ton espace.","Si une visio est utile, je te propose un créneau sur WhatsApp."]}[o2];if(T){var c=document.getElementById("nextCard");c.querySelector("h2").textContent=T[0];var ps=c.querySelectorAll("p");ps[0].textContent=T[1];ps[1].textContent=T[2];document.getElementById("bookBtn").style.display="none";document.getElementById("meetLi").style.display="none"}}catch(err){}</script>
 <script src="/assets/ambre.js" defer></script>
 </body>
 </html>
