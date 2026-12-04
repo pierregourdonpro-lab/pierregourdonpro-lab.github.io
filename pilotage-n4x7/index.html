@@ -522,7 +522,9 @@ footer p{margin:0 0 .5rem}
         <li><b>Klarna, 3 fois sans frais</b>environ 666 € par mois, si tu es éligible</li>
         <li><b>PayPal, 4 fois sans frais</b>environ 500 € par mois, avec un compte PayPal en France, si tu es éligible</li>
       </ul>
-      <a class="btn" id="payer" href="https://wa.me/33762612321?text=Salut%20Pierre%2C%20je%20d%C3%A9marre%20mon%20Pilotage%20l%C3%A9ger">Je démarre mon Pilotage →</a>
+      <a class="btn" id="payer" href="https://buy.stripe.com/9B6aEY6147F72U41rZgYU2G">Je règle 1 997 € →</a>
+      <p class="fine" style="text-align:center;margin-top:.5rem">Carte, Klarna 3 fois ou PayPal 4 fois, au choix au moment du paiement</p>
+      <a class="btn ghost" href="https://buy.stripe.com/14A9AU9dg3oR1Q01rZgYU2H" style="margin-top:.8rem">Je règle en 6 × 333 € →</a>
       <ul>
         <li>Questionnaire et visio de lancement</li>
         <li>Protocole sur mesure, ajusté à chaque bilan sanguin</li>
@@ -574,12 +576,9 @@ footer p{margin:0 0 .5rem}
 </footer>
 
 <script>
-// shortcut: liens Stripe Pilotage pas encore créés ; coller l'URL ici pour remplacer le bouton WhatsApp
-var STRIPE_URL = '';
 (function(){
   var d = document, q = new URLSearchParams(location.search), p = q.get('p');
   if (p) { d.getElementById('nm').textContent = p + ', ta'; d.title = 'Pilotage léger · ' + p; }
-  if (STRIPE_URL) { d.getElementById('payer').href = STRIPE_URL; }
   d.querySelectorAll('button.yt').forEach(function(b){ b.addEventListener('click', function(){
     var w = d.createElement('div'); w.className = 'yt-frame';
     var f = d.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
