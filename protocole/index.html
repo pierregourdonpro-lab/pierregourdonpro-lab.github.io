@@ -143,6 +143,8 @@ p{margin:0 0 1.1rem;max-width:65ch}
 .cmp th:first-child,.cmp td:first-child{text-align:left}
 .cmp thead th{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--surface)}
 .cmp thead th.me{color:var(--gold)}
+.cmp thead th.pil{color:#5CC8FF}
+.cmp td a{color:inherit}
 .cmp td.y{color:var(--gold);font-weight:700}
 .cmp td.n{color:var(--muted)}
 .cmp tr:last-child td{border-bottom:0}
@@ -312,12 +314,12 @@ footer p{margin:0 0 .5rem}
     <div class="twin rv" aria-label="Exemple : deux profils avec le même protocole copié">
       <div>
         <span class="tag">Profil A · protocole copié</span>
-        <ul><li>Point de départ · <span>pas mesuré</span></li><li>Bilan sanguin · <span>aucun</span></li><li>Sortie · <span>improvisée</span></li></ul>
+        <ul><li>Bilan sanguin · <span>aucun</span></li><li>Sortie · <span>improvisée</span></li></ul>
         <p class="res ko">Plateau, effets subis, tout repart à l'arrêt.</p>
       </div>
       <div>
         <span class="tag">Profil B · protocole calibré</span>
-        <ul><li>Point de départ · <span>son questionnaire</span></li><li>Bilan sanguin · <span>lu, contrôles datés</span></li><li>Sortie · <span>prévue dès le départ</span></li></ul>
+        <ul><li>Bilan sanguin · <span>lu, contrôles datés</span></li><li>Sortie · <span>prévue dès le départ</span></li></ul>
         <p class="res ok">Progression nette, risques surveillés.</p>
       </div>
     </div>
@@ -401,20 +403,23 @@ footer p{margin:0 0 .5rem}
     <span class="eyebrow">En toute franchise</span>
     <h2>Ce que le Protocole PG n'est pas.</h2>
     <p>Pas d'entraînement ni de nutrition sur mesure, pas de visio, pas de suivi chaque semaine, pas d'ajustement selon tes résultats, pas de garantie. <b>Tu appliques seul.</b> C'est ce qui permet ce format.</p>
-    <p class="muted">Si tu veux que je lise tes contrôles, que j'ajuste avec toi et que je te suive jusqu'au résultat, c'est l'accompagnement.</p>
+    <p class="muted">Tu veux que je lise tes bilans et que j'ajuste ton protocole sur 6 mois, en restant autonome&#8239;: c'est le Pilotage léger. Tu veux aussi l'entraînement, la nutrition et un suivi chaque semaine jusqu'au résultat&#8239;: c'est l'accompagnement.</p>
     <div class="cmp-wrap rv">
       <table class="cmp">
-        <thead><tr><th scope="col"></th><th scope="col" class="me">Protocole PG</th><th scope="col">Accompagnement</th></tr></thead>
+        <thead><tr><th scope="col"></th><th scope="col" class="me">Protocole PG</th><th scope="col" class="pil">Pilotage léger</th><th scope="col">Accompa&shy;gnement</th></tr></thead>
         <tbody>
-          <tr><td>Protocole sur mesure, écrit</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>Calendrier de contrôles, portes, signaux d'arrêt</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>Questions écrites sur ton plan</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>Espace PG, bibliothèque, tracker</td><td>30 jours</td><td class="y">✓</td></tr>
-          <tr><td>Entraînement et nutrition sur mesure</td><td class="n">✕</td><td class="y">✓</td></tr>
-          <tr><td>Lecture de tes contrôles et ajustements</td><td class="n">✕</td><td class="y">✓</td></tr>
-          <tr><td>Suivi chaque semaine et WhatsApp direct</td><td class="n">✕</td><td class="y">✓</td></tr>
-          <tr><td>Visios</td><td class="n">✕</td><td class="y">✓</td></tr>
-          <tr><td>Garantie</td><td class="n">✕</td><td class="y">✓</td></tr>
+          <tr><td>Protocole sur mesure, écrit</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Calendrier de contrôles, portes, signaux d'arrêt</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Questions écrites sur ton plan</td><td>7 jours</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Espace PG, bibliothèque, tracker</td><td>30 jours</td><td>6 mois</td><td class="y">✓</td></tr>
+          <tr><td>Lecture de tes bilans sanguins et ajustements</td><td class="n">✕</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Suivi</td><td class="n">✕</td><td>Point écrit chaque mois</td><td>Chaque semaine</td></tr>
+          <tr><td>WhatsApp direct</td><td class="n">✕</td><td>Si blocage</td><td class="y">✓</td></tr>
+          <tr><td>Visios</td><td class="n">✕</td><td>Visio de lancement</td><td>Dès que c'est utile</td></tr>
+          <tr><td>Entraînement et nutrition sur mesure</td><td class="n">✕</td><td class="n">✕</td><td class="y">✓</td></tr>
+          <tr><td>Garantie</td><td class="n">✕</td><td class="n">✕</td><td class="y">✓</td></tr>
+          <tr><td>Durée</td><td>Ton plan à vie</td><td>6 mois</td><td>6 mois</td></tr>
+          <tr><td></td><td>597 €</td><td><a href="https://calendly.com/pgsarms/appel-de-protocole?utm_source=protocole&amp;utm_medium=comparatif&amp;utm_campaign=comparatif-pilotage">Sur appel</a></td><td><a href="https://pierregourdonpro-lab.github.io/?utm_source=protocole&amp;utm_medium=comparatif">Sur appel</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -504,7 +509,7 @@ footer p{margin:0 0 .5rem}
   <div class="wrap">
     <span class="eyebrow">Ta santé d'abord</span>
     <h2>Mesurer avant de modifier.</h2>
-    <p>Ton bilan sanguin est <b>optionnel</b>, mais je te le conseille vraiment&#8239;: avec ton bilan, ton protocole est encore plus précis. Tu n'en as pas de récent&#8239;? La checklist bilan sanguin de 48 points est incluse, avec une version à montrer à ton médecin.</p>
+    <p>Rien à préparer pour commander. Ton bilan sanguin est <b>optionnel</b>&#8239;: si tu en as un, ton protocole est encore plus précis. Tu n'en as pas de récent&#8239;? La checklist bilan sanguin de 48 points est incluse, avec une version à montrer à ton médecin.</p>
     <div class="safe">
       <div class="rv"><span class="tag">01 · Bilan conseillé</span><p>Il permet de partir de tes vrais chiffres, et de savoir ce qui doit être surveillé chez toi.</p></div>
       <div class="rv"><span class="tag">02 · Médecin dans la boucle</span><p>Ton médecin reste ton premier interlocuteur pour ta santé. Ton protocole écrit se montre facilement.</p></div>
