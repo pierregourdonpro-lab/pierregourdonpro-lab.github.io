@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Les formules PG Protocol · Pierre Gourdon</title>
+<meta name="description" content="Les 5 formules PG Protocol, du protocole seul à l'Élite, avec leur prix.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Les formules PG Protocol · Pierre Gourdon">
+<meta property="og:description" content="Du protocole seul à l'Élite : choisis la formule qui colle à ton profil.">
+<meta property="og:image" content="https://pierregourdonpro-lab.github.io/og-image-ambre1.jpg">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Page privée (lien direct seulement) : les 5 formules côte à côte, avec leur prix.
+   Charte Ambre feu ; Protocole PG en rouge, Pilotage en bleu, Élite en or champagne. */
+:root{
+  --bg:#141210; --surface:#1B1815; --line:rgba(255,255,255,.08);
+  --fg:#EFE8DC; --muted:#A79E90; --amb:#E8A33D; --amb-hi:#F5C26B; --on:#141210;
+  --red:#E5544B; --blue:#5CC8FF; --champ:#D8C59A;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif; --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(ellipse 70% 40% at 70% 0%,rgba(232,163,61,.16),transparent 70%) no-repeat,var(--bg);color:var(--fg);font:1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--amb-hi)}
+.wrap{max-width:72rem;margin:0 auto;padding:clamp(2rem,6vw,4.5rem) max(16px,env(safe-area-inset-left,0px)) 4rem}
+.brand{font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem}
+.brand b{color:var(--fg);font-weight:500}
+h1{font:700 clamp(2.2rem,5.6vw,3.6rem)/1.04 var(--display);letter-spacing:-.025em;margin:0 0 1rem;text-wrap:balance;max-width:20ch}
+.lead{font-size:1.18rem;color:var(--muted);max-width:60ch;margin:0 0 2.6rem}
+.lead b{color:var(--fg);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.1rem;align-items:stretch}
+.card{--c:var(--amb);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:1.5rem 1.4rem;display:flex;flex-direction:column;gap:.9rem}
+.card.red{--c:var(--red)} .card.blue{--c:var(--blue)} .card.champ{--c:var(--champ)}
+.tag{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.card h2{font:700 1.5rem/1.1 var(--display);letter-spacing:-.015em;margin:0}
+.price{font:700 2.1rem/1 var(--display);letter-spacing:-.02em;color:var(--c);white-space:nowrap}
+.price small{display:block;font:500 .85rem/1.4 var(--body);color:var(--muted);letter-spacing:0;margin-top:.35rem;white-space:normal}
+.for{font-size:.98rem;color:var(--fg);margin:0}
+.card ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;font-size:.95rem;color:var(--muted)}
+.card li{padding-left:1.3rem;position:relative}
+.card li::before{content:"+";position:absolute;left:0;color:var(--c);font-family:var(--mono)}
+.card li.no::before{content:"×";color:var(--muted)}
+.btn{margin-top:auto;display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:.8rem 1.2rem;border-radius:6px;background:var(--c);color:var(--on);text-decoration:none;font:600 1rem var(--display)}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.note{font-size:.85rem;color:var(--muted);margin:0}
+h3{font:600 1.5rem/1.1 var(--display);margin:3.5rem 0 1rem}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:40rem;font-size:.92rem}
+th,td{padding:.7rem .8rem;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left;color:var(--muted)}
+thead th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);font-weight:500}
+td.y{color:var(--amb-hi)} td.n{color:#6f675c}
+footer{margin-top:3rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1.2rem}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><b>PG Protocol</b> · Pierre Gourdon</div>
+  <h1>Les formules, du protocole seul au suivi complet</h1>
+  <p class="lead">Même méthode partout : une stratégie construite sur <b>tes chiffres</b> et tes bilans sanguins, jamais un programme copié. Ce qui change, c'est le niveau de suivi. Choisis celle qui colle à ton profil, ou écris-moi et on en parle.</p>
+
+  <div class="grid">
+    <article class="card red">
+      <span class="tag">Protocole seul</span>
+      <h2>Protocole PG</h2>
+      <div class="price">597 €<small>797 € à partir du 1er janvier</small></div>
+      <p class="for">Tu gères déjà ton entraînement et ta nutrition, tu veux un protocole construit pour toi.</p>
+      <ul>
+        <li>Ton protocole sur mesure, en PDF à garder</li>
+        <li>Une série de questions par écrit dans les 7 jours</li>
+        <li>Ton espace client pendant 30 jours</li>
+        <li class="no">Pas de suivi ni d'ajustement ensuite</li>
+      </ul>
+      <a class="btn" href="/protocole/">Voir le Protocole PG</a>
+    </article>
+
+    <article class="card">
+      <span class="tag">Stratégie complète, en autonomie</span>
+      <h2>Audit</h2>
+      <div class="price">997 €<small>Déduit si tu passes à l'accompagnement dans les 30 jours</small></div>
+      <p class="for">Tu veux une stratégie complète et une feuille de route, puis avancer seul.</p>
+      <ul>
+        <li>Visio d'onboarding de 45 minutes</li>
+        <li>Analyse de ton dossier et de ton bilan sanguin</li>
+        <li>Stratégie écrite sur les 5 piliers + feuille de route</li>
+        <li>30 jours de questions sur ton plan, par écrit</li>
+        <li class="no">Pas d'ajustement selon tes résultats</li>
+      </ul>
+      <a class="btn" href="/audit/">Voir l'Audit</a>
+    </article>
+
+    <article class="card blue">
+      <span class="tag">Protocole piloté, 6 mois</span>
+      <h2>Pilotage léger</h2>
+      <div class="price">1 997 €<small>2 497 € à partir du 1er janvier</small></div>
+      <p class="for">Tu es autonome à l'entraînement et à table, tu veux un protocole ajusté à tes bilans pendant 6 mois.</p>
+      <ul>
+        <li>Visio de lancement</li>
+        <li>Protocole sur mesure, ajusté à chaque bilan sanguin que je lis avec toi</li>
+        <li>Un point écrit chaque mois</li>
+        <li>Ton espace client pendant 6 mois</li>
+        <li>WhatsApp dès qu'il y a un blocage</li>
+      </ul>
+      <a class="btn" id="pil" href="/pilotage-n4x7/">Voir le Pilotage léger</a>
+    </article>
+
+    <article class="card">
+      <span class="tag">Suivi complet, 6 mois</span>
+      <h2>Accompagnement</h2>
+      <div class="price">5 000 €<small>5 900 € à partir du 1er janvier</small></div>
+      <p class="for">Tu veux être suivi sur tout, de près, avec un objectif chiffré et des ajustements chaque semaine.</p>
+      <ul>
+        <li>Entraînement, nutrition, récupération, supplémentation et protocole, pensés ensemble</li>
+        <li>Bilan chaque semaine, ajustements selon tes résultats</li>
+        <li>WhatsApp 7 j/7, réponse en général dans la journée</li>
+        <li>Visios dès que c'est utile</li>
+        <li>Espace client à vie + plan d'autonomie à la fin</li>
+        <li>Garantie : objectif chiffré pas atteint au bout des 6 mois alors que tu as fait ta part, je continue sans surcoût</li>
+      </ul>
+      <a class="btn" href="https://calendly.com/pgsarms/appel-de-protocole?utm_source=formules&amp;utm_campaign=accompagnement">En parler en visio</a>
+    </article>
+
+    <article class="card champ">
+      <span class="tag">Sur candidature, 12 mois</span>
+      <h2>Élite</h2>
+      <div class="price">Sur candidature<small>Le prix se fixe avec toi, selon ton plan annuel</small></div>
+      <p class="for">Tu veux un plan sur l'année et un accès prioritaire.</p>
+      <ul>
+        <li>Tout l'accompagnement, sur 12 mois</li>
+        <li>Plan annuel en phases</li>
+        <li>Réponse prioritaire et vocaux</li>
+        <li>Visio de stratégie chaque mois</li>
+        <li>Longévité, énergie au travail, sommeil, lecture approfondie des bilans</li>
+      </ul>
+      <a class="btn" href="/elite/">Voir l'Élite</a>
+    </article>
+  </div>
+
+  <h3>En un coup d'œil</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th>Protocole PG</th><th>Audit</th><th>Pilotage léger</th><th>Accompagnement</th><th>Élite</th></tr></thead>
+      <tbody>
+        <tr><td>Durée</td><td>30 jours</td><td>30 jours</td><td>6 mois</td><td>6 mois</td><td>12 mois</td></tr>
+        <tr><td>Protocole sur mesure</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Entraînement et nutrition</td><td class="n">×</td><td class="y">✓</td><td class="n">×</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Lecture des bilans sanguins</td><td class="n">×</td><td class="y">1 fois</td><td class="y">à chaque bilan</td><td class="y">à chaque bilan</td><td class="y">approfondie</td></tr>
+        <tr><td>Ajustements selon tes résultats</td><td class="n">×</td><td class="n">×</td><td class="y">chaque mois</td><td class="y">chaque semaine</td><td class="y">chaque semaine</td></tr>
+        <tr><td>WhatsApp</td><td class="n">×</td><td class="y">questions 30 j</td><td class="y">si blocage</td><td class="y">7 j/7</td><td class="y">prioritaire</td></tr>
+        <tr><td>Garantie de résultat</td><td class="n">×</td><td class="n">×</td><td class="n">×</td><td class="y">✓</td><td class="y">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>Page privée, envoyée personnellement. Les prix « à partir du 1er janvier » sont la vraie grille 2027. <a href="/cgv/">Conditions générales</a>.</footer>
+</main>
+<script>
+{const p=new URLSearchParams(location.search).get('p');if(p){const a=document.getElementById('pil');a.href='/pilotage-n4x7/?p='+encodeURIComponent(p.slice(0,40));}}
+</script>
+</body>
+</html>
