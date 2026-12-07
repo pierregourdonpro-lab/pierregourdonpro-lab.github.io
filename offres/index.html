@@ -433,7 +433,10 @@ var CAL="https://calendly.com/pgsarms/appel-de-protocole",Q=[
 };
 var box=document.getElementById('quiz'),i=0,ans=[];
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function calUrl(r){return CAL+"?utm_source=offres&utm_medium=test&utm_campaign=test-"+({p:"protocole",a:"accompagnement",e:"elite"}[r])+"&utm_content="+encodeURIComponent(ans.map(function(a){return a.k+"-"+a.v}).join("_"))}
+function calUrl(r){return CAL+"?utm_source=offres&utm_medium=test&utm_campaign=test-"+({p:"protocole",a:"accompagnement",e:"elite"}[r])+"&utm_content="+encodeURIComponent(ans.map(function(a){return a.k+"-"+a.v}).join("_"))+ORI}
+// origine de la visite (blog, dm, discord, relance) transmise à Calendly en utm_term, pour comparer les appels selon la source
+var ORI=(function(){var o=new URLSearchParams(location.search).get("utm_source");return o?"&utm_term="+encodeURIComponent(o.slice(0,30)):""})();
+document.querySelectorAll('a[href*="calendly.com"]').forEach(function(a){a.href+=ORI});
 function score(){var s={p:0,a:0,e:0};ans.forEach(function(a){for(var x in a.s)s[x]+=a.s[x]});
  // égalité : l'accompagnement l'emporte (on préfère un appel à une vente par défaut)
  var r="a";if(s.p>s.a&&s.p>=s.e)r="p";else if(s.e>s.a&&s.e>s.p)r="e";return r}
