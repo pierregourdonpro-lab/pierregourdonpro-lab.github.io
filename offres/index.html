@@ -353,7 +353,6 @@ html { scroll-behavior: smooth; }
     <p class="lead">Un plan clair pour avancer seul, un suivi de 6 mois jusqu'au résultat, ou mon suivi le plus proche sur un an. <b class="gold">Réponds à 5 questions</b>&#8239;: je te dis honnêtement laquelle correspond à ta situation.</p>
     <div class="cta-row">
       <a class="btn" href="#test">Faire le test (1 minute) →</a>
-      <a class="btn ghost" href="#comparatif">Voir le comparatif</a>
     </div>
   </div>
 </header>
@@ -365,10 +364,11 @@ html { scroll-behavior: smooth; }
     <div class="quiz" id="quiz" aria-live="polite">
       <noscript><p>Le test a besoin de JavaScript. Tu peux aussi <a href="https://calendly.com/pgsarms/appel-de-protocole?utm_source=offres&amp;utm_campaign=sans-test">réserver un appel</a> et on en parle.</p></noscript>
     </div>
+    <p class="muted" style="font-size:.85rem;margin-top:1.2rem"><a href="#comparatif" id="cmp-open" style="color:inherit">Tu préfères comparer toi-même sans faire le test&#8239;?</a></p>
   </div>
 </section>
 
-<section id="comparatif">
+<section id="comparatif" hidden>
   <div class="wrap wide">
     <span class="eyebrow">Le comparatif</span>
     <h2>Ce que contient chaque formule.</h2>
@@ -394,7 +394,7 @@ html { scroll-behavior: smooth; }
           <tr class="grp"><td colspan="5">Tes outils</td></tr>
           <tr><td>Espace PG, bibliothèque, tracker</td><td class="t">30 jours</td><td class="t">6 mois</td><td class="y hl">✓</td><td class="y">✓</td></tr>
           <tr><td>Plan d'autonomie écrit à la fin</td><td class="n">✕</td><td class="n">✕</td><td class="y hl">✓</td><td class="y">✓</td></tr>
-          <tr class="price"><td>Investissement</td><td>597&nbsp;€<small style="display:block;font-family:var(--mono);font-size:.66rem;color:var(--muted);font-weight:400">797&nbsp;€ au 1er janvier</small></td><td>Sur appel</td><td class="hl">Sur appel</td><td>Sur candidature</td></tr>
+          <tr class="price"><td>Investissement</td><td>Sur sa page</td><td>Sur appel</td><td class="hl">Sur appel</td><td>Sur candidature</td></tr>
           <tr class="go"><td></td><td><a class="btn ghost" href="/protocole/">Le Protocole PG</a></td><td><a class="btn ghost" href="https://calendly.com/pgsarms/appel-de-protocole?utm_source=offres&amp;utm_campaign=comparatif-pilotage">En parler en appel</a></td><td class="hl"><a class="btn" href="https://calendly.com/pgsarms/appel-de-protocole?utm_source=offres&amp;utm_campaign=comparatif-accompagnement">Réserver un appel</a></td><td><a class="btn ghost" href="/elite/">Découvrir l'Élite</a></td></tr>
         </tbody>
       </table>
@@ -440,9 +440,34 @@ document.querySelectorAll('a[href*="calendly.com"]').forEach(function(a){a.href+
 function score(){var s={p:0,a:0,e:0};ans.forEach(function(a){for(var x in a.s)s[x]+=a.s[x]});
  // égalité : l'accompagnement l'emporte (on préfère un appel à une vente par défaut)
  var r="a";if(s.p>s.a&&s.p>=s.e)r="p";else if(s.e>s.a&&s.e>s.p)r="e";return r}
+// coordonnées avant le résultat (formulaire Tally X5DOYL) ; une seule fois par visiteur
+var FORM="X5DOYL",LBL={p:"Protocole PG",a:"Accompagnement 6 mois",e:"Élite"};
+function okLead(){try{return localStorage.getItem("pg_test_lead")==="1"}catch(_){return false}}
+function openCmp(){var c=document.getElementById('comparatif');c.hidden=false;c.scrollIntoView({behavior:"smooth"})}
+document.getElementById('cmp-open').onclick=function(e){e.preventDefault();openCmp()};
+if(location.hash==='#comparatif')openCmp(); // lien direct (ex. page Élite)
+function gate(){
+ var r=score(),done=false;
+ box.innerHTML='<div class="res"><span class="tag">Ton résultat est prêt</span><h3>Dis-moi où t\'envoyer ça.</h3><p>On va te donner la formule qui correspond exactement à ta situation.</p><div class="cta-row"><button class="btn" type="button" id="qlead">Voir mon résultat →</button></div><button class="qback" type="button" id="qb2">← Question précédente</button></div>';
+ document.getElementById('qb2').onclick=function(){i--;ans.length=i;show()};
+ function pop(){
+  if(!window.Tally){showRes();return} // le formulaire ne charge pas : on ne bloque jamais le résultat
+  Tally.openPopup(FORM,{layout:"modal",width:520,autoClose:800,
+   hiddenFields:{resultat:LBL[r],reponses:ans.map(function(a){return a.k+"-"+a.v}).join("_"),source:new URLSearchParams(location.search).get("utm_source")||"offres"},
+   onSubmit:function(){done=true;try{localStorage.setItem("pg_test_lead","1")}catch(_){}},
+   onClose:function(){if(done)showRes()}});
+ }
+ document.getElementById('qlead').onclick=pop;pop();
+}
 function show(){
+ if(i>=Q.length&&!okLead()){gate();return}
+ showRes0();
+}
+function showRes(){i=Q.length;showRes0()}
+function showRes0(){
  if(i>=Q.length){var r=score(),o=R[r],u=calUrl(r),b=o.btn[1]==="CAL"?u:o.btn[1],au=o.altu||u;
-  box.innerHTML='<div class="res"><span class="tag">'+o.tag+'</span><h3>'+o.h+'</h3><p>'+esc(o.why)+'</p><ul>'+o.ul.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="cta-row"><a class="btn" href="'+b+'">'+o.btn[0]+'</a></div><p class="alt">'+esc(o.alt)+'<a href="'+au+'">'+o.altl+'</a></p><button class="qback" type="button" id="qre">Refaire le test</button></div>';
+  box.innerHTML='<div class="res"><span class="tag">'+o.tag+'</span><h3>'+o.h+'</h3><p>'+esc(o.why)+'</p><ul>'+o.ul.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="cta-row"><a class="btn" href="'+b+'">'+o.btn[0]+'</a></div><p class="alt">'+esc(o.alt)+'<a href="'+au+'">'+o.altl+'</a></p><p class="alt"><a href="#comparatif" id="qcmp">Voir toutes les formules côte à côte</a></p><button class="qback" type="button" id="qre">Refaire le test</button></div>';
+  document.getElementById('qcmp').onclick=function(e){e.preventDefault();openCmp()};
   document.getElementById('qre').onclick=function(){i=0;ans=[];show()};
   try{if(window.gtag)gtag('event','quiz_result',{result:r})}catch(_){}
   return}
@@ -454,6 +479,7 @@ function show(){
 show();
 })();
 </script>
+<script src="https://tally.so/widgets/embed.js" async></script>
 <script src="/assets/ambre.js" defer></script>
 </body>
 </html>

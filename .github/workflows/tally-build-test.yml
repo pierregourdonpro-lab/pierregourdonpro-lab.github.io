@@ -1,8 +1,6 @@
 name: Création du formulaire Tally du test des formules
 on:
   workflow_dispatch:
-  push:
-    paths: [scripts/tally_build_test_formules.py]
 jobs:
   build:
     runs-on: ubuntu-latest
