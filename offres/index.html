@@ -403,11 +403,11 @@ html { scroll-behavior: smooth; }
   </div>
 </section>
 
-<section class="faq">
+<section class="faq" id="faq" hidden>
   <div class="wrap">
     <span class="eyebrow">Questions fréquentes</span>
     <h2>Avant de choisir</h2>
-    <details><summary>Pourquoi pas de prix pour le Pilotage léger, l'accompagnement et l'Élite&#8239;?</summary><p>Parce qu'ils sont construits sur ton dossier&#8239;: ton objectif, ton point de départ, ta santé. On en parle en appel, après avoir vu si je peux vraiment t'aider.</p></details>
+    <details><summary>Pourquoi pas de prix dans le comparatif&#8239;?</summary><p>Le prix du Protocole PG est sur sa page. Le Pilotage léger, l'accompagnement et l'Élite sont construits sur ton dossier&#8239;: ton objectif, ton point de départ, ta santé. On en parle en appel, après avoir vu si je peux vraiment t'aider.</p></details>
     <details><summary>Le test me recommande le Protocole PG, mais je veux être suivi.</summary><p>Aucun problème. Réserve un appel&#8239;: on regarde ensemble quel niveau de suivi te correspond.</p></details>
     <details><summary>Pilotage léger ou accompagnement&#8239;?</summary><p>Le Pilotage léger, c'est ton protocole ajusté à chaque bilan sanguin pendant 6 mois, pour quelqu'un qui gère déjà seul son entraînement et sa nutrition. L'accompagnement, c'est tout&#8239;: entraînement, nutrition, bilan chaque semaine et garantie de résultat. On choisit ensemble en appel.</p></details>
     <details><summary>L'appel est payant&#8239;? Je dois décider pendant l'appel&#8239;?</summary><p>L'appel est gratuit. On fait le point sur ta situation et je te dis franchement si et comment je peux t'aider.</p></details>
@@ -443,7 +443,7 @@ function score(){var s={p:0,a:0,e:0};ans.forEach(function(a){for(var x in a.s)s[
 // coordonnées avant le résultat (formulaire Tally X5DOYL) ; une seule fois par visiteur
 var FORM="X5DOYL",LBL={p:"Protocole PG",a:"Accompagnement 6 mois",e:"Élite"};
 function okLead(){try{return localStorage.getItem("pg_test_lead")==="1"}catch(_){return false}}
-function openCmp(){var c=document.getElementById('comparatif');c.hidden=false;c.scrollIntoView({behavior:"smooth"})}
+function openCmp(){var c=document.getElementById('comparatif');c.hidden=false;document.getElementById('faq').hidden=false;c.scrollIntoView({behavior:"smooth"})}
 document.getElementById('cmp-open').onclick=function(e){e.preventDefault();openCmp()};
 if(location.hash==='#comparatif')openCmp(); // lien direct (ex. page Élite)
 function gate(){
