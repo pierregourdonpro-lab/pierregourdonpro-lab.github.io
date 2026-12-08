@@ -584,6 +584,13 @@ footer p{margin:0 0 .5rem}
     box.querySelector('.modes').innerHTML = '<li><b>En une fois</b>1 400 €</li><li><b>Klarna, 3 fois sans frais</b>environ 467 € par mois, si tu es éligible</li><li><b>PayPal, 4 fois sans frais</b>350 € par mois, avec un compte PayPal en France, si tu es éligible</li>';
     var pay = d.getElementById('payer'); pay.href = 'https://buy.stripe.com/dRmcN60GK9Nf8eodaHgYU2K'; pay.textContent = 'Je règle 1 400 € →';
   }
+  /* ?au=1 : client Audit, 997 € déduits (lien 1 000 €) */
+  if (q.get('au') === '1') {
+    var box2 = d.querySelector('#prix .pricebox');
+    box2.querySelector('.price').innerHTML = '<b>1 000 €</b><span>ton Audit déjà réglé est déduit (1 997 € − 997 €)</span>';
+    box2.querySelector('.modes').innerHTML = '<li><b>En une fois</b>1 000 €</li><li><b>Klarna, 3 fois sans frais</b>environ 333 € par mois, si tu es éligible</li><li><b>PayPal, 4 fois sans frais</b>250 € par mois, avec un compte PayPal en France, si tu es éligible</li>';
+    var pay2 = d.getElementById('payer'); pay2.href = 'https://buy.stripe.com/14A00k0GKbVneCMb2zgYU2S'; pay2.textContent = 'Je règle 1 000 € →';
+  }
   d.querySelectorAll('button.yt').forEach(function(b){ b.addEventListener('click', function(){
     var w = d.createElement('div'); w.className = 'yt-frame';
     var f = d.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
