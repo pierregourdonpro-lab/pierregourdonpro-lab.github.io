@@ -320,9 +320,9 @@ html { scroll-behavior: smooth; }
 .cmp thead th.me{color:var(--gold)}
 .cmp thead th.pil{color:#5CC8FF}
 .cmp thead th.pro{color:#FF6B57}
-.btn.b-pro,.btn.b-pro:hover{background:linear-gradient(135deg,#FF6B57,#FF9A8A);box-shadow:0 12px 44px -10px rgba(255,107,87,.7)}
-.btn.b-pil,.btn.b-pil:hover{background:linear-gradient(135deg,#5CC8FF,#9FDDFF);box-shadow:0 12px 44px -10px rgba(92,200,255,.6)}
-.btn.b-eli,.btn.b-eli:hover{background:linear-gradient(135deg,#E9C97A,#B9BFC9);box-shadow:0 12px 44px -10px rgba(233,201,122,.6)}
+.btn.b-pro{--c:#FF6B57;--ch:#FF9A8A}.btn.b-pil{--c:#5CC8FF;--ch:#9ADDFF}.btn.b-eli{--c:#E9C97A;--ch:#F7E4AE}
+.btn.b-pro,.btn.b-pil,.btn.b-eli{background:transparent;color:var(--c);box-shadow:none;border:1px solid color-mix(in srgb,var(--c) 70%,transparent)}
+.btn.b-pro:hover,.btn.b-pil:hover,.btn.b-eli:hover{background:color-mix(in srgb,var(--c) 10%,transparent)}
 .cmp thead th.eli span{background-image:linear-gradient(135deg,#E9C97A,#B9BFC9);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cmp td.y{color:#5FD38D;font-weight:700;font-size:1.1rem}
 .cmp td.n{color:var(--muted);opacity:.7}
