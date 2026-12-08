@@ -407,6 +407,8 @@ html { scroll-behavior: smooth; }
 </footer>
 <script>/* prix masqué par défaut ; lien avec ?prix=1 pour l'afficher */
 if(new URLSearchParams(location.search).get('prix')==='1'){document.getElementById('avecPrix').hidden=false;document.getElementById('sansPrix').style.display='none';}
+/* ?p=Prénom : personnalise le titre */
+(function(){var p=new URLSearchParams(location.search).get('p');if(!p)return;p=p.slice(0,30);var h=document.querySelector('header h1');if(h&&h.firstChild&&h.firstChild.nodeType===3){h.firstChild.nodeValue=p+', tu as fait le plus dur. ';}document.title='Continuité · '+p;})();
 </script>
 <script src="/assets/ambre.js" defer></script>
 </body>
