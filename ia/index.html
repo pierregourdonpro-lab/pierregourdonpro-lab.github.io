@@ -99,6 +99,9 @@ h1,h2,h3{font-family:Archivo,"Instrument Sans",sans-serif;font-weight:800;letter
 .conv .del{opacity:0;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;color:var(--faint);flex:none;margin-right:4px}
 .conv:hover .del,.conv .del:focus-visible{opacity:1} .conv .del:hover{color:var(--danger);background:var(--surface-3)}
 @media (hover:none){.conv .del{opacity:.7}}
+.conv{position:relative}
+.conv.busy .open{padding-right:26px}
+.conv.busy::after{content:"";position:absolute;right:46px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--grad);animation:pulse 1.1s ease-in-out infinite}
 .empty-list{color:var(--faint);font-size:14px;padding:10px 12px}
 .side-bot{padding:14px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
 .side-bot b{color:var(--fg);font-weight:600}
@@ -301,7 +304,7 @@ h1,h2,h3{font-family:Archivo,"Instrument Sans",sans-serif;font-weight:800;letter
 
 <script>
 const API = "https://pg-protocol-ia.pierregourdonpro.workers.dev";
-const VERSION = "v12";
+const VERSION = "v13";
 const DEBUG = /[?&]debug=1/.test(location.search);
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -314,7 +317,9 @@ let prenom = store.get("pgia_prenom") || "";
 let serverMode = true;            // historique sur le serveur ; sinon sur cet appareil
 let list = [];                    // [{id,title,updated}]
 let cur = null;                   // {id,title,messages:[{role,content}]}
-let busy = false;
+const convMap = new Map();         // conversations ouvertes pendant cette session (réponses en cours comprises)
+const running = () => [...convMap.values()].filter((c) => c.busy).length;
+const syncSend = () => { $("send").disabled = !!(cur && cur.busy); };
 let pending = null;                // bilan choisi, pas encore envoyé (jamais enregistré)
 const CONSENT_KEY = "pgia_consent";
 
@@ -409,11 +414,14 @@ function renderList() {
   for (const c of list) {
     const g = groupOf(c.updated);
     if (g !== last) { const h = document.createElement("div"); h.className = "group"; h.textContent = g; box.appendChild(h); last = g; }
-    const row = document.createElement("div"); row.className = "conv" + (cur && cur.id === c.id ? " active" : "");
+    const live = !!(convMap.get(c.id) && convMap.get(c.id).busy);
+    const row = document.createElement("div"); row.className = "conv" + (cur && cur.id === c.id ? " active" : "") + (live ? " busy" : "");
     row.innerHTML = `<button class="open" title="${esc(c.title)}">${esc(c.title)}</button><button class="del" aria-label="Supprimer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`;
     row.querySelector(".open").onclick = () => openConv(c.id);
     row.querySelector(".del").onclick = async () => {
+      if (convMap.get(c.id) && convMap.get(c.id).busy) { alert("Une réponse est en cours dans cette conversation."); return; }
       if (!confirm("Supprimer cette conversation ?")) return;
+      convMap.delete(c.id);
       await H.del(c.id); list = list.filter((x) => x.id !== c.id);
       if (cur && cur.id === c.id) newChat(); else renderList();
     };
@@ -442,13 +450,16 @@ function showConv() {
     if (m.role === "user") addMsg("user", esc(m.content));
     else { const { b } = addMsg("bot", md(m.content)); addCopy(b, m.content); }
   }
-  renderList();
+  if (cur && cur.live) $("thread").appendChild(cur.live.m);   // réponse encore en train de s'écrire
+  renderList(); syncSend();
   if (cur && cur.messages.length) scrollDown(); else $("scroll").scrollTop = 0;
 }
 async function openConv(id) {
-  if (busy) return;
   closeDrawer();
-  try { const c = await H.get(id); if (c) { cur = c; showConv(); } } catch (e) { if (e.status === 401) logout("Ton code n'est plus valide."); }
+  try {
+    const mem = convMap.get(id), c = mem || await H.get(id);
+    if (c) { cur = c; pending = null; showFilebar(); showConv(); }
+  } catch (e) { if (e.status === 401) logout("Ton code n'est plus valide."); }
 }
 function setGreeting() {
   const h = $("helloTitle"); h.innerHTML = "";
@@ -458,7 +469,6 @@ function setGreeting() {
   const asks = $("asks"); asks.replaceWith(asks.cloneNode(true)); // relance l'animation d'entrée
 }
 function newChat() {
-  if (busy) return;
   cur = { id: uid(), title: "Nouvelle conversation", messages: [] };
   pending = null; showFilebar();
   setGreeting(); showConv(); closeDrawer();
@@ -514,19 +524,24 @@ function consentOk() {
 /* ---------- poser une question ---------- */
 async function ask(question) {
   question = question.trim();
-  if (busy || (!question && !pending)) return;
+  if (!cur) newChat();
+  const conv = cur;                         // cette réponse reste attachée à SA conversation, même si on en ouvre une autre
+  if (conv.busy || (!question && !pending)) return;
+  if (running() >= 2) { alert("Deux réponses sont déjà en cours. Attends qu'une se termine pour poser une autre question."); return; }
   if (!question) question = "Peux-tu m'expliquer mon bilan ?";
   if (!consentOk()) return;
-  busy = true; $("send").disabled = true; $("hello").hidden = true;
-  if (!cur) newChat();
+  convMap.set(conv.id, conv);
+  conv.busy = true; syncSend(); $("hello").hidden = true;
   const firstFile = !!pending;
-  if (pending) { cur.attach = pending; pending = null; }
+  if (pending) { conv.attach = pending; pending = null; }
   showFilebar();
-  cur.messages.push({ role: "user", content: firstFile ? "[Bilan joint] " + question : question });
-  if (cur.messages.length === 1) cur.title = question.length > 48 ? question.slice(0, 46) + "…" : question;
+  conv.messages.push({ role: "user", content: firstFile ? "[Bilan joint] " + question : question });
+  if (conv.messages.length === 1) conv.title = question.length > 48 ? question.slice(0, 46) + "…" : question;
+  conv.updated = Date.now();
+  list = [{ id: conv.id, title: conv.title, updated: conv.updated }, ...list.filter((x) => x.id !== conv.id)]; renderList();
   addMsg("user", esc(question) + (firstFile ? '<span class="fbadge">Bilan joint</span>' : "")); scrollDown();
   const { m, b: bubble } = addMsg("bot", "");
-  m.classList.add("thinking");
+  m.classList.add("thinking"); conv.live = { m };
   let text = "", status = "Je réfléchis…", sources = [], final = null;
   // Affichage progressif : même rendu sur ordinateur et téléphone, même si le réseau livre le texte d'un bloc.
   let shown = 0, streamDone = false, resolveReveal;
@@ -539,7 +554,7 @@ async function ask(question) {
     if (shown && !complete) html = withCaret(html);
     if (!shown && !complete) html += `<div class="status"><span class="eq"><i></i><i></i><i></i></span><span>${esc(status)}</span></div>`;
     if (complete && sources.length) html += '<div class="sources">Pour aller plus loin :' + sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join("") + "</div>";
-    bubble.innerHTML = html; scrollDown();
+    bubble.innerHTML = html; if (cur === conv) scrollDown();
     return complete;
   };
   const tick = () => {
@@ -549,7 +564,7 @@ async function ask(question) {
   };
   requestAnimationFrame(tick);
   try {
-    const send = () => fetch(API + "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, messages: cur.messages, attachment: cur.attach ? { mime: cur.attach.mime, data: cur.attach.data } : undefined }) });
+    const send = () => fetch(API + "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, messages: conv.messages, attachment: conv.attach ? { mime: conv.attach.mime, data: conv.attach.data } : undefined }) });
     let r;
     try { r = await send(); }
     catch (e) { await new Promise((ok) => setTimeout(ok, 900)); r = await send(); } // 2e essai automatique
@@ -576,18 +591,18 @@ async function ask(question) {
     streamDone = true; await revealed;
     if (DEBUG) { const d = document.createElement("div"); d.className = "dbg"; d.textContent = `debug · blocs reçus : ${nChunks} · 1er bloc après le ping : ${tFirst === null ? "-" : Math.round(tFirst)} ms · fin du flux : ${Math.round(tEnd)} ms · ${VERSION}`; bubble.appendChild(d); }
     if (final === "done" && text.trim()) {
-      cur.messages.push({ role: "assistant", content: text.trim() }); addCopy(bubble, text.trim());
-      await H.save(cur);
-      list = [{ id: cur.id, title: cur.title, updated: cur.updated }, ...list.filter((x) => x.id !== cur.id)]; renderList();
-    } else cur.messages.pop();
+      conv.messages.push({ role: "assistant", content: text.trim() }); addCopy(bubble, text.trim());
+      await H.save(conv);
+      list = [{ id: conv.id, title: conv.title, updated: conv.updated }, ...list.filter((x) => x.id !== conv.id)];
+    } else conv.messages.pop();
   } catch (err) {
     final = "error";
     text = /load failed|failed to fetch|network|connexion/i.test(err.message || "") ? "La connexion a été interrompue. Réessaie dans un instant : ta question n'est pas perdue." : err.message;
-    shown = 0; streamDone = true; await revealed; cur.messages.pop();
+    shown = 0; streamDone = true; await revealed; conv.messages.pop();
     const retry = document.createElement("button"); retry.className = "act"; retry.textContent = "Réessayer";
-    retry.onclick = () => { m.remove(); const u = [...document.querySelectorAll(".msg.user")].pop(); if (u) u.remove(); ask(question); };
+    retry.onclick = () => { if (cur !== conv) return; m.remove(); const u = [...document.querySelectorAll(".msg.user")].pop(); if (u) u.remove(); ask(question); };
     bubble.appendChild(retry);
-  } finally { m.classList.remove("thinking"); busy = false; $("send").disabled = false; }
+  } finally { m.classList.remove("thinking"); conv.busy = false; conv.live = null; syncSend(); renderList(); }
 }
 
 /* ---------- connexion, tiroir, événements ---------- */
@@ -599,7 +614,7 @@ function showApp() {
   $("ver").textContent = "PG Protocol IA · " + VERSION;
 }
 function logout(msg) {
-  store.del("pgia_code"); store.del("pgia_prenom"); code = null; cur = null; list = [];
+  store.del("pgia_code"); store.del("pgia_prenom"); code = null; cur = null; list = []; convMap.clear();
   $("app").hidden = true; $("login").hidden = false; $("loginErr").textContent = msg || "";
 }
 async function start() {
@@ -626,7 +641,7 @@ const q = $("q");
 const grow = () => { q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 180) + "px"; };
 q.addEventListener("input", grow);
 q.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(min-width:861px)").matches) { e.preventDefault(); $("askForm").requestSubmit(); } });
-$("askForm").addEventListener("submit", (e) => { e.preventDefault(); if (busy) return; if (!consentOk()) return; const v = q.value; q.value = ""; grow(); ask(v); });
+$("askForm").addEventListener("submit", (e) => { e.preventDefault(); if (cur && cur.busy) return; if (!consentOk()) return; const v = q.value; q.value = ""; grow(); ask(v); });
 if (code) start(); else $("login").hidden = false;
 </script>
 </body>
