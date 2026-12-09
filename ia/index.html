@@ -48,6 +48,7 @@ h1,h2,h3{font-family:Archivo,"Instrument Sans",sans-serif;font-weight:800;letter
 @keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}12%{opacity:.8}100%{transform:translate(var(--x),-108vh) scale(1);opacity:0}}
 
 /* ---------- logo ---------- */
+.lg-link{display:inline-block;text-decoration:none;color:inherit;border-radius:12px;transition:transform .25s var(--ease),opacity .2s} .lg-link:hover{transform:translateY(-1px);opacity:.92}
 .lg{display:inline-flex;align-items:center;gap:calc(var(--m,64px)*.22)}
 .lg-mk{position:relative;width:var(--m,64px);flex:none}
 .lg-mk>svg:first-child{width:100%;height:auto;display:block}
@@ -202,7 +203,7 @@ h1,h2,h3{font-family:Archivo,"Instrument Sans",sans-serif;font-weight:800;letter
 <!-- connexion -->
 <section class="login" id="login">
   <div class="login-in">
-    <div class="lg" role="img" aria-label="PG Protocol IA"><span class="lg-mk"><svg viewBox="0 0 560 304" aria-hidden="true"><use href="#pg"/></svg><svg class="lg-spark" aria-hidden="true"><use href="#star"/></svg></span><span class="lg-wm"><b>Protocol</b><i>IA</i></span></div>
+    <a class="lg-link" href="./" aria-label="PG Protocol IA : retour à l'accueil"><div class="lg" role="img" aria-label="PG Protocol IA"><span class="lg-mk"><svg viewBox="0 0 560 304" aria-hidden="true"><use href="#pg"/></svg><svg class="lg-spark" aria-hidden="true"><use href="#star"/></svg></span><span class="lg-wm"><b>Protocol</b><i>IA</i></span></div></a>
     <h1><span class="ln"><span>Ton assistant</span></span><span class="ln"><span>PG Protocol.</span></span></h1>
     <p class="lead">Réservé aux clients. Entre le code d'accès que Pierre t'a envoyé et retrouve toute sa méthode, à toute heure.</p>
     <form id="loginForm" autocomplete="off">
@@ -218,7 +219,7 @@ h1,h2,h3{font-family:Archivo,"Instrument Sans",sans-serif;font-weight:800;letter
 <div class="app" id="app" hidden>
   <aside class="side" id="side" aria-label="Conversations">
     <div class="side-top">
-      <div class="lg" role="img" aria-label="PG Protocol IA"><span class="lg-mk"><svg viewBox="0 0 560 304" aria-hidden="true"><use href="#pg"/></svg><svg class="lg-spark" aria-hidden="true"><use href="#star"/></svg></span><span class="lg-wm"><b>Protocol</b><i>IA</i></span></div>
+      <a class="lg-link" href="./" aria-label="PG Protocol IA : retour à l'accueil"><div class="lg" role="img" aria-label="PG Protocol IA"><span class="lg-mk"><svg viewBox="0 0 560 304" aria-hidden="true"><use href="#pg"/></svg><svg class="lg-spark" aria-hidden="true"><use href="#star"/></svg></span><span class="lg-wm"><b>Protocol</b><i>IA</i></span></div></a>
       <button class="new" id="newChat">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         Nouvelle conversation
@@ -232,7 +233,7 @@ h1,h2,h3{font-family:Archivo,"Instrument Sans",sans-serif;font-weight:800;letter
   <main class="main">
     <div class="top">
       <button class="burger" id="burger" aria-label="Ouvrir les conversations"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="lg" role="img" aria-label="PG Protocol IA"><span class="lg-mk"><svg viewBox="0 0 560 304" aria-hidden="true"><use href="#pg"/></svg><svg class="lg-spark" aria-hidden="true"><use href="#star"/></svg></span><span class="lg-wm"><b>Protocol</b><i>IA</i></span></div>
+      <a class="lg-link" href="./" aria-label="PG Protocol IA : retour à l'accueil"><div class="lg" role="img" aria-label="PG Protocol IA"><span class="lg-mk"><svg viewBox="0 0 560 304" aria-hidden="true"><use href="#pg"/></svg><svg class="lg-spark" aria-hidden="true"><use href="#star"/></svg></span><span class="lg-wm"><b>Protocol</b><i>IA</i></span></div></a>
     </div>
     <div class="scroll" id="scroll">
       <div class="col">
@@ -425,15 +426,26 @@ async function ask(question) {
   const { m, b: bubble } = addMsg("bot", "");
   m.classList.add("thinking");
   let text = "", status = "Je réfléchis…", sources = [], final = null;
-  const render = () => {
-    let html = text ? md(text) : "";
-    if (!final && text) html = withCaret(html);
-    if (!final && !text) html += `<div class="status"><span class="eq"><i></i><i></i><i></i></span><span>${esc(status)}</span></div>`;
-    if (!final && text && status) html += "";
-    if (sources.length) html += '<div class="sources">Sources :' + sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join("") + "</div>";
+  // Affichage progressif : même rendu sur ordinateur et téléphone, même si le réseau livre le texte d'un bloc.
+  let shown = 0, streamDone = false, resolveReveal;
+  const revealed = new Promise((r) => (resolveReveal = r));
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const paint = () => {
+    shown = Math.min(shown, text.length);
+    const complete = streamDone && shown >= text.length;
+    let html = shown ? md(text.slice(0, shown)) : "";
+    if (shown && !complete) html = withCaret(html);
+    if (!shown && !complete) html += `<div class="status"><span class="eq"><i></i><i></i><i></i></span><span>${esc(status)}</span></div>`;
+    if (complete && sources.length) html += '<div class="sources">Sources :' + sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join("") + "</div>";
     bubble.innerHTML = html; scrollDown();
+    return complete;
   };
-  render();
+  const tick = () => {
+    const rem = text.length - shown;
+    if (rem > 0) shown += reduce ? rem : Math.min(rem, Math.max(2, Math.min(14, Math.ceil(rem / 90))));
+    if (paint()) resolveReveal(); else requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
   try {
     const r = await fetch(API + "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, messages: cur.messages }) });
     if (!r.ok) { const d = await r.json().catch(() => ({})); if (r.status === 401) logout(d.error); throw new Error(d.error || "L'IA est indisponible pour le moment."); }
@@ -448,19 +460,19 @@ async function ask(question) {
         if (ev.t === "text") text += ev.v;
         else if (ev.t === "status") status = ev.v;
         else if (ev.t === "sources") sources = ev.v;
-        else if (ev.t === "refusal" || ev.t === "error") { text = ev.v; final = ev.t; }
+        else if (ev.t === "refusal" || ev.t === "error") { text = ev.v; shown = 0; final = ev.t; }
         else if (ev.t === "done") final = final || "done";
-        render();
       }
     }
-    final = final || "done"; render();
+    final = final || "done";
+    streamDone = true; await revealed;
     if (final === "done" && text.trim()) {
       cur.messages.push({ role: "assistant", content: text.trim() }); addCopy(bubble, text.trim());
       await H.save(cur);
       list = [{ id: cur.id, title: cur.title, updated: cur.updated }, ...list.filter((x) => x.id !== cur.id)]; renderList();
     } else cur.messages.pop();
   } catch (err) {
-    final = "error"; text = err.message; render(); cur.messages.pop();
+    final = "error"; text = err.message; shown = 0; streamDone = true; await revealed; cur.messages.pop();
   } finally { m.classList.remove("thinking"); busy = false; $("send").disabled = false; }
 }
 
