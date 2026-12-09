@@ -172,6 +172,17 @@ h1,h2,h3{font-family:Archivo,"Instrument Sans",sans-serif;font-weight:800;letter
 .send{flex:none;width:46px;height:46px;border-radius:16px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 22px rgba(255,100,30,.35);transition:transform .25s var(--ease),opacity .2s}
 .send:hover{transform:translateY(-2px) scale(1.04)} .send:active{transform:scale(.94)} .send:disabled{opacity:.4;transform:none;cursor:default}
 .send svg{width:20px;height:20px;stroke:var(--on-gold)}
+.attach{flex:none;width:40px;height:40px;margin-bottom:3px;border-radius:12px;display:grid;place-items:center;color:var(--muted);transition:color .2s,background .2s}
+.attach:hover{color:var(--gold-hi);background:var(--surface-3)} .attach svg{width:20px;height:20px;stroke:currentColor}
+.ask{padding-left:8px}
+.filebar{margin:0 6px 10px;border:1px solid var(--line-2);border-radius:16px;background:rgba(24,21,26,.92);padding:12px 14px;animation:rowin .5s var(--ease) both}
+.fb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}
+.fb-row span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grad);margin-right:10px}
+.fb-x{width:30px;height:30px;border-radius:9px;color:var(--faint);font-size:20px;line-height:1} .fb-x:hover{color:var(--fg);background:var(--surface-3)}
+.fb-consent{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--muted);cursor:pointer}
+.fb-consent input{margin-top:3px;accent-color:#FF8A2B;width:17px;height:17px;flex:none}
+.fb-consent.need{color:var(--danger)}
+.fbadge{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;border:1px solid rgba(255,181,71,.45);color:var(--gold-hi);font-size:12.5px;font-weight:600}
 .note{text-align:center;color:var(--faint);font-size:12px;line-height:1.5;margin-top:10px}
 
 .scrim{display:none}
@@ -255,11 +266,17 @@ h1,h2,h3{font-family:Archivo,"Instrument Sans",sans-serif;font-weight:800;letter
     </div>
     <div class="dock">
       <div class="col">
+        <div class="filebar" id="filebar" hidden>
+          <div class="fb-row"><span id="fbName">Bilan joint</span><button type="button" class="fb-x" id="fbX" aria-label="Retirer le fichier">×</button></div>
+          <label class="fb-consent" id="fbConsent"><input type="checkbox" id="consent"><span>J'accepte que l'IA lise ce document pour m'aider à comprendre mon bilan. Il n'est pas conservé : seul le texte de la conversation l'est, et je peux la supprimer à tout moment.</span></label>
+        </div>
         <form class="ask" id="askForm">
+          <button type="button" class="attach" id="attachBtn" aria-label="Joindre un bilan (PDF ou photo)"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.2"/></svg></button>
+          <input type="file" id="file" hidden accept="application/pdf,image/*">
           <textarea id="q" rows="1" placeholder="Écris ta question…" aria-label="Ta question"></textarea>
           <button class="send" id="send" aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
         </form>
-        <p class="note">Je suis l'IA de Pierre : information éducative, pas un avis médical. Urgence : 15 ou 112 · Détresse : 3114. Ne colle ni ton nom complet ni tes documents médicaux.</p>
+        <p class="note">Je suis l'IA de Pierre : information éducative, pas un avis médical. Urgence : 15 ou 112 · Détresse : 3114. Tu peux joindre ton bilan avec le trombone : il n'est pas conservé.</p>
       </div>
     </div>
   </main>
@@ -267,7 +284,7 @@ h1,h2,h3{font-family:Archivo,"Instrument Sans",sans-serif;font-weight:800;letter
 
 <script>
 const API = "https://pg-protocol-ia.pierregourdonpro.workers.dev";
-const VERSION = "v10";
+const VERSION = "v11";
 const DEBUG = /[?&]debug=1/.test(location.search);
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -281,6 +298,8 @@ let serverMode = true;            // historique sur le serveur ; sinon sur cet a
 let list = [];                    // [{id,title,updated}]
 let cur = null;                   // {id,title,messages:[{role,content}]}
 let busy = false;
+let pending = null;                // bilan choisi, pas encore envoyé (jamais enregistré)
+const CONSENT_KEY = "pgia_consent";
 
 /* braises du fond (décor, désactivé si l'utilisateur réduit les animations) */
 (() => {
@@ -424,19 +443,60 @@ function setGreeting() {
 function newChat() {
   if (busy) return;
   cur = { id: uid(), title: "Nouvelle conversation", messages: [] };
+  pending = null; showFilebar();
   setGreeting(); showConv(); closeDrawer();
   if (matchMedia("(hover:hover)").matches) $("q").focus();
+}
+
+/* ---------- bilan joint (PDF ou photo), traité à la volée ---------- */
+const toB64 = (blob) => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = ko; r.readAsDataURL(blob); });
+async function readFile(f) {
+  if (f.size > 12 * 1024 * 1024) throw new Error("Fichier trop lourd : 10 Mo maximum.");
+  if (f.type === "application/pdf") { const data = await toB64(f); if (data.length > 14e6) throw new Error("Fichier trop lourd : 10 Mo maximum."); return { mime: "application/pdf", data, label: "Bilan PDF prêt" }; }
+  if (f.type.startsWith("image/")) {
+    const bmp = await createImageBitmap(f); const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);   // recompresse en JPEG et retire les métadonnées de la photo
+    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.86));
+    return { mime: "image/jpeg", data: await toB64(blob), label: "Bilan (photo) prêt" };
+  }
+  throw new Error("Format non pris en charge : PDF, JPG ou PNG.");
+}
+function showFilebar() {
+  const fb = $("filebar"), has = pending || (cur && cur.attach);
+  fb.hidden = !has; if (!has) return;
+  const sent = !pending;
+  $("fbName").textContent = sent ? "Bilan joint à cette conversation" : pending.label;
+  const asked = !sent && store.get(CONSENT_KEY) !== "1";
+  $("fbConsent").hidden = !asked; $("consent").checked = false; $("fbConsent").classList.remove("need");
+}
+$("attachBtn").onclick = () => $("file").click();
+$("file").onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try { pending = await readFile(f); showFilebar(); $("q").focus(); } catch (err) { alert(err.message || "Fichier illisible."); }
+};
+$("fbX").onclick = () => { pending = null; if (cur) cur.attach = null; showFilebar(); };
+function consentOk() {
+  if (!pending) return true;
+  if (store.get(CONSENT_KEY) === "1") return true;
+  if ($("consent").checked) { store.set(CONSENT_KEY, "1"); return true; }
+  $("fbConsent").classList.add("need"); return false;
 }
 
 /* ---------- poser une question ---------- */
 async function ask(question) {
   question = question.trim();
-  if (busy || !question) return;
+  if (busy || (!question && !pending)) return;
+  if (!question) question = "Peux-tu m'expliquer mon bilan ?";
+  if (!consentOk()) return;
   busy = true; $("send").disabled = true; $("hello").hidden = true;
   if (!cur) newChat();
-  cur.messages.push({ role: "user", content: question });
+  const firstFile = !!pending;
+  if (pending) { cur.attach = pending; pending = null; }
+  showFilebar();
+  cur.messages.push({ role: "user", content: firstFile ? "[Bilan joint] " + question : question });
   if (cur.messages.length === 1) cur.title = question.length > 48 ? question.slice(0, 46) + "…" : question;
-  addMsg("user", esc(question)); scrollDown();
+  addMsg("user", esc(question) + (firstFile ? '<span class="fbadge">Bilan joint</span>' : "")); scrollDown();
   const { m, b: bubble } = addMsg("bot", "");
   m.classList.add("thinking");
   let text = "", status = "Je réfléchis…", sources = [], final = null;
@@ -461,7 +521,7 @@ async function ask(question) {
   };
   requestAnimationFrame(tick);
   try {
-    const send = () => fetch(API + "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, messages: cur.messages }) });
+    const send = () => fetch(API + "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, messages: cur.messages, attachment: cur.attach ? { mime: cur.attach.mime, data: cur.attach.data } : undefined }) });
     let r;
     try { r = await send(); }
     catch (e) { await new Promise((ok) => setTimeout(ok, 900)); r = await send(); } // 2e essai automatique
@@ -538,7 +598,7 @@ const q = $("q");
 const grow = () => { q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 180) + "px"; };
 q.addEventListener("input", grow);
 q.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(min-width:861px)").matches) { e.preventDefault(); $("askForm").requestSubmit(); } });
-$("askForm").addEventListener("submit", (e) => { e.preventDefault(); const v = q.value; q.value = ""; grow(); ask(v); });
+$("askForm").addEventListener("submit", (e) => { e.preventDefault(); if (busy) return; if (!consentOk()) return; const v = q.value; q.value = ""; grow(); ask(v); });
 if (code) start(); else $("login").hidden = false;
 </script>
 </body>
