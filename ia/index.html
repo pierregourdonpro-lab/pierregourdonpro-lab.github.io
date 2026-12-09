@@ -289,10 +289,19 @@ let busy = false;
 
 /* ---------- utilitaires ---------- */
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const inline = (s) => esc(s)
-  .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-  .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-  .replace(/(^|[\s(])(https?:\/\/[^\s)<]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+const A = (u, label) => `<a href="${u}" target="_blank" rel="noopener">${label}</a>`;
+const inline = (s) => {
+  const keep = [];
+  const hold = (h) => "\u0001" + (keep.push(h) - 1) + "\u0001";
+  let x = esc(s);
+  // 1. liens markdown [texte](url)
+  x = x.replace(/\[([^\]]+)\]\(((?:https?:\/\/)?[^\s)]+)\)/g, (m, label, u) => hold(A(/^https?:/.test(u) ? u : "https://" + u, label)));
+  // 2. adresses seules, avec ou sans https://, sans la ponctuation finale
+  x = x.replace(/(^|[\s(\[«"'>])((?:https?:\/\/)?(?:www\.)?(?:youtu\.be|youtube\.com|pgsarms\.com)\/[^\s<)\]»"']*[^\s<)\]»"'.,;:!?])|(^|[\s(\[«"'>])(https?:\/\/[^\s<)\]»"']*[^\s<)\]»"'.,;:!?])/g,
+    (m, p1, u1, p2, u2) => { const u = u1 || u2, p = p1 !== undefined && u1 ? p1 : p2; return p + hold(A(/^https?:/.test(u) ? u : "https://" + u, u.replace(/^https?:\/\/(www\.)?/, ""))); });
+  x = x.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  return x.replace(/\u0001(\d+)\u0001/g, (m, n) => keep[+n]);
+};
 function md(text) {
   const out = []; let l = null;
   for (const raw of text.split("\n")) {
