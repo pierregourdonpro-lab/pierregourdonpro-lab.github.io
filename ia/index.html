@@ -267,7 +267,7 @@ h1,h2,h3{font-family:Archivo,"Instrument Sans",sans-serif;font-weight:800;letter
 
 <script>
 const API = "https://pg-protocol-ia.pierregourdonpro.workers.dev";
-const VERSION = "v9";
+const VERSION = "v10";
 const DEBUG = /[?&]debug=1/.test(location.search);
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -461,7 +461,10 @@ async function ask(question) {
   };
   requestAnimationFrame(tick);
   try {
-    const r = await fetch(API + "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, messages: cur.messages }) });
+    const send = () => fetch(API + "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, messages: cur.messages }) });
+    let r;
+    try { r = await send(); }
+    catch (e) { await new Promise((ok) => setTimeout(ok, 900)); r = await send(); } // 2e essai automatique
     if (!r.ok) { const d = await r.json().catch(() => ({})); if (r.status === 401) logout(d.error); throw new Error(d.error || "L'IA est indisponible pour le moment."); }
     const reader = r.body.getReader(), dec = new TextDecoder(); let buf = "";
     let nChunks = 0, tFirst = null; const t0 = performance.now();
@@ -490,7 +493,12 @@ async function ask(question) {
       list = [{ id: cur.id, title: cur.title, updated: cur.updated }, ...list.filter((x) => x.id !== cur.id)]; renderList();
     } else cur.messages.pop();
   } catch (err) {
-    final = "error"; text = err.message; shown = 0; streamDone = true; await revealed; cur.messages.pop();
+    final = "error";
+    text = /load failed|failed to fetch|network|connexion/i.test(err.message || "") ? "La connexion a été interrompue. Réessaie dans un instant : ta question n'est pas perdue." : err.message;
+    shown = 0; streamDone = true; await revealed; cur.messages.pop();
+    const retry = document.createElement("button"); retry.className = "act"; retry.textContent = "Réessayer";
+    retry.onclick = () => { m.remove(); const u = [...document.querySelectorAll(".msg.user")].pop(); if (u) u.remove(); ask(question); };
+    bubble.appendChild(retry);
   } finally { m.classList.remove("thinking"); busy = false; $("send").disabled = false; }
 }
 
