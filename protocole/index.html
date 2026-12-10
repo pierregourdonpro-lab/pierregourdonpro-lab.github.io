@@ -204,6 +204,10 @@ p{margin:0 0 1.1rem;max-width:65ch}
 .pricebox .tag{display:block;margin-bottom:.8rem}
 .cd{margin-top:1.4rem;padding:.9rem 1rem;border:1px solid var(--gold);border-radius:4px;background:rgba(240,60,50,.08)}
 .cd-l{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:.5rem}
+.cd-n{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.cd-n span{display:flex;flex-direction:column;align-items:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cd-n b{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.05;color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cd.done{display:none}
 .gal{margin-top:1.4rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
 .gal figure{margin:0;overflow:hidden;border-radius:3px;border:1px solid var(--line);aspect-ratio:3/4}
 .gal img,.gal video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
@@ -263,6 +267,7 @@ footer p{margin:0 0 .5rem}
         <a class="btn" href="#prix">Je veux mon Protocole PG →</a>
         <span class="btn-note">597 € jusqu'au 31/12 · 797 € à partir du 1er janvier</span>
       </div>
+      <div class="cd" data-cd aria-live="off"><span class="cd-l">Le tarif de lancement se termine dans</span><div class="cd-n"><span><b data-d>--</b>jours</span><span><b data-h>--</b>heures</span><span><b data-m>--</b>min</span><span><b data-s>--</b>sec</span></div></div>
       <p class="stat"><b>500+</b> protocoles conçus depuis mes débuts sur YouTube en 2022</p>
       <ul class="specs">
         <li><b>Format</b>Protocole écrit, à ton nom</li>
@@ -532,6 +537,7 @@ footer p{margin:0 0 .5rem}
     <div class="pricebox rv">
       <span class="tag">Protocole PG · tarif de lancement jusqu'au 31/12</span>
       <div class="price"><b>597 €</b></div>
+      <div class="cd" data-cd aria-live="off"><span class="cd-l">Le prix passe à 797 € dans</span><div class="cd-n"><span><b data-d>--</b>jours</span><span><b data-h>--</b>heures</span><span><b data-m>--</b>min</span><span><b data-s>--</b>sec</span></div></div>
       <div class="cd"><span class="cd-l">Décembre</span>Jusqu'au 31 décembre, PG Protocol IA et la communauté privée sont inclus au tarif actuel. Au 1er janvier, le tarif évolue.</div>
 
       <a class="btn" id="payer" href="https://wa.me/33762612321?text=Salut%20Pierre%2C%20je%20veux%20mon%20Protocole%20PG">Je veux mon Protocole PG →</a>
@@ -594,7 +600,7 @@ footer p{margin:0 0 .5rem}
 </footer>
 
 <div class="sticky" id="sticky" aria-hidden="true">
-  <span>597 €<b>Tarif de lancement jusqu'au 31/12</b></span>
+  <span>597 € · puis 797 €<b data-cdmini>jusqu'au 31/12</b></span>
   <a class="btn" href="#prix" tabindex="-1">Je le veux →</a>
 </div>
 
@@ -626,6 +632,20 @@ var STRIPE_URL = 'https://buy.stripe.com/00w4gA89c8JbeCM5IfgYU2D';
     st.classList.toggle('show', show); st.setAttribute('aria-hidden', show ? 'false' : 'true'); a.tabIndex = show ? 0 : -1;
   }
   addEventListener('scroll', tick, { passive: true }); tick();
+  // Compte à rebours RÉEL : fin du tarif de lancement le 31/12/2026 à minuit (Paris), hausse à 797 € tenue le 01/01
+  var END = Date.parse('2027-01-01T00:00:00+01:00'), boxes = d.querySelectorAll('[data-cd]'), mini = d.querySelector('[data-cdmini]');
+  function z(n){ return (n < 10 ? '0' : '') + n; }
+  function cd(){
+    var t = Math.max(0, END - Date.now()), j = Math.floor(t/864e5), h = Math.floor(t/36e5)%24, m = Math.floor(t/6e4)%60, sec = Math.floor(t/1e3)%60;
+    boxes.forEach(function(b){
+      if (!t) { b.classList.add('done'); return; }
+      b.querySelector('[data-d]').textContent = j; b.querySelector('[data-h]').textContent = z(h);
+      b.querySelector('[data-m]').textContent = z(m); b.querySelector('[data-s]').textContent = z(sec);
+    });
+    if (mini) mini.textContent = t ? 'Fin dans ' + j + ' j ' + z(h) + ':' + z(m) + ':' + z(sec) : '';
+    if (t) setTimeout(cd, 1000);
+  }
+  cd();
 })();
 </script>
 <script src="/assets/rouge.js" defer></script>
