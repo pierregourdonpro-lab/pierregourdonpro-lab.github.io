@@ -101,3 +101,24 @@ details.inst summary:hover,details.inst[open] summary{border-color:var(--gold)}
   body{font-size:1.05rem}
   .guarantee{padding:1.4rem}
 }
+
+/* audit 10/12 : ecran 1, preuves, prix masque, copie du lien */
+.h1{font-size:clamp(2.2rem,5.2vw,3.7rem)}
+.recap h1{max-width:52rem}
+.recap h1 [data-q]{white-space:nowrap}
+body.edit .recap [hidden]{display:revert!important}
+body.edit .recap [data-q]{display:inline-block;min-width:4ch;outline:1px dashed var(--gold);outline-offset:4px;border-radius:4px}
+.proofs{margin-bottom:1.2rem}
+.proof h3{font-size:1.1rem}
+.proof p{font-style:italic}
+.guarantee.small{padding:1.3rem 1.6rem}
+.guarantee.small h3{color:var(--gold-hi);font-size:1.25rem;margin-bottom:.4rem}
+.gate{display:none}
+body.show-price .gate{display:block;animation:gateIn .35s ease}
+@keyframes gateIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.box.solo{max-width:48rem;margin-top:1.3rem}
+.box.solo .insts b{font-size:1.05rem;white-space:nowrap}
+.box.solo + .fine{margin-top:1rem;max-width:48rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--surface2,#1b1813);border:1px solid var(--gold);color:var(--fg);border-radius:999px;padding:.6rem 1.1rem;font-size:.95rem;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.insts{grid-template-columns:repeat(2,1fr)}}
