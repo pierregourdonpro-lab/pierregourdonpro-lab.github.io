@@ -595,6 +595,13 @@ footer p{margin:0 0 .5rem}
     box2.querySelector('.modes').innerHTML = '<li><b>En une fois</b>1 000 €</li><li><b>Klarna, 3 fois sans frais</b>environ 333 € par mois, si tu es éligible</li><li><b>PayPal, 4 fois sans frais</b>250 € par mois, avec un compte PayPal en France, si tu es éligible</li>';
     var pay2 = d.getElementById('payer'); pay2.href = 'https://buy.stripe.com/14A00k0GKbVneCMb2zgYU2S'; pay2.textContent = 'Je règle 1 000 € →';
   }
+  /* ?pc=1 : client Protocole PG qui a payé 497 €, déduits (lien 1 500 €) */
+  if (q.get('pc') === '1') {
+    var box3 = d.querySelector('#prix .pricebox');
+    box3.querySelector('.price').innerHTML = '<b>1 500 €</b><span>ton Protocole PG déjà réglé est déduit (1 997 € − 497 €)</span>';
+    box3.querySelector('.modes').innerHTML = '<li><b>En une fois</b>1 500 €</li><li><b>Klarna, 3 fois sans frais</b>500 € par mois, si tu es éligible</li><li><b>PayPal, 4 fois sans frais</b>375 € par mois, avec un compte PayPal en France, si tu es éligible</li>';
+    var pay3 = d.getElementById('payer'); pay3.href = 'https://buy.stripe.com/dRm9AU6140cF9isb2zgYU2F'; pay3.textContent = 'Je règle 1 500 € →';
+  }
   d.querySelectorAll('button.yt').forEach(function(b){ b.addEventListener('click', function(){
     var w = d.createElement('div'); w.className = 'yt-frame';
     var f = d.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
