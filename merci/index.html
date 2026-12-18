@@ -160,6 +160,9 @@ footer p { max-width: 75ch; }
 .alert p { margin: 0; }
 .wa-btn { display: inline-block; justify-self: start; margin: .5rem 0 .2rem; background: var(--gold); color: #0B0B0B; font-weight: 600; text-decoration: none; border-radius: 999px; padding: .85rem 1.4rem; }
 .wa-btn.off { display: none; }
+.wa-btn.wait { opacity: .35; pointer-events: none; }
+.verif { display: grid; gap: .4rem; margin: .3rem 0 .6rem; }
+.verif select { font: inherit; padding: .7rem .9rem; border-radius: 10px; background: #0B0B0B; color: inherit; border: 1px solid var(--gold); max-width: 22rem; }
 .qs { counter-reset: q; list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .7rem; }
 .qs li { counter-increment: q; padding-left: 2.2rem; position: relative; font-size: 1.08rem; }
 .qs li::before { content: counter(q); position: absolute; left: 0; top: .05rem; font-family: var(--mono); color: var(--gold); }
@@ -315,7 +318,13 @@ footer p { max-width: 75ch; }
     <span class="eyebrow">Étape 5 · Dernière étape</span>
     <h2>Tu as tout lu ? Confirme ta présence</h2>
     <div class="alert">
-      <a class="wa-btn" id="wa-confirm" href="#" target="_blank" rel="noopener">✓ J'ai lu la page, je confirme sur WhatsApp</a>
+      <label class="verif" for="verif-temoin"><b>Dernière question : quel témoignage te ressemble le plus ?</b>
+        <select id="verif-temoin" required>
+          <option value="">Choisis…</option>
+          <option>Edgar</option><option>Jean-François</option><option>Thomas</option><option>Kevin</option><option>Jonathan</option><option>Gary</option>
+        </select>
+      </label>
+      <a class="wa-btn wait" id="wa-confirm" href="#" aria-disabled="true" target="_blank" rel="noopener">✓ J'ai lu la page, je confirme sur WhatsApp</a>
       <p class="muted" style="font-size:.95rem">Ta place est réservée : confirme simplement ta présence pour qu'on soit tous les deux prêts. Sans confirmation, le créneau est libéré. Le lien de l'appel est dans ton mail de confirmation.</p>
     </div>
   </div>
@@ -345,7 +354,15 @@ var WA_NUMBER = '33762612321';
   } catch (e) {}
   if (t) { try { when = new Date(t).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }); } catch (e) {} }
   var msg = "Salut Pierre, c'est " + (name || '[ton prénom]') + ' ! J\'ai lu la page, je confirme ma présence pour notre appel' + (when ? ' du ' + when : '') + '.';
-  a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+  /* Question de vérification (SooWei, 18/12) : le bouton s'active quand un témoignage est choisi. */
+  var sel = document.getElementById('verif-temoin');
+  function maj() {
+    var v = sel ? sel.value : 'x';
+    a.classList.toggle('wait', !v); a.setAttribute('aria-disabled', v ? 'false' : 'true');
+    a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg + (sel && v ? ' Le témoignage qui me ressemble le plus : ' + v + '.' : ''));
+  }
+  if (sel) sel.addEventListener('change', maj);
+  maj();
 })();
 </script>
 <script src="/assets/ambre.js" defer></script>
