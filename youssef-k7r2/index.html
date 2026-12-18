@@ -138,7 +138,7 @@ body.show-price #reveal { display: none; }
     <h2>On part de toi, pas d'un modèle.</h2>
     <p class="muted">Ta stratégie commence avant tout produit : entraînement, nutrition, sommeil, récupération et bilans. Chaque décision s'appuie sur tes chiffres.</p>
     <ol class="steps">
-      <li><div><h3>Questionnaire détaillé, puis visio d'onboarding de 45 min</h3><p>Ton historique, tes bilans, ton rythme de vie, tes contraintes. On fixe ensemble ton objectif chiffré pour les 6 mois.</p></div></li>
+      <li><div><h3>Questionnaire détaillé, puis visio d'onboarding de 45 min</h3><p>Ton historique, tes bilans, ton rythme de vie, tes contraintes. On fixe ensemble ton objectif précis pour les 6 mois.</p></div></li>
       <li><div><h3>Ta stratégie et tes plans, livrés dans ton espace</h3><p>Entraînement, nutrition, repas et courses, supplémentation, récupération et sommeil, restaurant, voyages et imprévus.</p></div></li>
       <li><div><h3>Le pilotage par la data, chaque semaine</h3><p>Poids, mensurations, photos, charges, sommeil, énergie, ressentis et bilans sanguins. Tu fais ton bilan, je te réponds par écrit et j'ajuste.</p></div></li>
       <li><div><h3>Bilans sanguins lus et expliqués</h3><p>La liste des marqueurs à faire, l'analyse écrite de chaque bilan et une liste prête à montrer à ton médecin.</p></div></li>
@@ -203,7 +203,7 @@ body.show-price #reveal { display: none; }
     <div class="guarantee">
       <h2>Je t'accompagne jusqu'au résultat.</h2>
       <p>Ton objectif, écrit au départ :</p>
-      <p class="obj" id="g-obj">ton objectif chiffré</p>
+      <p class="obj" id="g-obj">ton objectif précis</p>
       <p>S'il n'est pas atteint à la fin de ton accompagnement, je continue à t'accompagner sans surcoût jusqu'à ce qu'il le soit.</p>
       <p class="muted" style="margin:0">Modalités dans ton contrat : bilans de la semaine envoyés, plan appliqué, bilans sanguins faits.</p>
     </div>
@@ -305,7 +305,7 @@ body.show-price #reveal { display: none; }
     var goal = document.getElementById('g-goal').value.trim();
     var date = document.getElementById('g-date').value.trim();
     var o = document.getElementById('g-obj');
-    o.textContent = goal ? (goal + (date ? ' · ' + date : '') + (now ? '  (départ : ' + now + ')' : '')) : 'ton objectif chiffré';
+    o.textContent = goal ? (goal + (date ? ' · ' + date : '') + (now ? '  (départ : ' + now + ')' : '')) : 'ton objectif précis';
     try { sessionStorage.setItem('pg_offre', JSON.stringify({ now: now, goal: goal, date: date })); } catch (e) {}
   }
   update();
