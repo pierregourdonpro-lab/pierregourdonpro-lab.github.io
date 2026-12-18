@@ -170,6 +170,7 @@ p { margin: 0 0 1.1rem; max-width: 65ch; }
 .final h2 span { color: var(--gold); display: block; }
 footer { border-top: 1px solid var(--line); padding-block: 2.5rem; font-size: .82rem; color: var(--muted); }
 footer p { max-width: 75ch; }
+.results .card.more{display:none}.results.all .card.more{display:block}
 /* Offre, garantie, photo */
 .promises { list-style: none; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
 .promises li { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--line); padding: .45rem .7rem; color: var(--fg); }
@@ -325,7 +326,7 @@ html { scroll-behavior: smooth; }
   </div>
   <ul class="promises">
     <li><b>100 % humain</b> · c'est moi qui te suis</li>
-    <li><b>WhatsApp direct</b> · 7 j/7</li>
+    <li><b>WhatsApp direct</b> · réponse dans la journée</li>
     <li><b>Réponse</b> · en général dans la journée</li>
     <li><b>Garantie</b> · jusqu'au résultat</li>
   </ul>
@@ -445,7 +446,7 @@ html { scroll-behavior: smooth; }
 <section>
   <div class="wrap">
     <p class="sante-lead" style="margin:0 0 2rem">Pour avoir la même chose ailleurs, il te faudrait un préparateur physique, un nutritionniste du sport, quelqu'un qui lit tes bilans avec des repères de performance, et quelqu'un qui connaît le biohacking de l'intérieur. Quatre personnes qui ne se parlent pas. Ici, c'est un seul système, et un seul interlocuteur.</p>
-    <span class="eyebrow">La méthode PG · le pilotage par la data</span>
+    <span class="eyebrow">La méthode PG · construite sur tes chiffres, pas sur mes intuitions</span>
     <h2>Une méthode construite sur tes chiffres, pas sur une moyenne.</h2>
     <p class="lead">Le fitness classique te donne un programme et te souhaite bonne chance. Ici, chaque décision part de tes propres chiffres, et on ajuste chaque semaine. Cinq étapes, de ton point zéro jusqu'à ton autonomie.</p>
     <ul class="mirror" style="margin:2rem 0 2.5rem">
@@ -478,7 +479,7 @@ html { scroll-behavior: smooth; }
 <!-- ÉVOLUTION -->
 <section>
   <div class="wrap">
-    <span class="eyebrow">Le pilotage par la data, en vrai</span>
+    <span class="eyebrow">Le suivi, en vrai</span>
     <h2>Tes chiffres, semaine après semaine.</h2>
     <p class="lead">Chaque bilan de la semaine alimente ton tableau de bord. Tu vois ta courbe avancer, et on ajuste dès qu'elle ralentit.</p>
     <div class="evo">
@@ -535,7 +536,7 @@ html { scroll-behavior: smooth; }
         <blockquote>On a pris ma base et on a tout optimisé au fur et à mesure.</blockquote>
         </details>
       </article>
-<article class="card">
+<article class="card more">
         <header><h3>Amine</h3><span class="who">Ancien client</span></header>
         <dl class="lab">
           <div><dt>Poids</dt><dd>108 kg → <em>95 kg</em></dd></div>
@@ -548,7 +549,7 @@ html { scroll-behavior: smooth; }
         <blockquote>Ce que j'ai le plus apprécié, c'est que tu adaptais le programme au fur et à mesure, selon mon rythme de vie et les changements du quotidien.</blockquote>
         </details>
       </article>
-<article class="card">
+<article class="card more">
         <header><h3>Julien</h3></header>
         <dl class="lab">
           <div><dt>Poids</dt><dd>73,0 kg → <em>83,8 kg</em></dd></div>
@@ -559,7 +560,7 @@ html { scroll-behavior: smooth; }
         <blockquote>Je le sens, je suis beaucoup mieux, j'ai plus de force.</blockquote>
         <blockquote>J'étais bloqué au développé couché à 38 kg. En très peu de temps, j'ai pu monter à 46 et je sentais que c'était facile.</blockquote>
       </article>
-<article class="card">
+<article class="card more">
         <header><h3>Alexandre</h3></header>
         <dl class="lab">
           <div><dt>Poids</dt><dd>99 kg → <em>88,9 kg</em></dd></div>
@@ -568,7 +569,7 @@ html { scroll-behavior: smooth; }
         </dl>
         <blockquote>Le contact rapide avec toi, un problème ou une question, tu réponds rapidement et c'est très satisfaisant et simple de communiquer.</blockquote>
       </article>
-<article class="card">
+<article class="card more">
         <header><h3>Liam</h3></header>
         <dl class="lab">
           <div><dt>Poids</dt><dd>78,7 kg → <em>89,7 kg</em></dd></div>
@@ -584,7 +585,7 @@ html { scroll-behavior: smooth; }
         <blockquote>Je m'attendais à cet accompagnement, je l'ai eu. C'est pas juste un changement physique, c'est plein de choses.</blockquote>
         </details>
       </article>
-<article class="card">
+<article class="card more">
         <header><h3>Tanguy</h3><span class="who">Policier de nuit</span></header>
         <dl class="lab">
           <div><dt>Poids</dt><dd>70,0 kg → <em>79,2 kg</em></dd></div>
@@ -598,7 +599,7 @@ html { scroll-behavior: smooth; }
         <blockquote>Je retourne voir et en fait c'est complet. Très souvent, j'ai même pas besoin de t'envoyer un message, j'ai ma réponse directement.</blockquote>
         </details>
       </article>
-<article class="card">
+<article class="card more">
         <header><h3>Sébastien</h3><span class="who">Manager audit en banque</span></header>
         <dl class="lab">
           <div><dt>Poids</dt><dd>94,4 kg → <em>86,0 kg</em></dd></div>
@@ -630,7 +631,7 @@ html { scroll-behavior: smooth; }
         <blockquote>On est toujours très fort pour voir chez les autres, mais pour voir chez soi c'est toujours un peu plus difficile.</blockquote>
         </details>
       </article>
-<article class="card">
+<article class="card more">
         <header><h3>Kevin</h3><span class="who">35 ans</span></header>
         <button class="yt" type="button" data-yt="K8AqpLDQbZk" aria-label="Lire le témoignage vidéo de Kevin" style="background-image:url('https://i.ytimg.com/vi/K8AqpLDQbZk/maxresdefault.jpg'), url('https://i.ytimg.com/vi/K8AqpLDQbZk/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage vidéo</span></button>
         <dl class="lab">
@@ -665,7 +666,7 @@ html { scroll-behavior: smooth; }
         <blockquote>Je sais très bien comment maigrir sur le papier. Après, d'être assidu et de respecter un plan, c'est toujours plus facile à dire qu'à faire.</blockquote>
         </details>
       </article>
-<article class="card">
+<article class="card more">
         <header><h3>Jonathan</h3><span class="who">Entrepreneur</span></header>
         <button class="yt" type="button" data-yt="SIWLD5gcavw" aria-label="Lire le témoignage vidéo de Jonathan" style="background-image:url('https://i.ytimg.com/vi/SIWLD5gcavw/maxresdefault.jpg'), url('https://i.ytimg.com/vi/SIWLD5gcavw/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage vidéo</span></button>
         <dl class="lab">
@@ -680,7 +681,7 @@ html { scroll-behavior: smooth; }
         <blockquote>C'est fait pour les gens qui veulent faire les choses bien et qui veulent atteindre leur objectif avec la meilleure sécurité.</blockquote>
         </details>
       </article>
-<article class="card">
+<article class="card more">
         <header><h3>Gary</h3><span class="who">31 ans · entrepreneur</span></header>
         <button class="yt" type="button" data-yt="pVwwktBHAAw" aria-label="Lire le témoignage vidéo de Gary" style="background-image:url('https://i.ytimg.com/vi/pVwwktBHAAw/maxresdefault.jpg'), url('https://i.ytimg.com/vi/pVwwktBHAAw/hqdefault.jpg')"><span class="yt-play" aria-hidden="true"></span><span class="yt-lbl">Voir son témoignage vidéo</span></button>
         <dl class="lab">
@@ -697,6 +698,7 @@ html { scroll-behavior: smooth; }
         </details>
       </article>
     </div>
+    <p style="display:flex;justify-content:center;margin:1rem 0 0;max-width:none"><button type="button" class="btn" style="background:transparent;color:var(--gold,#FFB547);border:1px solid currentColor" id="voirPlus" onclick="document.querySelector('.results').classList.add('all');this.parentNode.remove();window.pgMasonry&&pgMasonry()">Voir plus de résultats (9)</button></p>
 
     <div class="quotes">
       <blockquote><p>«&#8239;Au moins une fois dans sa vie, se rendre compte que c'est possible sans passer par des trucs complètement dingues où on s'en rend malade. Je sais qu'il est possible de faire plus, sans se détruire.&#8239;»</p><cite>Florian · militaire, Hyrox</cite></blockquote>
@@ -759,8 +761,8 @@ html { scroll-behavior: smooth; }
     <p class="muted" style="margin:1.2rem 0 0">Avant même ta première semaine de suivi, ton dossier est analysé, ta stratégie est écrite et tes plans sont dans ton espace. Toi, tu appliques et tu m'envoies ton bilan. Le reste, c'est moi.</p>
     <ul class="stack">
       <li><span class="tag core">Le cœur</span><div><h3>Une stratégie sur mesure, qui évolue avec toi</h3><p>On part de toi, pas d'un modèle&#8239;: ton corps, tes chiffres, ta vie. Entraînement, nutrition, sommeil, récupération et supplémentation sont construits pour toi, puis mis à jour à chaque bilan, à chaque visio et à chaque résultat. Rien n'est figé. Le but&#8239;: t'amener de ta situation actuelle à ton objectif le plus vite et le plus efficacement possible, en préservant ta santé.</p></div></li>
-      <li><span class="tag core">Le cœur</span><div><h3>Moi, en direct sur WhatsApp</h3><p>7 jours sur 7. Réponse en général dans la journée. Un doute, un effet inattendu, une question au rayon&#8239;: tu m'écris.</p></div></li>
-      <li><span class="tag core">Le cœur</span><div><h3>Des visios illimitées, dès que c'est utile</h3><p>Comme avec un bon spécialiste&#8239;: on se voit quand ça compte. Pour lancer ta stratégie, quand un point bloque, quand il faut la revoir en profondeur ou quand l'écrit ne suffit plus. Le reste, ajustements et questions, se règle par écrit, quand tu as le temps. Tu n'attends jamais un rendez-vous fixe, et tu ne bloques pas une heure de ton agenda pour rien.</p></div></li>
+      <li><span class="tag core">Le cœur</span><div><h3>Moi, en direct sur WhatsApp</h3><p>Réponse en général dans la journée. Un doute, un effet inattendu, une question au rayon&#8239;: tu m'écris.</p></div></li>
+      <li><span class="tag core">Le cœur</span><div><h3>Une visio dès que c'est utile</h3><p>Comme avec un bon spécialiste&#8239;: on se voit quand ça compte. Pour lancer ta stratégie, quand un point bloque, quand il faut la revoir en profondeur ou quand l'écrit ne suffit plus. Le reste, ajustements et questions, se règle par écrit, quand tu as le temps. Tu n'attends jamais un rendez-vous fixe, et tu ne bloques pas une heure de ton agenda pour rien.</p></div></li>
       <li><span class="tag core">Le cœur</span><div><h3>La lecture de chacun de tes bilans sanguins</h3><p>Départ et contrôles, lus avec des repères de performance, pas seulement « normal » ou « anormal ». Si un marqueur bouge, tu le sais et on ajuste rapidement.</p></div></li>
       <li><span class="tag core">Le cœur</span><div><h3>Un compte rendu écrit après chaque visio</h3><p>Ce qu'on a décidé, ce que tu fais, ce que je fais. Tu n'as rien à noter pendant l'appel.</p></div></li>
       <li><span class="tag">Bonus 1</span><div><h3>Ton espace client personnel</h3><p>Ta feuille de route, tes chiffres et 16+ documents construits pour toi, et de nouveaux à chaque étape&#8239;: ta stratégie, ton plan d'entraînement, ton plan nutrition, tes repas et ta liste de courses, ta récupération et ton sommeil, ta supplémentation, ton plan restaurant-voyages-imprévus, ton protocole à jour et le compte rendu de chaque visio. Tout au même endroit, sur ton téléphone.</p></div></li>
@@ -828,6 +830,7 @@ html { scroll-behavior: smooth; }
     <span class="eyebrow">Prochaine étape</span>
     <h2>45 minutes pour savoir <span>ce qui bloque vraiment.</span></h2>
     <p class="lead">Choisis ton créneau, réponds aux quelques questions du formulaire, et on regarde ensemble ton cas.</p>
+    <p class="lead">Si cette décision te concerne à deux, n'hésite pas à inviter ton ou ta conjoint(e) à l'appel, même 15 minutes.</p>
     <p class="btn-note">Réservé aux 18 ans et plus</p>
   </div>
   <div class="wrap wide" id="reserver">
@@ -844,7 +847,7 @@ html { scroll-behavior: smooth; }
   </div>
 </footer>
 <div class="sticky-cta" id="stickyCta" aria-hidden="true">
-  <span><b>Appel stratégique offert</b>45 min · en visio</span>
+  <span><b>Appel stratégique</b>45 min · en visio</span>
   <a class="btn" href="#reserver" tabindex="-1">Réserver →</a>
 </div>
 <script>
