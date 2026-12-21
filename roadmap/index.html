@@ -411,6 +411,8 @@ var Q=[
  {t:"Ton dernier bilan sanguin ?",k:"bilan",o:[["Il y a moins de 6 mois","recent"],["Il y a plus de 6 mois","ancien"],["Jamais","jamais"]]},
  {t:"Combien de temps peux-tu y consacrer par semaine ?",k:"dispo",o:[["Moins de 3 h","3"],["3 à 5 h","35"],["Plus de 5 h","5"]]},
  {t:"Pourquoi maintenant ?",k:"pourquoi",text:1},
+ {t:"Ta situation pro aujourd'hui ?",k:"pro",note:"Ton plan s'adapte à ton rythme de vie.",o:[["Salarié","sal"],["Cadre ou poste à responsabilité","cadre"],["Indépendant ou chef d'entreprise","indep"],["Étudiant","etu"],["Autre","autre"]]},
+ {t:"Tes horaires de travail ?",k:"horaires",o:[["Fixes, en journée","fixe"],["Décalés ou de nuit","decale"],["Variables, avec des déplacements","variable"],["Je gère mon emploi du temps","libre"]]},
  {t:"Pour que ton plan soit réaliste : quel budget comptes-tu investir dans ta transformation sur les 6 prochains mois ?",k:"budget",note:"Il n'y a pas de bonne réponse : ton plan s'adapte à ce que tu peux mettre.",o:[["Moins de 500 €","500"],["500 à 1 000 €","1000"],["1 000 à 2 500 €","2500"],["2 500 à 5 000 €","5000"],["Plus de 5 000 €","5000p"]]},
  {t:"Si c'est le bon accompagnement pour toi, es-tu prêt à démarrer rapidement ?",k:"pret",o:[["Oui","oui"],["Pas encore, je me renseigne","renseigne"]]}
 ];
@@ -486,6 +488,7 @@ function result(){
    '<p class="muted small">Le calendrier ne s\'affiche pas&#8239;? <a href="'+esc(calUrl(p))+'" target="_blank" rel="noopener">Ouvre-le ici</a>.</p>'+
    (p==="a"?'<h4>Ils sont passés par là</h4>'+document.getElementById('tpl-cards').innerHTML:'')+ // Pilotage : jamais de témoignages de transformation (règle /pilotage/)
    
+   '<h4>Avant de réserver</h4><div class="faq"><details><summary>Qu\'est-ce que l\'appel m\'apporte de plus que ma roadmap&#8239;?</summary><p>La roadmap te donne la direction. En appel, on regarde ta situation en détail, l\'ordre exact des étapes et ce qui est faisable pour toi.</p></details><details><summary>Est-ce qu\'on va me forcer à acheter&#8239;?</summary><p>Non. On regarde ta situation. Si ce n\'est pas pour toi, je te le dis et tu repars avec ta roadmap.</p></details></div>'+
    '<p class="alt">Pas d\'appel pour l\'instant&#8239;? <a href="'+YT+'" target="_blank" rel="noopener">Regarde d\'abord mes vidéos</a>.</p></div>';
   box.innerHTML=h;
   var s=document.createElement('script');s.src="https://assets.calendly.com/assets/external/widget.js";s.async=true;document.body.appendChild(s);
