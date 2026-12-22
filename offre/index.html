@@ -75,6 +75,10 @@ p { margin: 0 0 1rem; }
 body.show-price #prix { display: block; }
 body.show-price #reveal { display: none; }
 .reveal-btn { display: inline-block; background: var(--gold); color: var(--on-gold); border: 0; border-radius: 999px; padding: 1rem 1.8rem; font-family: var(--body); font-weight: 600; font-size: 1.05rem; cursor: pointer; }
+.echeances { display: grid; gap: .6rem; margin-top: 1.4rem; }
+.echeances a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; padding: .8rem 1.2rem; border: 1px solid rgba(255,181,71,.35); border-radius: 14px; background: rgba(255,140,40,.06); color: var(--fg); text-decoration: none; font-variant-numeric: tabular-nums; transition: background .2s, border-color .2s; }
+.echeances a:hover, .echeances a:focus-visible { background: rgba(255,140,40,.16); border-color: var(--gold); }
+.echeances b { color: var(--gold); white-space: nowrap; } .echeances span { text-align: right; }
 .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
 .price { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.8rem; }
 .price.main { border-color: var(--gold); background: var(--surface2); }
@@ -325,19 +329,21 @@ body.show-notes .notes { display: block; }
       <div class="price main tier">
         <span class="eyebrow">L'accompagnement complet · 6 mois</span>
         <span class="amount">6 500 € <small>en une fois</small></span>
-        <ul><li>Suivi complet, ajustements à chaque étape, visios dès que c'est utile</li><li>Garantie : je t'accompagne jusqu'à ton objectif écrit au contrat</li><li>Espace client, tracker et ressources à vie</li></ul>
+        <ul><li>Suivi complet, ajustements à chaque étape, visios dès que c'est utile</li><li>Garantie : je t'accompagne jusqu'à ton objectif écrit au contrat</li><li>PG Protocol IA et communauté privée incluses pendant les 6 mois</li><li>Espace client, tracker et ressources à vie</li></ul>
         <a class="pay" href="LIEN_ACC_6500" target="_blank" rel="noopener">Je démarre · 6 500 €</a>
       </div>
 
       <div class="price tier hidden" id="t2">
         <span class="eyebrow">Le même accompagnement, étalé</span>
         <span class="amount">7 800 € <small>en prélèvement automatique, de 2 à 6 fois</small></span>
-        <ul><li>1er prélèvement aujourd'hui, arrêt automatique après le dernier</li><li>Ajustement de 20 % : je prends en charge le risque et la gestion sur la durée</li></ul>
-        <a class="pay" href="https://buy.stripe.com/3cI3cw7583oR3Y84EbgYU36" target="_blank" rel="noopener">4 410 € puis 3 390 €</a>
-        <a class="pay" href="https://buy.stripe.com/eVq3cwfBE9Nf1Q08UrgYU37" target="_blank" rel="noopener">3 072 € puis 2 × 2 364 €</a>
-        <a class="pay" href="https://buy.stripe.com/5kQ5kE9dg8Jbamw1rZgYU38" target="_blank" rel="noopener">2 358 € puis 3 × 1 814 €</a>
-        <a class="pay" href="https://buy.stripe.com/bJe14odtw0cFcuEeeLgYU39" target="_blank" rel="noopener">1 912 € puis 4 × 1 472 €</a>
-        <a class="pay" href="LIEN_ACC_6x1300" target="_blank" rel="noopener">6 × 1 300 €</a>
+        <ul><li>1er prélèvement aujourd'hui, plus élevé : il couvre ton démarrage (onboarding, stratégie, plans)</li><li>Puis un prélèvement par mois, arrêt automatique après le dernier</li><li>Ajustement de 20 % : je prends en charge le risque et la gestion sur la durée</li></ul>
+        <div class="echeances">
+          <a href="https://buy.stripe.com/3cI3cw7583oR3Y84EbgYU36" target="_blank" rel="noopener"><b>En 2 fois</b><span>4 410 € puis 3 390 €</span></a>
+          <a href="https://buy.stripe.com/eVq3cwfBE9Nf1Q08UrgYU37" target="_blank" rel="noopener"><b>En 3 fois</b><span>3 072 € puis 2 × 2 364 €</span></a>
+          <a href="https://buy.stripe.com/5kQ5kE9dg8Jbamw1rZgYU38" target="_blank" rel="noopener"><b>En 4 fois</b><span>2 358 € puis 3 × 1 814 €</span></a>
+          <a href="https://buy.stripe.com/bJe14odtw0cFcuEeeLgYU39" target="_blank" rel="noopener"><b>En 5 fois</b><span>1 912 € puis 4 × 1 472 €</span></a>
+          <a href="LIEN_ACC_6x" target="_blank" rel="noopener"><b>En 6 fois</b><span>1 610 € puis 5 × 1 238 €</span></a>
+        </div>
       </div>
 
 
@@ -354,7 +360,7 @@ body.show-notes .notes { display: block; }
 
   <aside class="notes"><b>Script</b><br>
   « L'accompagnement complet, c'est 6 500 €. » <b>Puis silence.</b> C'est lui qui parle en premier.<br>
-  · S'il veut étaler : « Si tu préfères étaler, c'est en prélèvement automatique, de 2 à 6 fois, avec un ajustement de 20 % parce que je prends en charge le risque et la gestion sur la durée. » Touche <b>2</b> = les 5 liens (7 800 € au total). Le client choisit, 1er prélèvement pendant l'appel.<br>
+  · S'il veut étaler : « Si tu préfères étaler, c'est en prélèvement automatique, de 2 à 6 fois, avec un ajustement de 20 % parce que je prends en charge le risque et la gestion sur la durée. » Touche <b>2</b> = les 5 liens (7 800 € au total, 1er prélèvement plus élevé pour couvrir le démarrage). Le client choisit, 1er prélèvement pendant l'appel.<br>
   · <b>Réservation 500 € : seulement si le solde est programmé en prélèvement automatique pendant le même appel.</b> « Accès coupé après 7 jours de retard », dit avant le paiement.<br>
   · Après un non vérifié : Pilotage léger (page privée pilotage-n4x7). Pas de Protocole PG ni d'Audit en appel.<br>
   · « Devis / contrat / virement » → « Tu auras ton contrat et ta facture. Je t'envoie le RIB maintenant, tu programmes le virement pendant qu'on est ensemble, et je t'envoie le contrat dans l'heure. »<br>
