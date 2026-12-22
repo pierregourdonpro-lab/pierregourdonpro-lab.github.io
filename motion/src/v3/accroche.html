@@ -1,0 +1,67 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Accroche v3</title><link rel="stylesheet" href="kit.css"><body>
+<canvas id="bg"></canvas><div id="stage"><div id="world"></div></div><div id="vg"></div>
+<script src="logo.js"></script><script>const DUR=25;</script><script src="kit.js"></script><script>
+/* La courbe : plate, trois faux départs, puis elle s'allume et monte. x en unités de temps. */
+const bump=(x,c,h)=>h*Math.exp(-((x-c)**2)/.07);
+const val=x=>{let v=.05*Math.sin(x*3.1)+.03*Math.sin(x*7.7);v+=bump(x,5.05,.95)+bump(x,6.05,1.15)+bump(x,7.05,1);if(x>10)v+=1.05*((x-10)**1.55)*.62;return v};
+const U=pick(200,150),Y0=pick(545,850),VH=pick(100,150);
+const head=t=>Math.min(t,13.9),camX=t=>head(t)*U-pick(W*.56,W*.6),camY=t=>Math.max(0,val(head(t))*VH-pick(215,330))*seg(t,10,11.2);
+const pt=(x,t)=>[x*U-camX(t),Y0-val(x)*VH+camY(t)];
+start(t=>{
+ const vis=seg(t,.15,1,'out')*(1-seg(t,13.35,13.95)),hot=seg(t,9.75,10.5),[hx,hy]=pt(head(t),t);
+ const L=[];if(vis>0)L.push([hx,hy,260+hot*240,(.16+.4*hot)*vis]);
+ if(t>13.4&&t<18.6)L.push([W/2,H/2,H*.6,.26*seg(t,13.5,14.2)*(1-seg(t,18,18.6))]);
+ if(t>18)L.push([W*pick(.7,.5),H*pick(.5,.6),H*.6,.24*seg(t,18.2,19.2)*(1-seg(t,24,24.9))]);
+ drawBg(t,L);
+ if(vis>0){g.save();g.globalAlpha=vis;
+  g.strokeStyle='rgba(255,255,255,.05)';g.lineWidth=1;for(let i=-1;i<9;i++){const y=Y0-i*VH*1.1+camY(t);g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+  const x0=Math.max(-1.2,head(t)-W/U),path=()=>{g.beginPath();for(let x=x0;x<=head(t)+1e-6;x+=.012){const[a,b]=pt(x,t);x===x0?g.moveTo(a,b):g.lineTo(a,b)}g.lineTo(hx,hy)};
+  const gr=g.createLinearGradient(0,0,hx,0);gr.addColorStop(0,'rgba(150,140,130,0)');gr.addColorStop(.35,'rgba(150,140,130,.55)');gr.addColorStop(1,hot>0?`rgb(255,${lerp(200,122,hot)|0},${lerp(190,40,hot)|0})`:'#d8cec4');
+  g.lineJoin=g.lineCap='round';
+  if(hot>0){path();g.lineTo(hx,H);g.lineTo(0,H);g.closePath();g.save();g.clip();for(let i=0;i<24;i++){const x=hx*i/24;const f=g.createLinearGradient(0,hy,0,H);f.addColorStop(0,`rgba(255,120,35,${.3*hot*Math.sin(Math.PI*(i+.5)/24)**.8})`);f.addColorStop(1,'rgba(255,90,30,0)');g.fillStyle=f;g.fillRect(x,0,hx/24+.6,H)}g.restore();
+   path();g.strokeStyle=`rgba(255,120,35,${.22*hot})`;g.lineWidth=26;g.stroke();g.lineWidth=13;g.stroke()}
+  path();g.strokeStyle=gr;g.lineWidth=5;g.stroke();
+  const pul=(t*1.4)%1;g.beginPath();g.arc(hx,hy,9+pul*30,0,7);g.strokeStyle=`rgba(255,170,90,${(1-pul)*.55})`;g.lineWidth=2;g.stroke();
+  g.beginPath();g.arc(hx,hy,9,0,7);g.fillStyle='#fff';g.fill();
+  /* liaisons données → point */
+  chips.forEach((c,i)=>{const k=seg(t,11.05+i*.2,11.6+i*.2,'out');if(k<=0)return;const p=c.pos(t);g.beginPath();g.moveTo(p[0],p[1]);const mx=(p[0]+hx)/2;g.bezierCurveTo(mx,p[1],mx,hy,lerp(p[0],hx,k),lerp(p[1],hy,k));g.strokeStyle='rgba(255,165,80,.5)';g.lineWidth=2;g.stroke();
+   const q=(t*.9+i*.21)%1,b=(a,m,n,z)=>(1-q)**3*a+3*(1-q)**2*q*m+3*(1-q)*q*q*n+q**3*z;if(k>=1){g.beginPath();g.arc(b(p[0],mx,mx,hx),b(p[1],p[1],hy,hy),4,0,7);g.fillStyle='#FFD9A0';g.fill()}});
+  g.restore()}
+ grain()});
+const up=pick(-150,-330);
+title("Tu t'entraînes|sérieusement.",0,up,.25,2.25);
+title("Ton corps|*ne *suit *plus.",0,up,2.45,4.15);
+title("Tu as déjà essayé.",0,pick(-235,-430),4.35,7.75,'',pick(54,62));
+[["T'entraîner plus",5.05],["Manger au hasard",6.05],["Empiler sans suivi",7.05]].forEach(([s,x])=>{const d=add('chip',s+'<b style="position:absolute;left:20px;height:3px;background:#FF6A24;top:50%"></b>'),l=d.querySelector('b');
+ T.push(t=>{const p=seg(t,x-.15,x+.35,'out'),q=seg(t,x+.95,x+1.5),o=p*(1-q);d.style.visibility=o>.004?'visible':'hidden';d.style.opacity=(o*(1-.35*seg(t,x+.4,x+.8))).toFixed(3);const[a,b]=pt(x,t);l.style.width=`calc(${seg(t,x+.35,x+.7)*100}% - ${seg(t,x+.35,x+.7)*40}px)`;d.style.transform=`translate(-50%,-50%) translate(${a-W/2}px,${b-H/2-pick(48,60)-(1-p)*-30+q*120}px) rotate(${q*-9}deg)`})});
+title("Il ne te manque|pas d'effort.",0,up,7.95,8.95);
+title("Il te manque|*un *pilotage.",0,up,9.2,10.75);
+const chips=[['Poids',-430,-190,-215,-400],['Charges',-120,-255,190,-470],['Sommeil',-470,-60,-190,-230],['Énergie',-200,-125,140,-310],['Bilans sanguins',250,-290,-160,-560]].map(([s,a,b,c,d],i)=>{const e=add('chip',s),x=pick(a,c),y=pick(b,d);const o={pos:t=>[W/2+x+6*Math.sin(t*1.3+i),H/2+y+7*Math.cos(t*1.1+i*2)]};
+ T.push(t=>{const p=seg(t,10.9+i*.2,11.85+i*.2,'sp'),q=seg(t,13.1+i*.04,13.6+i*.04,'in'),v=c01(p*2)*(1-q);e.style.visibility=v>.004?'visible':'hidden';e.style.opacity=v.toFixed(3);const P=o.pos(t),[hx,hy]=pt(head(t),t);e.style.transform=`translate(-50%,-50%) translate(${lerp(P[0],hx,q)-W/2}px,${lerp(P[1],hy,q)-H/2}px) scale(${(.6+.4*p)*(1-q*.7)})`});return o});
+/* résultats : traversée en profondeur */
+const R=[['Thomas','+13,9 kg','en 3 mois et demi'],['Nelson','−20 kg','en 3 mois'],['Edgar','−12 kg','en 3 mois'],['Jean-François','−8 kg','en 4 mois et demi'],['Gary','+40 kg','au développé couché']];
+const TR=13.75,ST=.96;
+R.forEach(([n,v,s],i)=>{const d=add('',`<div style="display:grid;justify-items:center;gap:10px"><div class="nm">${n}</div><div class="nb">${v}</div><div class="s">${s}</div></div>`);
+ T.push(t=>{const u=(t-TR-i*ST)/ST;if(u<-.75||u>1.35||t>18.7){d.style.visibility='hidden';return}
+  const a=seg(u,i?-.06:-.3,.42,'out'),q=seg(u,.74,1.06,'in'),z=lerp(-1900,0,a)+c01(u)*70+q*1100,o=c01((u-(i?-.02:-.25))*5)*(1-c01((u-.8)*5));
+  d.style.visibility='visible';d.style.opacity=o.toFixed(3);const sd=i%2?1:-1;d.style.filter=(1-a)*9+q*10>.2?`blur(${((1-a)*9+q*10).toFixed(1)}px)`:'none';d.style.transform=`translate(-50%,-50%) translate3d(${sd*(1-a)*330-sd*q*160}px,${(1-a)*-90}px,${z}px) rotateY(${sd*(1-a)*-24}deg)`})});
+fade('fine','Résultats individuels, obtenus avec un suivi complet.',0,pick(300,470),13.9,18.15);
+/* téléphone */
+const ph=phone(`<div class="pg_"><span class="tag">Exemple fictif</span><h4>Bienvenue Alex</h4>
+<div class="bx"><div class="row"><small>Poids</small><b><span id="n1"></span> kg</b></div><svg viewBox="0 0 240 74" style="width:100%;margin-top:6px"><path id="cv" d="M2 12 C40 16 60 26 92 30 S150 44 178 52 S220 60 238 64" fill="none" stroke="#FF8A2A" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg></div>
+<div class="row"><div class="bx" style="flex:1"><small>Énergie</small><br><b><span id="n2"></span><small>/10</small></b></div><div class="bx" style="flex:1"><small>Sommeil</small><br><b><span id="n3"></span><small>/10</small></b></div></div>
+<div class="bx" style="display:grid;gap:9px"><small>Cette semaine</small><div class="ck"><s><u></u></s>Bilan de la semaine</div><div class="ck"><s><u></u></s>Séances suivies</div><div class="ck"><s><u></u></s>Plan ajusté</div></div><div class="bx row"><span>Mes plans</span><span class="or">→</span></div></div>`);
+const px=pick(300,0),py=pick(0,190),ps=pick(1,1.38);
+track(ph,[[18.25,{x:px+pick(260,120),y:py+pick(500,820),z:-300,rx:38,ry:-52,rz:12,s:ps,o:1}],[19.3,{x:px,y:py,z:0,rx:6,ry:-24,rz:3},'out'],[21.3,{ry:-13,rx:3,rz:1},'lin'],[22.1,{x:px+pick(60,0),y:py+pick(-640,900),ry:30,rx:-20,rz:-8},'in'],[22.15,{o:0}]],(p)=>{if(p)ph.sheen(p.ry+30)});
+T.push(t=>{ph.style.display=t>18.2&&t<22.2?'':'none';document.getElementById('cv').style.strokeDashoffset=1-seg(t,18.9,20.6);ph.querySelectorAll('.ck u').forEach((u,i)=>u.style.transform=`scale(${seg(t,19.4+i*.35,19.8+i*.35,'sp')})`)});
+count(document.getElementById('n1'),84.2,80.6,1,18.9,20.6);count(document.getElementById('n2'),5,8,0,18.9,20.6);count(document.getElementById('n3'),6,8,0,18.9,20.6);
+const nt=add('',`<div style="display:flex;gap:16px;align-items:center;width:${pick(400,540)}px;padding:18px 20px;border-radius:24px;background:linear-gradient(160deg,#2f2624,#171316);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,170,80,.25),0 40px 80px -20px #000"><img class="av" style="width:60px;height:60px" src="../../../assets/avatar-pierre-calendly.jpg"><div style="font-size:${pick(20,27)}px;line-height:1.3"><b style="font-family:Archivo">Pierre</b><br>Bien reçu. On ajuste le volume dès lundi.</div></div>`,world);
+track(nt,[[19.7,{x:px+pick(20,20),y:py+pick(120,170),z:0,s:.5,o:0,ry:-20}],[20.4,{x:px-pick(120,60),y:py+pick(170,215),z:170,s:1,o:1,ry:-8},'sp'],[21.3,{ry:-3},'lin'],[21.9,{z:500,o:0,b:8},'in']]);
+const lx=pick(-520,0);
+title("Un suivi|*100_% *humain.",lx,pick(-45,-420),18.6,21.35,'left',pick(68,76));
+fade('s left','Chaque semaine : ton bilan,|mon retour, on ajuste.'.replace('|','<br>'),lx,pick(85,-300),19.1,21.35,1);
+/* fin */
+const lg=add('logo',LOGO);track(lg,[[21.9,{y:pick(-190,-290),z:-500,o:0,b:10}],[22.7,{z:0,o:1,b:0},'out'],[24.3,{}],[24.9,{o:0,b:6},'in']]);
+title("45 minutes pour savoir|*ce *qui *bloque *vraiment.",0,pick(-35,-60),22.2,24.25,'',pick(72,58));
+const ct=add('cta','Réserve ton appel<u></u>');track(ct,[[22.7,{y:pick(135,140),s:.7,o:0}],[23.4,{s:1,o:1},'sp'],[24.3,{}],[24.8,{s:.96,o:0},'in']]);T.push(t=>ct.querySelector('u').style.transform=`translateX(${lerp(-110,110,seg(t,23.3,24.3))}%)`);
+</script></body></html>
