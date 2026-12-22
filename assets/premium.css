@@ -28,9 +28,32 @@ details[open]::details-content{height:auto;opacity:1}
 .gliss span{color:var(--muted);font-variant-numeric:tabular-nums}.gliss div{display:flex;gap:.6rem}
 .gliss button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,181,71,.4);background:rgba(255,140,40,.08);color:var(--gold);font-size:1.2rem;cursor:pointer}.gliss button:disabled{opacity:.35;cursor:default}
 .gliss button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* Carrousel mobile : une carte + ses flèches tiennent dans un écran, le reste s'ouvre dans un volet (.fiche-pop).
+   La place sous les cartes évite que leur lueur soit coupée par le défilement. */
+.voir-fiche{display:none}
+@media (max-width:760px){.results{align-items:stretch;padding-bottom:88px;margin-bottom:-72px}
+.results>.card:not(.more),.results.all>.card.more{display:flex;flex-direction:column;gap:.75rem;padding:1.1rem 1.1rem 1rem}
+.results>.card>*{flex:none}.results>.card .pl{display:none}
+.results>.card header{flex-wrap:nowrap}.results>.card .who{font-size:.68rem;letter-spacing:.04em;text-align:right}
+.results>.card h3{font-size:1.4rem}.results>.card>.yt,.results>.card>.yt-frame{margin:0}
+.results>.card .lab{margin:0;padding-block:.45rem;gap:.15rem}.results>.card .lab div{grid-template-columns:minmax(0,1fr) auto;padding:0}.results>.card .lab dd{text-align:right}
+.results>.card blockquote{font-size:.98rem;line-height:1.5}
+.results>.card>p{margin:0}
+.results>.card>.voir-fiche{display:flex;align-items:center;justify-content:space-between;margin-top:auto;min-height:46px;padding:0 1rem;border:1px solid rgba(255,181,71,.35);border-radius:12px;background:rgba(255,140,40,.07);color:var(--gold);font:600 .95rem/1 var(--sans,inherit);font-family:inherit;cursor:pointer}
+.voir-fiche:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gliss{position:relative;z-index:1}}
+.fiche-pop{width:100%;max-width:560px;max-height:88dvh;margin:auto auto 0;padding:0;border:0;border-radius:26px 26px 0 0;background:#141014;color:inherit;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 -30px 90px -20px rgba(255,120,30,.4),inset 0 1px 0 rgba(255,181,71,.35)}
+.fiche-pop::backdrop{background:rgba(5,4,6,.78)}
+.fiche-pop[open]{animation:monte .5s var(--ez)}@keyframes monte{from{transform:translateY(60%);opacity:0}}
+.fiche-pop .card{display:flex;border:0;background:none;box-shadow:none;opacity:1!important;transform:none!important;padding:0 1.3rem calc(2rem + env(safe-area-inset-bottom))}
+.fiche-pop .voir-fiche,.fiche-pop details>summary{display:none!important}
+.fiche-fermer{position:sticky;top:12px;z-index:3;display:block;width:44px;height:44px;margin:12px 12px -44px auto;border:0;border-radius:50%;background:#2a2226;color:#F4EEE4;font:400 1.5rem/1 system-ui;cursor:pointer}
+.fiche-pop .card .lab{margin:0}
+.fiche-pop .card header{padding:1.2rem 56px 0 0}
+.fiche-fermer:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .btn:active,.wa-btn:active{transform:scale(.97)}
 /* /merci/ : le bouton s'allume quand il devient actif */
 .final .wa-btn:not(.wait){animation:allume .9s var(--ez)}
 @keyframes allume{0%{box-shadow:0 0 0 0 rgba(255,140,40,.7);transform:scale(.97)}45%{transform:scale(1.025)}100%{box-shadow:0 0 0 28px rgba(255,140,40,0);transform:none}}
-@media (prefers-reduced-motion:reduce){.lueur{display:none}.cine{transform:none}.js .rv,.ambre-js .arv,.js section h2.rv,.ambre-js section h2.arv{opacity:1!important;transform:none!important;-webkit-mask:none!important;mask:none!important;transition:none!important}details::details-content{transition:none}.final .wa-btn:not(.wait){animation:none}}
+@media (prefers-reduced-motion:reduce){.lueur{display:none}.cine{transform:none}.js .rv,.ambre-js .arv,.js section h2.rv,.ambre-js section h2.arv{opacity:1!important;transform:none!important;-webkit-mask:none!important;mask:none!important;transition:none!important}details::details-content{transition:none}.final .wa-btn:not(.wait),.fiche-pop[open]{animation:none}}
 @media print{.lueur{display:none}.js .rv,.ambre-js .arv,section h2{opacity:1!important;transform:none!important;-webkit-mask:none!important;mask:none!important}}
