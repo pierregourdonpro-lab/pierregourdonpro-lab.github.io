@@ -517,13 +517,13 @@ footer p{margin:0 0 .5rem}
     <h2>Le Pilotage léger, en détail.</h2>
     <div class="pricebox rv">
       <span class="tag">Pilotage léger · 6 mois</span>
-      <div class="price"><b>1 997 €</b><span>en une fois, ou sans frais avec Klarna ou PayPal</span></div>
+      <div class="price"><b>2 497 €</b><span>en une fois, ou sans frais avec Klarna ou PayPal</span></div>
       <ul class="modes">
-        <li><b>En une fois</b>1 997 €</li>
-        <li><b>Klarna, 3 fois sans frais</b>environ 666 € par mois, si tu es éligible</li>
-        <li><b>PayPal, 4 fois sans frais</b>environ 500 € par mois, avec un compte PayPal en France, si tu es éligible</li>
+        <li><b>En une fois</b>2 497 €</li>
+        <li><b>Klarna, 3 fois sans frais</b>environ 832 € par mois, si tu es éligible</li>
+        <li><b>PayPal, 4 fois sans frais</b>environ 624 € par mois, avec un compte PayPal en France, si tu es éligible</li>
       </ul>
-      <a class="btn" id="payer" href="https://buy.stripe.com/9B6aEY6147F72U41rZgYU2G">Je règle 1 997 € →</a>
+      <a class="btn" id="payer" href="LIEN_PILOTAGE_2497">Je règle 2 497 € →</a>
       <p class="fine" style="text-align:center;margin-top:.5rem">Carte, Klarna 3 fois ou PayPal 4 fois, au choix au moment du paiement</p>
       <ul>
         <li>Questionnaire et visio de lancement</li>
@@ -534,7 +534,7 @@ footer p{margin:0 0 .5rem}
         <li>Ton espace PG pendant 6 mois</li>
         <li>PG Protocol IA et la communauté privée pendant 6 mois</li>
       </ul>
-      <p class="fine"><b>Nouveau&#8239;:</b> PG Protocol IA et la communauté privée sont inclus. Tarif actuel jusqu'au 31/12.</p>
+      <p class="fine">PG Protocol IA et la communauté privée sont inclus.</p>
       <p class="fine">Klarna et PayPal décident seuls de ton éligibilité au moment du paiement&#8239;: si l'un refuse, essaie l'autre. Après le paiement, tu reçois ton questionnaire, puis ton accès à ton espace et ta visio de lancement. Les produits ne sont compris dans aucune formule. <a href="/cgv/">Conditions générales de vente</a>.</p>
     </div>
   </div>
@@ -591,14 +591,21 @@ footer p{margin:0 0 .5rem}
   /* ?au=1 : client Audit, 997 € déduits (lien 1 000 €) */
   if (q.get('au') === '1') {
     var box2 = d.querySelector('#prix .pricebox');
-    box2.querySelector('.price').innerHTML = '<b>1 000 €</b><span>ton Audit déjà réglé est déduit (1 997 € − 997 €)</span>';
+    box2.querySelector('.price').innerHTML = '<b>1 000 €</b><span>ton Audit déjà réglé est déduit</span>';
     box2.querySelector('.modes').innerHTML = '<li><b>En une fois</b>1 000 €</li><li><b>Klarna, 3 fois sans frais</b>environ 333 € par mois, si tu es éligible</li><li><b>PayPal, 4 fois sans frais</b>250 € par mois, avec un compte PayPal en France, si tu es éligible</li>';
     var pay2 = d.getElementById('payer'); pay2.href = 'https://buy.stripe.com/14A00k0GKbVneCMb2zgYU2S'; pay2.textContent = 'Je règle 1 000 € →';
+  }
+  /* ?pg=797 : Protocole PG payé 797 € (2027). ?pg=1 reste 1 400 € pour les acheteurs à 597 € */
+  if (q.get('pg') === '797') {
+    var box4 = d.querySelector('#prix .pricebox');
+    box4.querySelector('.price').innerHTML = '<b>1 700 €</b><span>ton Protocole PG déjà réglé est déduit (2 497 € − 797 €)</span>';
+    box4.querySelector('.modes').innerHTML = '<li><b>En une fois</b>1 700 €</li><li><b>Klarna, 3 fois sans frais</b>environ 567 € par mois, si tu es éligible</li><li><b>PayPal, 4 fois sans frais</b>425 € par mois, avec un compte PayPal en France, si tu es éligible</li>';
+    var pay4 = d.getElementById('payer'); pay4.href = 'LIEN_PILOTAGE_PG_1700'; pay4.textContent = 'Je règle 1 700 € →';
   }
   /* ?pc=1 : client Protocole PG qui a payé 497 €, déduits (lien 1 500 €) */
   if (q.get('pc') === '1') {
     var box3 = d.querySelector('#prix .pricebox');
-    box3.querySelector('.price').innerHTML = '<b>1 500 €</b><span>ton Protocole PG déjà réglé est déduit (1 997 € − 497 €)</span>';
+    box3.querySelector('.price').innerHTML = '<b>1 500 €</b><span>ton Protocole PG déjà réglé est déduit</span>';
     box3.querySelector('.modes').innerHTML = '<li><b>En une fois</b>1 500 €</li><li><b>Klarna, 3 fois sans frais</b>500 € par mois, si tu es éligible</li><li><b>PayPal, 4 fois sans frais</b>375 € par mois, avec un compte PayPal en France, si tu es éligible</li>';
     var pay3 = d.getElementById('payer'); pay3.href = 'https://buy.stripe.com/dRm9AU6140cF9isb2zgYU2F'; pay3.textContent = 'Je règle 1 500 € →';
   }
