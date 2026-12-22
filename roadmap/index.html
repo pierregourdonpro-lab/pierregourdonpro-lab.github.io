@@ -402,6 +402,7 @@ html { scroll-behavior: smooth; }
 <script>
 (function(){
 var Q=[
+ {t:"Tu cherches quoi aujourd'hui ?",k:"cherche",o:[["Un accompagnement complet avec un suivi humain","acc"],["Un plan à suivre seul","plan"],["Des infos sur des produits précis","infos"]]},
  {t:"Quel âge as-tu ?",k:"age",o:[["Moins de 18 ans","m18"],["18 à 29 ans","18"],["30 à 39 ans","30"],["40 à 49 ans","40"],["50 ans et plus","50"]]},
  {t:"Ton objectif n°1 pour les 6 prochains mois ?",k:"obj",o:[["Perdre du gras (surtout le ventre)","gras"],["Prendre du muscle","muscle"],["Les deux à la fois","recompo"],["Retrouver énergie et performance","energie"]]},
  {t:"Depuis combien de temps tu t'entraînes ?",k:"anc",o:[["Je ne m'entraîne pas","0"],["Moins d'1 an","1"],["1 à 5 ans","5"],["Plus de 5 ans","5p"]]},
@@ -430,7 +431,7 @@ var FORM="X5DOYL",KEY="pg_quiz_lead";
 var box=document.getElementById('quiz'),i=0,ans={},who={};
 var ORI=(new URLSearchParams(location.search).get("utm_source")||"direct").slice(0,30);
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function profil(){var b=ans.budget;return(b==="5000"||b==="5000p")?"a":b==="2500"?"b":"c"}
+function profil(){if(ans.cherche&&ans.cherche!=="acc")return"j";var b=ans.budget;return(b==="5000"||b==="5000p")?"a":b==="2500"?"b":"c"}
 function codes(){return Q.filter(function(q){return!q.text&&ans[q.k]}).map(function(q){return q.k+"-"+[].concat(ans[q.k]).join(".")}).join("_")}
 function okLead(){try{return localStorage.getItem(KEY)==="1"}catch(_){return false}}
 function back(){i--;show()}
@@ -479,7 +480,10 @@ function result(){
  var h='<div class="res"><span class="tag">Ta roadmap</span><h3>'+(who.name&&typeof who.name==="string"?esc(who.name)+", voici":"Voici")+' ta roadmap pour '+esc(OBJ[ans.obj]||"avancer")+'.</h3>'+
   '<h4>Ton blocage n°1</h4><div class="blk">'+esc(BLOC[ans.bloc]||BLOC.plan)+'</div>'+
   '<h4>Tes 3 étapes</h4><ol><li><b>Faire le point.</b> '+esc(s1)+'</li><li><b>Mesurer avant d\'agir.</b> '+esc(s2)+'</li><li><b>Un plan suivi, pas un plan de plus.</b> '+esc(s3)+'</li></ol>';
- if(p==="c"){
+ if(p==="j"){
+  h+='<h4>La suite pour toi</h4><p>Tu cherches un plan clair, à suivre de ton côté. C\'est exactement le Protocole PG&#8239;: ton plan complet, construit sur ta situation, sans appel.</p><div class="cta-row"><a class="btn" href="/protocole/?utm_source=quiz&amp;utm_campaign=roadmap-j&amp;utm_term='+encodeURIComponent(ORI)+'">Découvrir le Protocole PG →</a></div></div>';
+  box.innerHTML=h;
+ }else if(p==="c"){
   h+='<h4>La suite pour toi</h4><p>Commence par les bases, gratuitement&#8239;: sur ma chaîne YouTube, je décortique chaque semaine l\'entraînement, la nutrition, les bilans sanguins et l\'optimisation.</p><div class="cta-row"><a class="btn" href="'+YT+'" target="_blank" rel="noopener">Voir les vidéos →</a></div><p class="alt">Tu as laissé ton WhatsApp&#8239;? Je t\'écris pour voir avec toi la suite la plus adaptée.</p></div>';
   box.innerHTML=h;
  }else{
