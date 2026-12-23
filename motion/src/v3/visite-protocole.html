@@ -1,0 +1,51 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Visite Protocole PG</title><link rel="stylesheet" href="kit.css"><style>
+/* Protocole PG = rouge (charte) */
+.a i{background:linear-gradient(115deg,#FF9A8A,#FF4A36 95%);-webkit-background-clip:text;background-clip:text}
+.cta{background:linear-gradient(115deg,#FF9A8A,#FF4A36);box-shadow:0 20px 70px -12px rgba(255,80,60,.75),inset 0 1px 0 rgba(255,255,255,.5)}
+.or{color:#FF8A7A}.tag{color:#FF9A8A;border-color:rgba(255,110,90,.45)}
+.bub.p{background:linear-gradient(135deg,#FF9A8A,#FF5A46)}
+.ck s u,.doc p.g{background:linear-gradient(135deg,#FF9A8A,#FF4A36)}
+.ph .sc{background:radial-gradient(130% 60% at 85% 0,#6a2418,transparent 70%),radial-gradient(120% 45% at 10% 100%,#3a1410,transparent 75%),#171318}
+.doc{background:linear-gradient(160deg,#44302c,#1d181b 65%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,110,90,.22),0 40px 70px -20px #000}
+.ph_{display:flex;gap:8px;align-items:center}.ph_ i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 13px Archivo;background:rgba(255,110,90,.18);color:#FF9A8A}
+</style><body>
+<canvas id="bg"></canvas><div id="stage"><div id="world"></div></div><div id="vg"></div>
+<script src="logo.js"></script><script>const DUR=32;</script><script src="kit.js"></script><script>
+start(t=>{drawBg(t,[[W*pick(.7,.5),H*pick(.5,.62),H*.55,.24*seg(t,.4,2)*(1-seg(t,30.8,31.9)),'255,70,50']]);grain()});
+const S=[[2.7,7.4],[7.4,13],[13,17.6],[17.6,21.6],[21.6,25.2],[25.2,28.6]];
+const ck=(s)=>`<div class="ck"><s><u></u></s>${s}</div>`,st=(n,a,b)=>`<div class="bx ph_"><i>${n}</i><div><b style="font-size:16px">${a}</b><br><small>${b}</small></div></div>`;
+const ph=phone(`
+<div class="pg_" id="s0"><span class="tag">Exemple fictif</span><h4>Ton questionnaire</h4><small>10 minutes, depuis ton téléphone</small><div class="bx" style="display:grid;gap:14px;padding:16px 13px">${ck('Ton objectif')+ck('Ton entraînement actuel')+ck('Ton alimentation')+ck('Sommeil et récupération')+ck('Ce que tu as déjà essayé')+ck('Ton bilan sanguin, si tu en as un')}</div><div class="bx row" id="q0"><span>Questionnaire envoyé</span><span class="or">✓</span></div></div>
+<div class="pg_" id="s1"><span class="tag">Exemple fictif</span><h4>Ton Protocole PG</h4><small>Ton plan, clair et complet</small>${['Ton objectif','Ton point de départ','Ton bilan sanguin','Ta direction','Entraînement','Nutrition','Compléments','Tes contrôles'].map(x=>`<div class="bx row"><span>${x}</span><span class="or">→</span></div>`).join('')}</div>
+<div class="pg_" id="s2"><span class="tag">Exemple fictif</span><h4>Ton calendrier</h4><small>Une seule direction, dans l'ordre</small>${st(1,'Les bases','Entraînement, nutrition, sommeil')+st(2,'Le cœur du plan','Ce qui est fait pour ton profil')+st(3,'Ta sortie','Comment garder tes résultats')}<div class="bx" id="ct"><div class="row"><span>Contrôles prévus</span><span class="or">Dans ton calendrier ✓</span></div></div></div>
+<div class="pg_" id="s3"><div class="row" style="justify-content:flex-start"><img class="av" src="../../../assets/avatar-pierre-calendly.jpg"><div><b style="font-family:Archivo">Pierre</b><br><small>WhatsApp</small></div></div><div class="bub c">Je fais ma prise de sang avant ou après les fêtes&nbsp;?</div><div class="bub p">Avant de démarrer. C'est noté dans ton calendrier.</div><div class="bub c">Et si je rate une séance&nbsp;?</div><div class="bub p">Tu la décales. C'est dans ta FAQ, page de fin.</div><span class="tag" style="margin-top:auto">Exemple fictif</span></div>
+<div class="pg_" id="s4"><div class="row" style="justify-content:flex-start"><div class="av" style="display:grid;place-items:center;background:linear-gradient(135deg,#FF9A8A,#FF4A36);color:#120b06;font:800 15px Archivo">IA</div><div><b style="font-family:Archivo">PG Protocol IA</b><br><small>Formée à ma méthode</small></div></div><div class="bub c">Resto ce soir, je fais comment&nbsp;?</div><div class="bub p">Une source de protéines, des légumes, et tu profites. Ton plan reste en place.</div><div class="bub c">Je dors mal cette semaine.</div><div class="bub p">On reprend ta routine du soir, elle est dans ton plan récupération.</div><span class="tag" style="margin-top:auto">Exemple fictif</span></div>
+<div class="pg_" id="s5"><h4>Et en plus</h4>${[['Ton plan à vie','Tu le gardes pour toujours'],['Ton espace client','30 jours'],['PG Protocol IA','30 jours'],['Communauté privée','Entraide entre membres'],['Fiches pratiques','Une par situation']].map(([a,b])=>`<div class="bx"><b style="font-size:17px">${a}</b><br><small>${b}</small></div>`).join('')}</div>`);
+S.forEach(([a,b],i)=>screen(document.getElementById('s'+i),i?a:-2,i<5?b:99));
+const px=pick(300,0),py=pick(0,215),ps=pick(1.02,1.42);
+track(ph,[[0,{x:0,y:pick(620,1150),z:-200,rx:62,ry:0,rz:-28,s:ps,o:1}],[1.7,{y:pick(330,560),rx:52,rz:-20},'out'],[2.5,{rx:50,rz:-17},'lin'],[3.7,{x:px,y:py,z:0,rx:5,ry:-22,rz:2}],[7.1,{ry:-12,rx:2,rz:0},'lin'],
+ [8.3,{x:pick(300,0),y:pick(0,190),z:pick(-260,-900),ry:-30,rx:10,rz:4}],[12.4,{ry:-22,rx:6},'lin'],[13.6,{x:px,y:py,z:0,ry:20,rx:4,rz:-2}],[17.2,{ry:11,rx:2},'lin'],[18.3,{ry:-20,rx:4,rz:2}],[21.2,{ry:-10},'lin'],[22.3,{ry:18,rx:6,rz:-2}],[24.9,{ry:9},'lin'],[25.9,{ry:-19,rx:4,rz:1}],[28.2,{ry:-9},'lin'],[29.2,{y:py+pick(720,1100),ry:35,rx:30,rz:-10},'in'],[29.25,{o:0}]],p=>ph.sheen(p.ry+30));
+T.push(t=>{ph.style.display=t<29.3?'':'none';
+ document.querySelectorAll('#s0 .ck u').forEach((u,i)=>u.style.transform=`scale(${seg(t,3.9+i*.32,4.35+i*.32,'sp')})`);
+ const P=(q,a)=>{const k=seg(t,a,a+.6,'out');q.style.opacity=k;q.style.transform=`translateY(${(1-k)*26}px) scale(${.94+.06*k})`};
+ P(document.getElementById('q0'),6.1);document.querySelectorAll('#s2 .ph_').forEach((b,i)=>P(b,14+i*.5));P(document.getElementById('ct'),15.8);
+ document.querySelectorAll('#s3 .bub').forEach((b,i)=>P(b,18.3+i*.65));document.querySelectorAll('#s4 .bub').forEach((b,i)=>P(b,22.2+i*.65));document.querySelectorAll('#s5 .bx').forEach((b,i)=>P(b,25.7+i*.2))});
+/* les parties du plan qui sortent du téléphone */
+const D=['Ton objectif','Ton point de départ','Ton bilan sanguin','Les portes','Ta direction','Ton calendrier','Entraînement','Nutrition','Compléments','Tes contrôles','Ta sortie','Ta FAQ'];
+const Q=pick([[95,-255,70],[520,-265,40],[70,30,150],[525,20,130],[110,310,60],[520,305,50],[300,-330,-420],[-10,-190,-420],[660,-160,-420],[0,190,-420],[670,190,-420],[300,370,-420]],[[-235,-190,40],[0,-215,-160],[235,-190,60],[-228,110,120],[228,110,100],[-235,400,-40],[0,420,190],[235,400,40],[-120,-20,-260],[120,-20,-260],[-120,560,-120],[130,570,-120]]);
+D.forEach((n,i)=>{const d=add('doc',`<h5>${n}</h5><p class="g" style="width:${45+i*13%45}%"></p><p></p><p style="width:82%"></p><p style="width:${50+i*17%40}%"></p>`,world),[x,y,z]=Q[i],a=8+i*.13,r=(i*37%13)-6;
+ track(d,[[a,{x:pick(300,0),y:pick(0,190),z:-120,s:.18,o:0,ry:-40}],[a+.12,{o:1},'lin'],[a+1.25,{x,y:y+pick(20,60),z,s:pick(.94,1),ry:r*2.2,rz:r*.5,rx:-r},'out'],[12.3+i*.03,{y:y+pick(0,34),ry:r*.8,z:z+60},'lin'],[13+i*.03,{x:pick(300,0),y:pick(0,190),z:-260,s:.12,o:.9,ry:0,rz:0},'in'],[13.05+i*.03,{o:0}]],p=>{p.b=Math.max(0,(-z-60)/60)})});
+const lx=pick(-540,0),ly=pick(-60,-470),sy=pick(78,-345);
+title("Voici ton|*Protocole *PG.",0,pick(-150,-330),.3,2.45,'',pick(84,72));
+const lab=(i,a,s,dy=0)=>{const[f,b]=S[i];title(a,lx,ly-dy/2,f+.45,b-.25,'left',pick(60,62));fade('s left',s.replace('|','<br>'),lx,sy+dy/2,f+.85,b-.25,1)};
+lab(0,"Tu me racontes|*ta *situation.","Un questionnaire complet.|Rien d'autre à préparer.");
+lab(2,"Une seule direction,|*claire.","Ton calendrier et tes contrôles,|écrits noir sur blanc.");
+lab(3,"7 jours pour|*me *poser *tes *questions.","Par écrit, sur WhatsApp.|Pour que tout soit limpide.");
+lab(4,"PG Protocol IA,|*formée *à *ma *méthode.","Tes questions du quotidien,|pendant 30 jours.");
+lab(5,"Toute la valeur|*de *mon|*accompagnement.","Premium, condensée|dans un plan écrit.",pick(60,70));
+const cnt=add('t left','Ton plan <span class="or">personnalisé</span>,<br>à garder à vie');cnt.style.fontSize=pick(56,66)+'px';cnt.style.textShadow='0 6px 50px #09080A,0 0 30px #09080A,0 0 90px #09080A';
+track(cnt,[[9.5,{x:pick(-292,0),y:pick(0,-490),z:0,s:.86,o:0}],[10.3,{s:1,o:1},'out'],[12.3,{s:1.03},'lin'],[12.8,{s:1.1,o:0},'in']]);
+const lg=add('logo',LOGO);track(lg,[[28.9,{y:pick(-190,-290),z:-500,o:0,b:10}],[29.7,{z:0,o:1,b:0},'out'],[31.3,{}],[31.9,{o:0,b:6},'in']]);
+title("Ton plan,|*clair *et *complet.",0,pick(-35,-60),29.2,31.2,'',pick(80,68));
+const ct=add('cta','Je prends mon protocole<u></u>');track(ct,[[29.7,{y:pick(135,140),s:.7,o:0}],[30.4,{s:1,o:1},'sp'],[31.3,{}],[31.8,{s:.96,o:0},'in']]);T.push(t=>ct.querySelector('u').style.transform=`translateX(${lerp(-110,110,seg(t,30.3,31.3))}%)`);
+</script></body></html>

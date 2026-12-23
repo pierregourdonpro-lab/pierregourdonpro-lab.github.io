@@ -244,7 +244,7 @@ section{padding-block:clamp(3.2rem,7vw,5.5rem)}
   <div class="ryt">
    <div><b>Au démarrage</b><p>Questionnaire, visio d'onboarding, puis ta stratégie et tes plans dans ton espace.</p></div>
    <div><b>Chaque semaine</b><p>Ton bilan depuis ton téléphone, mon retour écrit, tes plans ajustés.</p></div>
-   <div><b>Tous les jours</b><p>WhatsApp direct avec moi, réponse en général dans la journée.</p></div>
+   <div><b>Entre deux</b><p>WhatsApp direct avec moi, réponse en 24 à 48 h en semaine.</p></div>
    <div><b>Dès que c'est utile</b><p>Une visio : bilans sanguins, changement de phase, blocage.</p></div>
   </div>
   <p style="margin-top:1.2rem"><a href="https://app.notion.com/p/3fd461f779be81a3826ee2743e039b10" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600">Voir un exemple d'espace client →</a><br><span class="muted" style="font-size:.9rem">Exemple réel avec un profil fictif. Ton espace à toi est privé.</span></p>
@@ -258,7 +258,7 @@ section{padding-block:clamp(3.2rem,7vw,5.5rem)}
     <details><summary>Pour qui ce n'est pas fait ?</summary><ul class="check">
       <li><div><b>Tu cherches un avis ponctuel ou un programme tout fait</b><p>L'appel sert à voir si on travaille ensemble sur ta transformation, sur 6 mois.</p></div></li>
       <li><div><b>Tu n'es pas prêt à investir dans ta transformation</b><p>C'est un accompagnement premium, en direct avec moi, qui demande du temps comme de l'argent.</p></div></li>
-      <li><div><b>Tu cherches surtout des sites ou un budget produits</b><p>Je ne vends rien et je ne recommande aucun vendeur. Ce dont tu as besoin se décide après ton bilan sanguin et ta stratégie.</p></div></li>
+      <li><div><b>Tu cherches surtout des sites ou un budget produits</b><p>Je ne vends aucun produit. L'appel porte sur ta stratégie.</p></div></li>
       <li><div><b>Tu veux que quelqu'un fasse le travail à ta place</b><p>Tu fais ta part (bilan de la semaine, plan appliqué, bilans sanguins), je fais la mienne.</p></div></li>
     </ul></details></div>
 </section>
@@ -294,7 +294,7 @@ var WA_NUMBER = '33762612321';
   var rd=document.getElementById('rdv-quand');
   if (t) { try { when = new Date(t).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }); } catch (e) {} }
   if (when && rd) { rd.textContent = when; }
-  var msg = "Salut Pierre, c'est " + (name || '[ton prénom]') + ' ! J\'ai lu la page, je confirme ma présence pour notre appel' + (when ? ' du ' + when : '') + '.';
+  var msg = (name ? "Salut Pierre, c'est " + name : "Salut Pierre") + ' ! J\'ai lu la page, je confirme ma présence pour notre appel' + (when ? ' du ' + when : '') + '.';
   /* Friction voulue (Pierre + SooWei, 18/12) : bouton actif seulement après 30 s sur la page.
      Le choix du témoignage par le prospect est retiré le 20/12 (SooWei : Pierre le choisit selon le profil). */
   var lu = false, att = document.getElementById('verif-attente');
@@ -304,7 +304,7 @@ var WA_NUMBER = '33762612321';
     a.classList.toggle('wait', !lu); a.setAttribute('aria-disabled', lu ? 'false' : 'true');
     a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
   }
-  var pb=document.getElementById('pas-la'); if(pb) pb.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent("Salut Pierre, c'est "+(name||'[ton prénom]')+". J'ai un empêchement pour notre appel"+(when?' du '+when:'')+', on peut le décaler ?');
+  var pb=document.getElementById('pas-la'); if(pb) pb.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent((name?"Salut Pierre, c'est "+name:"Salut Pierre")+". J'ai un empêchement pour notre appel"+(when?' du '+when:'')+', on peut le décaler ?');
   var bar=document.getElementById('barre'),cf=document.getElementById('confirmer');
   addEventListener('scroll',function(){bar.classList.toggle('show',scrollY>500&&cf.getBoundingClientRect().top>innerHeight*.8)},{passive:true});
   maj();

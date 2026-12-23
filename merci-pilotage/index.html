@@ -274,7 +274,7 @@ body{background:radial-gradient(60% 40% at 80% 0%,rgba(60,160,255,.16),transpare
       <li><div><b>Tu cherches un avis ponctuel ou un programme tout fait</b><p>L'appel sert à voir si on travaille ensemble sur 6 mois.</p></div></li>
       <li><div><b>Tu n'es pas autonome sur ton entraînement et ta nutrition</b><p>Le Pilotage ne les construit pas pour toi. Si c'est ce qui te manque, c'est l'accompagnement complet qu'il te faut.</p></div></li>
       <li><div><b>Tu ne comptes pas faire tes bilans sanguins</b><p>Tout le Pilotage repose dessus : sans bilans, on avance à l'aveugle.</p></div></li>
-      <li><div><b>Tu cherches surtout des sites ou un budget produits</b><p>Je ne vends rien et je ne recommande aucun vendeur. Ce dont tu as besoin se décide après ton bilan et ta stratégie.</p></div></li>
+      <li><div><b>Tu cherches surtout des sites ou un budget produits</b><p>Je ne vends aucun produit. L'appel porte sur ta stratégie.</p></div></li>
     </ul>
   </div>
 </section>
@@ -312,7 +312,7 @@ var WA_NUMBER = '33762612321';
     else { var m = JSON.parse(localStorage.getItem('pg_rdv_pil') || '{}'); name = m.n || ''; t = m.t || null; if (t && new Date(t) < new Date(Date.now() - 3600e3)) t = null; }
   } catch (e) {}
   if (t) { try { when = new Date(t).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }); } catch (e) {} }
-  var msg = "Salut Pierre, c'est " + (name || '[ton prénom]') + ' ! J\'ai lu la page, je confirme ma présence pour notre appel Pilotage' + (when ? ' du ' + when : '') + '.';
+  var msg = (name ? "Salut Pierre, c'est " + name : "Salut Pierre") + ' ! J\'ai lu la page, je confirme ma présence pour notre appel Pilotage' + (when ? ' du ' + when : '') + '.';
   a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
 })();
 </script>

@@ -327,6 +327,8 @@ footer p{margin:0 0 .5rem}
     <span class="eyebrow">Ce que tu reçois</span>
     <h2>Ton Protocole PG, noir sur blanc.</h2>
     <p class="lead">Un document écrit à ton nom, que tu peux relire, suivre et montrer à ton médecin.</p>
+    <p class="lead"><b class="gold">Toute la valeur de mon accompagnement premium, condensée dans un plan écrit.</b></p>
+    <figure class="pfilm"><video muted loop playsinline preload="none" data-l="/motion/pg-protocole-16x9-v2.mp4" data-p="/motion/pg-protocole-9x16-v2.mp4" data-pl="/motion/poster-protocole-16x9-v2.jpg" data-pp="/motion/poster-protocole-9x16-v2.jpg" aria-label="Visite du Protocole PG : tout ce que tu reçois"></video></figure>
     <div class="docs">
       <div>
         <div class="doc rv" aria-hidden="true">
@@ -386,7 +388,7 @@ footer p{margin:0 0 .5rem}
       <li><div><h3>Tu commandes</h3><p>Paiement sécurisé. Tu reçois ton questionnaire.</p></div></li>
       <li><div><h3>Tu remplis ton questionnaire</h3><p>Très détaillé, pour que ton protocole parte de toi et pas d'une moyenne. Si tu as un bilan sanguin récent, tu le joins.</p></div></li>
       <li><div><h3>Je construis ton protocole</h3><p>Personnellement, par écrit. Tu le reçois dans ton espace PG, sous 7 jours après ton questionnaire complet.</p></div></li>
-      <li><div><h3>Tu poses tes questions, puis tu appliques seul</h3><p>Une série de questions écrites dans les 7 jours, pour bien comprendre ton plan. Ensuite, tu avances en autonomie, avec ton espace PG pendant 30 jours et ton protocole en PDF, à garder.</p></div></li>
+      <li><div><h3>Tu poses tes questions, puis tu appliques seul</h3><p>Une série de questions écrites dans les 7 jours, pour bien comprendre ton plan. Ensuite, tu avances en autonomie, avec ton espace PG pendant 30 jours et ton plan, à garder à vie.</p></div></li>
     </ol>
   </div>
 </section>
@@ -525,7 +527,7 @@ footer p{margin:0 0 .5rem}
       <li><h3>Tes portes de sécurité et tes signaux d'arrêt</h3><span class="val"><b>Inclus</b></span><p>Ce qui doit être bon avant de démarrer et de continuer, et ce qui doit te faire arrêter.</p></li>
       <li><h3>Ton calendrier de contrôles sanguins</h3><span class="val"><b>Inclus</b></span><p>Quand refaire ta prise de sang, et quoi regarder à chaque fois.</p></li>
       <li><h3>Une série de questions écrites sur ton plan</h3><span class="val"><b>Inclus</b></span><p>Pendant 7 jours après la livraison, je réponds à tes questions pour que chaque point de ton plan soit limpide avant de l'appliquer.</p></li>
-      <li><h3>Ton espace PG pendant 30 jours</h3><span class="val"><b>Inclus</b></span><p>Ton protocole, ton tracker et le calculateur, sur ton téléphone. Ton protocole en PDF, à garder.</p></li>
+      <li><h3>Ton espace PG pendant 30 jours</h3><span class="val"><b>Inclus</b></span><p>Ton protocole, ton tracker et le calculateur, sur ton téléphone. Ton plan, à garder à vie.</p></li>
       <li><h3>La bibliothèque PG Protocol</h3><span class="val"><b>Inclus</b></span><p>Près de 50 fiches pratiques pour chaque situation.</p></li>
       <li><h3>La checklist bilan sanguin (48 points)</h3><span class="val"><b>Inclus</b></span><p>Les marqueurs à faire, et une version à montrer à ton médecin.</p></li>
       <li><h3>Molécules décodées</h3><span class="val"><b>Inclus</b></span><p>Près de 200 fiches&#8239;: bénéfices, risques, suivi à faire.</p></li>
@@ -632,5 +634,9 @@ var STRIPE_URL = 'https://buy.stripe.com/14A3cw2OSbVn1Q08UrgYU3g';
 })();
 </script>
 <script src="/assets/rouge.js" defer></script>
+<style>.pfilm{margin:1.6rem 0 2.2rem;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0c0a0c;box-shadow:0 40px 120px -40px rgba(255,90,70,.35)}.pfilm video{width:100%;height:100%;object-fit:cover;display:block}@media (max-width:700px){.pfilm{aspect-ratio:9/16;max-width:26rem;margin-inline:auto}}</style>
+<script>(function(){var v=document.querySelector('.pfilm video');if(!v)return;var p=matchMedia('(max-width:700px)').matches;v.poster=p?v.dataset.pp:v.dataset.pl;
+var go=function(){if(!v.src)v.src=p?v.dataset.p:v.dataset.l;v.play().catch(function(){})};
+if('IntersectionObserver'in window){new IntersectionObserver(function(e){e.forEach(function(x){x.isIntersecting?go():v.pause()})},{threshold:.35}).observe(v)}else go()})();</script>
 </body>
 </html>
