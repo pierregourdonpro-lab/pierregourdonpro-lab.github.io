@@ -431,7 +431,7 @@ var FORM="X5DOYL",KEY="pg_quiz_lead";
 var box=document.getElementById('quiz'),i=0,ans={},who={};
 var ORI=(new URLSearchParams(location.search).get("utm_source")||"direct").slice(0,30);
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function profil(){if(ans.cherche&&ans.cherche!=="acc")return"j";var b=ans.budget;return(b==="5000"||b==="5000p")?"a":b==="2500"?"b":"c"}
+function profil(){if(ans.cherche&&ans.cherche!=="acc")return"j";var b=ans.budget;return(b==="5000"||b==="5000p"||b==="2500")?"a":"c"}
 function codes(){return Q.filter(function(q){return!q.text&&ans[q.k]}).map(function(q){return q.k+"-"+[].concat(ans[q.k]).join(".")}).join("_")}
 function okLead(){try{return localStorage.getItem(KEY)==="1"}catch(_){return false}}
 function back(){i--;show()}
