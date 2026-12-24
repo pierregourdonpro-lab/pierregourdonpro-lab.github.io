@@ -453,6 +453,10 @@ var ORI=(function(){var o=new URLSearchParams(location.search).get("utm_source")
 document.querySelectorAll('a[href*="utm_source=offres"]').forEach(function(a){var h=a.getAttribute('href'),k=h.indexOf('#');a.href=k<0?h+ORI:h.slice(0,k)+ORI+h.slice(k)});
 function score(){var s={p:0,a:0,e:0};ans.forEach(function(a){for(var x in a.s)s[x]+=a.s[x]});
  // égalité : l'accompagnement l'emporte (on préfère un appel à une vente par défaut)
+ var v={};ans.forEach(function(a){v[a.k]=a.v});
+ // il ne veut pas investir maintenant : le plan seul, sauf s'il demande un vrai suivi ; seul = jamais l'Élite
+ if(v.invest==="plan")return v.suivi==="seul"?"p":"a";
+ if(v.suivi==="seul"&&s.e>s.a&&s.e>s.p)return s.a>s.p?"a":"p";
  var r="a";if(s.p>s.a&&s.p>=s.e)r="p";else if(s.e>s.a&&s.e>s.p)r="e";return r}
 // coordonnées avant le résultat (formulaire Tally X5DOYL) ; une seule fois par visiteur
 var FORM="X5DOYL",LBL={p:"Protocole PG",a:"Accompagnement 6 mois",e:"Élite"};
@@ -462,7 +466,7 @@ document.getElementById('cmp-open').onclick=function(e){e.preventDefault();openC
 if(location.hash==='#comparatif')openCmp(); // lien direct (ex. page Élite)
 function gate(){
  var r=score(),done=false;
- box.innerHTML='<div class="res"><span class="tag">Ton résultat est prêt</span><h3>Dis-moi où t\'envoyer ça.</h3><p>On va te donner la formule qui correspond exactement à ta situation.</p><div class="cta-row"><button class="btn" type="button" id="qlead">Voir mon résultat →</button></div><button class="qback" type="button" id="qb2">← Question précédente</button></div>';
+ box.innerHTML='<div class="res"><span class="tag">Ton résultat est prêt</span><h3>Tu le vois juste après.</h3><p>Laisse-moi ton prénom et ton e-mail : je peux te recontacter si tu as une question. Test réservé aux 18 ans et plus.</p><div class="cta-row"><button class="btn" type="button" id="qlead">Voir mon résultat →</button></div><button class="qback" type="button" id="qb2">← Question précédente</button></div>';
  document.getElementById('qb2').onclick=function(){i--;ans.length=i;show()};
  function pop(){
   if(!window.Tally){showRes();return} // le formulaire ne charge pas : on ne bloque jamais le résultat
@@ -479,8 +483,8 @@ function show(){
 }
 function showRes(){i=Q.length;showRes0()}
 function showRes0(){
- if(i>=Q.length){var r=score(),o=R[r],u=calUrl(r),b=o.btn[1]==="CAL"?u:o.btn[1],au=o.altu||(u+'#reserver');
-  box.innerHTML='<div class="res"><span class="tag">'+o.tag+'</span><h3>'+o.h+'</h3><p>'+esc(o.why)+'</p><ul>'+o.ul.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="cta-row"><a class="btn" href="'+b+'">'+o.btn[0]+'</a></div><p class="alt">'+esc(o.alt)+'<a href="'+au+'">'+o.altl+'</a></p><p class="alt"><a href="#comparatif" id="qcmp">Voir toutes les formules côte à côte</a></p><button class="qback" type="button" id="qre">Refaire le test</button></div>';
+ if(i>=Q.length){var r=score(),o=R[r],plus=r==="a"&&ans.some(function(a){return a.v==="plan"}),u=calUrl(r),b=o.btn[1]==="CAL"?u:o.btn[1],au=o.altu||(u+'#reserver');
+  box.innerHTML='<div class="res"><span class="tag">'+o.tag+'</span><h3>'+o.h+'</h3><p>'+esc(plus?"Tu cherches un vrai suivi, mais pas tout de suite. Regarde comment ça se passe, ou démarre seul avec le Protocole PG.":o.why)+'</p><ul>'+o.ul.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="cta-row"><a class="btn" href="'+b+'">'+o.btn[0]+'</a></div><p class="alt">'+esc(o.alt)+'<a href="'+au+'">'+o.altl+'</a></p><p class="alt"><a href="#comparatif" id="qcmp">Voir toutes les formules côte à côte</a></p><button class="qback" type="button" id="qre">Refaire le test</button></div>';
   document.getElementById('qcmp').onclick=function(e){e.preventDefault();openCmp()};
   document.getElementById('qre').onclick=function(){i=0;ans=[];show()};
   try{if(window.gtag)gtag('event','quiz_result',{result:r})}catch(_){}
