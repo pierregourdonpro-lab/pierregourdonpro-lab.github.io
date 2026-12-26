@@ -415,8 +415,13 @@ var Q=[
  {t:"Ta situation pro aujourd'hui ?",k:"pro",note:"Ton plan s'adapte à ton rythme de vie.",o:[["Salarié","sal"],["Cadre ou poste à responsabilité","cadre"],["Indépendant ou chef d'entreprise","indep"],["Étudiant","etu"],["Autre","autre"]]},
  {t:"Tes horaires de travail ?",k:"horaires",o:[["Fixes, en journée","fixe"],["Décalés ou de nuit","decale"],["Variables, avec des déplacements","variable"],["Je gère mon emploi du temps","libre"]]},
  {t:"Pour que ton plan soit réaliste : quel budget comptes-tu investir dans ta transformation sur les 6 prochains mois ?",k:"budget",note:"Il n'y a pas de bonne réponse : ton plan s'adapte à ce que tu peux mettre.",o:[["Moins de 500 €","500"],["500 à 1 000 €","1000"],["1 000 à 2 500 €","2500"],["2 500 à 5 000 €","5000"],["Plus de 5 000 €","5000p"]]},
- {t:"Si c'est le bon accompagnement pour toi, es-tu prêt à démarrer rapidement ?",k:"pret",o:[["Oui","oui"],["Pas encore, je me renseigne","renseigne"]]}
+ {t:"Si c'est le bon accompagnement pour toi, es-tu prêt à démarrer rapidement ?",k:"pret",o:[["Oui","oui"],["Pas encore, je me renseigne","renseigne"]]},
+ // rattrapage du budget (règle du 22/12) : jamais écarté sur la case seule
+ {t:"Le budget que tu as indiqué, c'est :",k:"budget2",note:"Il n'y a pas de bonne réponse. Dis-moi juste où tu en es.",si:rattrapage,o:[["Mon maximum pour les 6 mois","max"],["Ce que je peux mettre pour commencer","debut"]]}
 ];
+// accompagnement voulu, moins de 1 000 €, prêt à démarrer, pas étudiant
+function rattrapage(){return ans.cherche==="acc"&&(ans.budget==="500"||ans.budget==="1000")&&ans.pret==="oui"&&ans.pro!=="etu"}
+function vue(q){return!q.si||q.si()}
 var OBJ={gras:"perdre du gras",muscle:"prendre du muscle",recompo:"perdre du gras et prendre du muscle",energie:"retrouver énergie et performance"};
 var BLOC={
  stagne:"Ton corps s'est adapté. Tu refais ce qui a marché au début, et ça ne suffit plus.",
@@ -431,13 +436,15 @@ var FORM="X5DOYL",KEY="pg_quiz_lead";
 var box=document.getElementById('quiz'),i=0,ans={},who={};
 var ORI=(new URLSearchParams(location.search).get("utm_source")||"direct").slice(0,30);
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function profil(){if(ans.cherche&&ans.cherche!=="acc")return"j";var b=ans.budget;return(b==="5000"||b==="5000p"||b==="2500")?"a":"c"}
-function codes(){return Q.filter(function(q){return!q.text&&ans[q.k]}).map(function(q){return q.k+"-"+[].concat(ans[q.k]).join(".")}).join("_")}
+function profil(){if(ans.cherche&&ans.cherche!=="acc")return"j";var b=ans.budget;return(b==="5000"||b==="5000p"||b==="2500"||(rattrapage()&&ans.budget2==="debut"))?"a":"c"}
+function codes(){return Q.filter(function(q){return!q.text&&vue(q)&&ans[q.k]}).map(function(q){return q.k+"-"+[].concat(ans[q.k]).join(".")}).join("_")}
 function okLead(){try{return localStorage.getItem(KEY)==="1"}catch(_){return false}}
-function back(){i--;show()}
+function back(){do{i--}while(i>0&&!vue(Q[i]));show()}
 function show(){
+ while(i<Q.length&&!vue(Q[i]))i++;
+ var N=Q.filter(vue).length+1;
  if(i>=Q.length){okLead()?result():gate();return}
- var q=Q[i],h='<div class="qbar"><i style="width:'+(i/Q.length*100)+'%"></i></div><div class="qstep">Question '+(i+1)+' sur '+(Q.length+1)+'</div><h3>'+esc(q.t)+'</h3>';
+ var q=Q[i],h='<div class="qbar"><i style="width:'+(i/(N-1)*100)+'%"></i></div><div class="qstep">Question '+(i+1)+' sur '+N+'</div><h3>'+esc(q.t)+'</h3>';
  if(q.note)h+='<p class="muted small">'+esc(q.note)+'</p>';
  if(q.text)h+='<textarea id="qt" maxlength="300" placeholder="En une phrase, ce qui te pousse à t\'y mettre maintenant">'+esc(ans[q.k]||"")+'</textarea><div class="cta-row"><button class="btn" type="button" id="qn">Suivant →</button></div>';
  else if(q.multi)h+='<p class="muted small">Plusieurs choix possibles.</p><div class="opts">'+q.o.map(function(o,j){var on=(ans[q.k]||[]).indexOf(o[1])>=0;return'<button type="button" aria-pressed="'+on+'" data-j="'+j+'"'+(on?' style="border-color:var(--gold);background:rgba(255,181,71,.08)"':'')+'>'+(on?'✓ ':'')+esc(o[0])+'</button>'}).join("")+'</div><div class="cta-row"><button class="btn" type="button" id="qn">Suivant →</button></div>';
@@ -456,8 +463,8 @@ function show(){
 function minor(){ans={};box.innerHTML='<div class="res"><span class="tag">Désolé</span><h3>Ce programme est réservé aux majeurs.</h3><p>Reviens quand tu auras 18 ans. Aucune de tes réponses n\'a été enregistrée.</p></div>'}
 // coordonnées avant le résultat : formulaire Tally X5DOYL (même que /offres/), source=quiz
 function gate(){
- var done=false;
- box.innerHTML='<div class="qbar"><i style="width:'+(Q.length/(Q.length+1)*100)+'%"></i></div><div class="qstep">Question '+(Q.length+1)+' sur '+(Q.length+1)+'</div><div class="res"><span class="tag">Ta roadmap est prête</span><h3>Où t\'envoyer ta roadmap&#8239;?</h3><p>Tu la vois tout de suite à l\'écran.</p><div class="cta-row"><button class="btn" type="button" id="qlead">Voir ma roadmap →</button></div><button class="qback" type="button" id="qb2">← Question précédente</button></div>';
+ var done=false,N=Q.filter(vue).length+1;
+ box.innerHTML='<div class="qbar"><i style="width:'+((N-1)/N*100)+'%"></i></div><div class="qstep">Question '+N+' sur '+N+'</div><div class="res"><span class="tag">Ta roadmap est prête</span><h3>Où t\'envoyer ta roadmap&#8239;?</h3><p>Tu la vois tout de suite à l\'écran.</p><div class="cta-row"><button class="btn" type="button" id="qlead">Voir ma roadmap →</button></div><button class="qback" type="button" id="qb2">← Question précédente</button></div>';
  document.getElementById('qb2').onclick=back;
  function pop(){
   if(!window.Tally){result();return} // le formulaire ne charge pas : on ne bloque jamais le résultat
@@ -484,7 +491,7 @@ function result(){
   h+='<h4>La suite pour toi</h4><p>Tu cherches un plan clair, à suivre de ton côté. C\'est exactement le Protocole PG&#8239;: ton plan complet, construit sur ta situation, sans appel.</p><div class="cta-row"><a class="btn" href="/protocole/?utm_source=quiz&amp;utm_campaign=roadmap-j&amp;utm_term='+encodeURIComponent(ORI)+'">Découvrir le Protocole PG →</a></div></div>';
   box.innerHTML=h;
  }else if(p==="c"){
-  h+='<h4>La suite pour toi</h4><p>Commence par les bases, gratuitement&#8239;: sur ma chaîne YouTube, je décortique chaque semaine l\'entraînement, la nutrition, les bilans sanguins et l\'optimisation.</p><div class="cta-row"><a class="btn" href="'+YT+'" target="_blank" rel="noopener">Voir les vidéos →</a></div><p class="alt">Tu as laissé ton WhatsApp&#8239;? Je t\'écris pour voir avec toi la suite la plus adaptée.</p></div>';
+  h+='<h4>La suite pour toi</h4><p>Avec ce budget, le plus utile, c\'est le Protocole PG&#8239;: ton plan complet, construit sur ta situation, à suivre de ton côté, sans appel.</p><div class="cta-row"><a class="btn" href="/protocole/?utm_source=quiz&amp;utm_campaign=roadmap-c&amp;utm_term='+encodeURIComponent(ORI)+'">Découvrir le Protocole PG →</a></div><p class="alt">Tu préfères commencer gratuitement&#8239;? <a href="'+YT+'" target="_blank" rel="noopener">Regarde mes vidéos</a>.</p><p class="alt">Tu as laissé ton WhatsApp&#8239;? Je t\'écris pour voir avec toi la suite la plus adaptée.</p></div>';
   box.innerHTML=h;
  }else{
   h+='<h4>On en parle&#8239;?</h4><p>'+(p==="a"?"En appel, on transforme ta roadmap en plan précis pour toi. Je te dis franchement si je peux t'aider et comment.":"En appel, on regarde ta roadmap ensemble et on voit comment tu peux avancer en autonomie, avec un regard extérieur régulier.")+'</p>'+
