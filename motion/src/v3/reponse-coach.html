@@ -1,0 +1,43 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Réponse : coach vs PG Protocol</title><link rel="stylesheet" href="kit.css"><style>
+.com{width:600px;padding:24px 26px;border-radius:22px;background:linear-gradient(180deg,#221c1c,#141114);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,170,80,.22),0 30px 60px -18px #000;font-size:30px;line-height:1.35;text-align:left}
+.land .com{width:760px}
+.com small{display:block;font-size:20px;color:#9C9388;margin-bottom:10px;font-family:'IBM Plex Mono';letter-spacing:.04em}
+.cmp{width:650px;padding:24px 28px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,170,80,.16);text-align:left}
+.land .cmp{width:900px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.cmp p{font-size:28px;color:#8f867c;position:relative;width:max-content;max-width:100%}
+.cmp p u{position:absolute;left:0;top:54%;height:3px;width:100%;background:#8f867c;transform-origin:left;text-decoration:none}
+.cmp b{display:block;font:800 37px/1.15 Archivo;letter-spacing:-.02em;margin-top:8px;background:linear-gradient(115deg,#FFC067,#FF5A1F 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.land .cmp b{margin:0;text-align:right}
+.hd{font:600 22px 'IBM Plex Mono';letter-spacing:.08em;color:#C9BFB3;width:max-content}
+.port .nb{font-size:118px}
+.sig{font:600 24px 'IBM Plex Mono';letter-spacing:.06em;color:#C9BFB3;width:max-content}
+</style><body>
+<canvas id="bg"></canvas><div id="stage"><div id="world"></div></div><div id="vg"></div>
+<script src="logo.js"></script><script>const DUR=32;</script><script src="kit.js"></script><script>
+start(t=>{drawBg(t,[[W*.5,H*pick(.5,.55),H*.55,.2*seg(t,.3,2)*(1-seg(t,31,31.9))]]);grain()});
+/* 1. le commentaire */
+title("On m'a écrit ça :",0,pick(-200,-330),.2,3.3,'',pick(64,66));
+fade('com','<small>COMMENTAIRE</small>« Avec l\'IA, dans un temps très proche, les coachs à distance ne serviront plus à rien. »',0,pick(40,-40),.7,3.4);
+/* 2. il a raison */
+title("Sur le fond,|*il *a *raison.",0,pick(-60,-120),3.7,7.2,'',pick(84,86));
+fade('s','Un programme copié-collé,<br>l\'IA le fera mieux, et gratuitement.',0,pick(120,120),4.4,7.2);
+/* 3. pas coach */
+title("Mais je ne suis|*pas *coach.",0,pick(-20,-40),7.5,10.3,'',pick(92,96));
+/* 4. comparaison */
+const R=[['Programme + diète','Stratégie biologique complète'],['Part d\'un modèle','Part de tes données'],['Entraînement + assiette','Protocoles, biohacking, sommeil, récupération'],['Le résultat du moment','Construit par phases, pour durer']];
+fade('hd','COACH CLASSIQUE  ·  MON APPROCHE',0,pick(-250,-470),10.6,19.4);
+const y0=pick(-160,-290),gap=pick(105,200);
+R.forEach(([a,b],i)=>{const t0=10.9+i*1.9,d=fade('cmp',`<p>${a}<u></u></p><b>${b}</b>`,0,y0+i*gap,t0,19.4),u=d.querySelector('u'),bb=d.querySelector('b');
+ T.push(t=>{u.style.transform=`scaleX(${seg(t,t0+.5,t0+1,'out')})`;bb.style.opacity=seg(t,t0+.7,t0+1.3,'out')})});
+/* 5. le vrai problème */
+title("L'info n'a jamais été|*le *problème.",0,pick(-150,-260),19.7,24,'',pick(70,70));
+['Appliquer à ton cas','Exécuter chaque semaine','Piloter quand ça bouge'].forEach((c,i)=>fade('chip',c,0,pick(10,-40)+i*pick(78,100),20.6+i*.5,24));
+/* 6. preuve */
+const nb=fade('nb','46 → 96 kg',0,pick(-110,-120),24.2,27.7);
+fade('s','Tout testé et documenté sur moi.<br><b style="color:#FFB547">+500 protocoles · +80 hommes accompagnés</b>',0,pick(90,110),24.8,27.7);
+/* 7. fin */
+title("Ça, ça ne se|*copie-colle *pas.",0,pick(-150,-230),27.9,31.4,'',pick(80,84));
+const ct=add('cta','Commente PG<u></u>');track(ct,[[28.6,{y:pick(40,20),s:.7,o:0}],[29.3,{s:1,o:1},'sp'],[31.3,{}],[31.8,{s:.96,o:0},'in']]);T.push(t=>ct.querySelector('u').style.transform=`translateX(${lerp(-110,110,seg(t,29.3,30.5))}%)`);
+fade('fine','ou écris-moi en DM',0,pick(130,140),29.4,31.5);
+fade('sig','PIERRE GOURDON · PG PROTOCOL',0,pick(250,480),29.6,31.6);
+</script></body></html>
