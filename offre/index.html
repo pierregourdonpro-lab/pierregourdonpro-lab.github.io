@@ -75,6 +75,10 @@ p { margin: 0 0 1rem; }
 body.show-price #prix { display: block; }
 body.show-price #reveal { display: none; }
 .reveal-btn { display: inline-block; background: var(--gold); color: var(--on-gold); border: 0; border-radius: 999px; padding: 1rem 1.8rem; font-family: var(--body); font-weight: 600; font-size: 1.05rem; cursor: pointer; }
+.echeances { display: grid; gap: .6rem; margin-top: 1.4rem; }
+.echeances a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; padding: .8rem 1.2rem; border: 1px solid rgba(255,181,71,.35); border-radius: 14px; background: rgba(255,140,40,.06); color: var(--fg); text-decoration: none; font-variant-numeric: tabular-nums; transition: background .2s, border-color .2s; }
+.echeances a:hover, .echeances a:focus-visible { background: rgba(255,140,40,.16); border-color: var(--gold); }
+.echeances b { color: var(--gold); white-space: nowrap; } .echeances span { text-align: right; }
 .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
 .price { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.8rem; }
 .price.main { border-color: var(--gold); background: var(--surface2); }
@@ -285,23 +289,24 @@ html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
   </div>
   <div id="reveal"><button class="reveal-btn" type="button" onclick="document.body.classList.add('show-price')">Voir l'investissement</button></div>
     <div id="prix">
-      <div class="data" style="margin:0 0 1rem"><span style="color:var(--fg)">Jusqu'au 31 décembre, PG Protocol IA et la communauté privée sont inclus au tarif actuel. Au 1er janvier, le tarif évolue.</span></div>
       <div class="price main tier">
         <span class="eyebrow">L'accompagnement complet · 6 mois</span>
-        <span class="amount">5 000 € <small>en une fois</small></span>
-        <ul><li>Suivi complet, ajustements à chaque étape, visios dès que c'est utile</li><li>Garantie : je t'accompagne jusqu'à ton objectif écrit au contrat</li><li>Espace client, tracker et ressources à vie</li></ul>
-        <a class="pay" href="https://buy.stripe.com/aFa8wQ89c2kN2U40nVgYU2q" target="_blank" rel="noopener">Je démarre · 5 000 €</a>
+        <span class="amount">6 500 € <small>en une fois</small></span>
+        <ul><li>Suivi complet, ajustements à chaque étape, visios dès que c'est utile</li><li>Garantie : je t'accompagne jusqu'à ton objectif écrit au contrat</li><li>PG Protocol IA et communauté privée incluses pendant les 6 mois</li><li>Espace client, tracker et ressources à vie</li></ul>
+        <a class="pay" href="https://buy.stripe.com/5kQ4gA4X0e3vcuEb2zgYU3a" target="_blank" rel="noopener">Je démarre · 6 500 €</a>
       </div>
 
       <div class="price tier hidden" id="t2">
         <span class="eyebrow">Le même accompagnement, étalé</span>
-        <span class="amount">6 000 € <small>en prélèvement automatique, de 2 à 6 fois</small></span>
-        <ul><li>1er prélèvement aujourd'hui, arrêt automatique après le dernier</li><li>Ajustement de 20 % : je prends en charge le risque et la gestion sur la durée</li></ul>
-        <a class="pay" href="https://buy.stripe.com/aFa9AU614bVncuE8UrgYU2O" target="_blank" rel="noopener">2 × 3 000 €</a>
-        <a class="pay" href="https://buy.stripe.com/fZufZidtw1gJ9is0nVgYU2P" target="_blank" rel="noopener">3 × 2 000 €</a>
-        <a class="pay" href="https://buy.stripe.com/fZu3cwahk2kNamw3A7gYU2Q" target="_blank" rel="noopener">4 × 1 500 €</a>
-        <a class="pay" href="https://buy.stripe.com/7sYcN6blof7z2U4daHgYU2R" target="_blank" rel="noopener">5 × 1 200 €</a>
-        <a class="pay" href="https://buy.stripe.com/6oUfZigFIf7zcuE2w3gYU2J" target="_blank" rel="noopener">6 × 1 000 €</a>
+        <span class="amount">7 800 € <small>en prélèvement automatique, de 2 à 6 fois</small></span>
+        <ul><li>1er prélèvement aujourd'hui, plus élevé : il couvre ton démarrage (onboarding, stratégie, plans)</li><li>Puis un prélèvement par mois, arrêt automatique après le dernier</li><li>Ajustement de 20 % : je prends en charge le risque et la gestion sur la durée</li></ul>
+        <div class="echeances">
+          <a href="https://buy.stripe.com/eVq4gAfBEbVnfGQ1rZgYU3b" target="_blank" rel="noopener"><b>En 2 fois</b><span>4 400 € puis 3 400 €</span></a>
+          <a href="https://buy.stripe.com/5kQcN60GKaRj1Q06MjgYU3c" target="_blank" rel="noopener"><b>En 3 fois</b><span>3 000 € puis 2 × 2 400 €</span></a>
+          <a href="https://buy.stripe.com/8x214ogFIaRj1Q00nVgYU3d" target="_blank" rel="noopener"><b>En 4 fois</b><span>2 400 € puis 3 × 1 800 €</span></a>
+          <a href="https://buy.stripe.com/dRm9AUexA9Nf7akdaHgYU3e" target="_blank" rel="noopener"><b>En 5 fois</b><span>1 800 € puis 4 × 1 500 €</span></a>
+          <a href="https://buy.stripe.com/fZubJ29dgbVndyI9YvgYU3f" target="_blank" rel="noopener"><b>En 6 fois</b><span>1 800 € puis 5 × 1 200 €</span></a>
+        </div>
       </div>
 
 
