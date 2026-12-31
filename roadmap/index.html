@@ -368,6 +368,14 @@ html { scroll-behavior: smooth; }
 .res h4{font-family:var(--display);font-size:1.15rem;margin:1.6rem 0 .5rem}
 .res ol{margin:0 0 1rem;padding-left:1.3rem}.res ol li{margin-bottom:.7rem}
 .blk{padding:1.1rem 1.2rem;border-left:3px solid var(--gold);background:rgba(201,164,92,.07);margin:1rem 0}
+/* vidéo du blocage : le lecteur de l'accueil (premium.css), en vertical */
+.cine{position:relative;margin:1.2rem auto;max-width:19rem;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0c0a0c;box-shadow:0 0 0 1px rgba(255,255,255,.09)}
+.cine video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cine button{position:absolute;right:12px;bottom:12px;min-width:44px;height:44px;padding:0;border:0;border-radius:22px;cursor:pointer;background:rgba(9,8,10,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F4EEE4;display:flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.cine button::before{content:"";width:12px;height:14px;border:solid currentColor;border-width:0 4px;box-sizing:border-box}
+.cine.stop button::before{border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor;height:0;box-sizing:content-box;width:0;margin-left:3px}
+.cine.fini button{padding:0 1.1rem 0 .9rem}
+.cine button:focus-visible{outline:3px solid #F4EEE4;outline-offset:-3px}
 .quiz textarea{width:100%;min-height:6rem;padding:.9rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
 .small{font-size:.85rem}
 </style>
@@ -425,12 +433,24 @@ var BLOC={
  energie:"Tu ne peux pas construire un physique sur une récupération à moitié vide. On commence par là.",
  plan:"Tu n'as pas un problème de motivation, tu as un problème de plan.",
  temps:"Il te faut moins de séances, mais mieux construites."};
+// Vidéo du blocage. [seconde d'arrêt quand la suite n'est pas un appel (profils j et c) : la dernière phrase parle d'appel ; texte pour les lecteurs d'écran]
+var FILM={
+ stagne:[17.4,"Tu forces, et rien ne bouge. Ton corps connaît ta routine par cœur. Il n'a plus de raison de changer. Change une chose à la fois, et regarde ce que ça donne. Pas plus dur. Plus précis."],
+ ventre:[17.9,"Tu te bouges, et le ventre reste là. Normal. Une séance, c'est une heure. Il reste les 23 autres : ce que tu manges, comment tu dors. Ton ventre se joue sur toute ta journée. Tout compte."],
+ energie:[16,"Tu te lèves déjà fatigué. Ton corps se recharge quand tu dors. Mal dormi ? Tu démarres à plat. Forcer plus te vide plus vite. Recharge d'abord. Force ensuite."],
+ plan:[19,"Tu ne sais pas quoi faire ? Dix vidéos, dix avis différents. Tu essaies tout, rien ne tient. Un plan te dit quoi faire lundi, et ce que tu peux oublier. Une chose après l'autre."],
+ temps:[15.9,"Tes journées sont déjà pleines. Un plan trop gros, ça déborde. Tu rates une séance, puis tu lâches. Compte le temps que tu as vraiment. Peu de temps. Bien placé."]};
 var ESSAI={appli:"un programme ou une appli",coach:"un coach",regime:"un régime strict",protocole:"un protocole d'optimisation avancé"};
 var CAL={a:"https://calendly.com/pgsarms/appel-de-protocole",b:"https://calendly.com/pgsarms/appel-pilotage-pg-protocol"};
 var YT="https://www.youtube.com/@pgsarms";
 var FORM="X5DOYL",KEY="pg_quiz_lead";
 var box=document.getElementById('quiz'),i=0,ans={},who={};
 var ORI=(new URLSearchParams(location.search).get("utm_source")||"direct").slice(0,30);
+// compteur anonyme (pg-compteur) : la dernière étape atteinte et la provenance. Jamais une réponse, un nom ni un cookie.
+var VISITE=Math.random().toString(36).slice(2,12),loin=-1,etape="",dit="";
+function compte(){if(etape===dit)return;dit=etape;try{navigator.sendBeacon("https://pg-compteur.pierregourdonpro.workers.dev/q",JSON.stringify({id:VISITE,e:etape,o:ORI}))}catch(_){}}
+function pas(n,e){if(n>loin){loin=n;etape=e;if(!n||n>=Q.length)compte()}}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")compte()});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 // tranches de Pierre (28/12) : moins de 1 000 € = Protocole PG, 1 000-2 500 € = appel Pilotage, 2 500 € et plus = appel accompagnement (Pilotage en repli à l'oral)
 function profil(){if(ans.cherche&&ans.cherche!=="acc")return"j";var b=ans.budget;return(b==="5000"||b==="5000p")?"a":b==="2500"?"b":"c"}
@@ -441,7 +461,8 @@ function show(){
  while(i<Q.length&&!vue(Q[i]))i++;
  var N=Q.filter(vue).length+1;
  if(i>=Q.length){okLead()?result():gate();return}
- var q=Q[i],h='<div class="qbar"><i style="width:'+(i/(N-1)*100)+'%"></i></div><div class="qstep">Question '+(i+1)+' sur '+N+'</div><h3>'+esc(q.t)+'</h3>';
+ var q=Q[i];pas(i,q.k);
+ var h='<div class="qbar"><i style="width:'+(i/(N-1)*100)+'%"></i></div><div class="qstep">Question '+(i+1)+' sur '+N+'</div><h3>'+esc(q.t)+'</h3>';
  if(q.note)h+='<p class="muted small">'+esc(q.note)+'</p>';
  if(q.text)h+='<textarea id="qt" maxlength="300" placeholder="En une phrase, ce qui te pousse à t\'y mettre maintenant">'+esc(ans[q.k]||"")+'</textarea><div class="cta-row"><button class="btn" type="button" id="qn">Suivant →</button></div>';
  else if(q.multi)h+='<p class="muted small">Plusieurs choix possibles.</p><div class="opts">'+q.o.map(function(o,j){var on=(ans[q.k]||[]).indexOf(o[1])>=0;return'<button type="button" aria-pressed="'+on+'" data-j="'+j+'"'+(on?' style="border-color:var(--gold);background:rgba(255,181,71,.08)"':'')+'>'+(on?'✓ ':'')+esc(o[0])+'</button>'}).join("")+'</div><div class="cta-row"><button class="btn" type="button" id="qn">Suivant →</button></div>';
@@ -457,10 +478,10 @@ function show(){
   i++;show();box.scrollIntoView({block:"nearest"})}});
  if(q.multi)document.getElementById('qn').onclick=function(){if(!(ans[q.k]||[]).length)ans[q.k]=["rien"];i++;show()};
 }
-function minor(){ans={};box.innerHTML='<div class="res"><span class="tag">Désolé</span><h3>Ce programme est réservé aux majeurs.</h3><p>Reviens quand tu auras 18 ans. Aucune de tes réponses n\'a été enregistrée.</p></div>'}
+function minor(){ans={};etape=dit;box.innerHTML='<div class="res"><span class="tag">Désolé</span><h3>Ce programme est réservé aux majeurs.</h3><p>Reviens quand tu auras 18 ans. Aucune de tes réponses n\'a été enregistrée.</p></div>'}
 // coordonnées avant le résultat : formulaire Tally X5DOYL (même que /offres/), source=quiz
 function gate(){
- var done=false,N=Q.filter(vue).length+1;
+ var done=false,N=Q.filter(vue).length+1;pas(Q.length,"contact");
  box.innerHTML='<div class="qbar"><i style="width:'+((N-1)/N*100)+'%"></i></div><div class="qstep">Question '+N+' sur '+N+'</div><div class="res"><span class="tag">Ta roadmap est prête</span><h3>Où t\'envoyer ta roadmap&#8239;?</h3><p>Tu la vois tout de suite à l\'écran.</p><div class="cta-row"><button class="btn" type="button" id="qlead">Voir ma roadmap →</button></div><button class="qback" type="button" id="qb2">← Question précédente</button></div>';
  document.getElementById('qb2').onclick=back;
  function pop(){
@@ -475,14 +496,28 @@ function gate(){
 }
 function calUrl(p){var u=CAL[p]+"?hide_gdpr_banner=1&background_color=121014&text_color=f4eee4&primary_color=ff7a2a&utm_source=quiz&utm_medium=roadmap&utm_campaign=roadmap-"+p+"&utm_term="+encodeURIComponent(ORI)+"&utm_content="+encodeURIComponent(codes().slice(0,200));
  if(typeof who.name==="string"&&who.name)u+="&name="+encodeURIComponent(who.name);if(typeof who.email==="string"&&who.email)u+="&email="+encodeURIComponent(who.email);return u}
+// se lance seule quand elle arrive au milieu de l'écran, joue une fois ; « stop » : seconde d'arrêt, 0 = jusqu'au bout
+function film(stop){
+ var f=box.querySelector('.cine'),v=f.querySelector('video'),b=f.querySelector('button'),user=matchMedia('(prefers-reduced-motion: reduce)').matches,vis=false,fini=false;
+ function etat(){f.classList.toggle('stop',v.paused);f.classList.toggle('fini',fini);b.textContent=fini?'Revoir':'';b.setAttribute('aria-label',fini?'Revoir la vidéo':v.paused?'Lire la vidéo':'Mettre la vidéo en pause')}
+ function sync(){if(vis&&!user&&!fini){if(!v.getAttribute('src'))v.src=v.dataset.src;var p=v.play();if(p)p.catch(etat)}else v.pause()}
+ function fin(){fini=true;v.pause();if(stop)v.currentTime=stop;etat()}
+ v.muted=true;v.addEventListener('play',etat);v.addEventListener('pause',etat);v.addEventListener('ended',fin);
+ v.addEventListener('timeupdate',function(){if(stop&&!fini&&v.currentTime>=stop)fin()});
+ v.addEventListener('error',function(){b.remove()}); // l'image d'attente reste, rien ne bouge dans la page
+ b.addEventListener('click',function(){if(fini){fini=false;user=false;v.currentTime=0}else user=!v.paused;vis=true;sync()});
+ etat();
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting;sync()},{rootMargin:'-49% 0px'}).observe(f);else{vis=true;sync()}
+}
 function result(){
- i=Q.length;var p=profil(),ess=(ans.essai||[]).filter(function(x){return ESSAI[x]}).map(function(x){return ESSAI[x]});
+ i=Q.length;var p=profil(),bl=BLOC[ans.bloc]?ans.bloc:"plan",ess=(ans.essai||[]).filter(function(x){return ESSAI[x]}).map(function(x){return ESSAI[x]});
  var s1=ans.seances==="0"||ans.seances==="12"||ans.anc==="0"?"Tu pars d'une base légère : 3 séances bien construites par semaine suffisent pour démarrer.":"Tu as déjà du volume : garde-le, c'est la structure qu'il faut changer.";
  if(ans.dispo==="3")s1+=" Avec moins de 3 h par semaine, chaque séance doit compter.";
  var s2=ans.bilan==="recent"?"Tu as un bilan sanguin récent : c'est ta base de départ, il faut le lire avec ton objectif en tête.":"Un bilan sanguin complet avant toute décision. C'est la base de tout ce qu'on fait au PG Protocol.";
  var s3=ess.length?"Tu as déjà essayé "+ess.join(", ")+" : sans ajustements réguliers, un plan finit dans un tiroir.":"Un plan qui marche, c'est un plan qu'on ajuste chaque semaine en fonction de tes résultats.";
  var h='<div class="res"><span class="tag">Ta roadmap</span><h3>'+(who.name&&typeof who.name==="string"?esc(who.name)+", voici":"Voici")+' ta roadmap pour '+esc(OBJ[ans.obj]||"avancer")+'.</h3>'+
-  '<h4>Ton blocage n°1</h4><div class="blk">'+esc(BLOC[ans.bloc]||BLOC.plan)+'</div>'+
+  '<h4>Ton blocage n°1</h4><div class="blk">'+esc(BLOC[bl])+'</div>'+
+   '<figure class="cine" aria-live="off"><video muted playsinline preload="none" poster="/motion/poster-quiz-'+bl+'-9x16-v1.jpg" data-src="/motion/pg-quiz-'+bl+'-9x16-v1.mp4" aria-label="Vidéo sans son. '+esc(FILM[bl][1])+'"></video><button type="button"></button></figure>'+
   '<h4>Tes 3 étapes</h4><ol><li><b>Faire le point.</b> '+esc(s1)+'</li><li><b>Mesurer avant d\'agir.</b> '+esc(s2)+'</li><li><b>Un plan suivi, pas un plan de plus.</b> '+esc(s3)+'</li></ol>';
  if(p==="j"){
   h+='<h4>La suite pour toi</h4><p>Tu cherches un plan clair, à suivre de ton côté. C\'est exactement le Protocole PG&#8239;: ton plan complet, construit sur ta situation, sans appel.</p><div class="cta-row"><a class="btn" href="/protocole/?utm_source=quiz&amp;utm_campaign=roadmap-j&amp;utm_term='+encodeURIComponent(ORI)+'">Découvrir le Protocole PG →</a></div></div>';
@@ -503,8 +538,9 @@ function result(){
   var s=document.createElement('script');s.src="https://assets.calendly.com/assets/external/widget.js";s.async=true;document.body.appendChild(s);
   box.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){if(b.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.appendChild(f)})});
  }
+ film(p==="j"||p==="c"?FILM[bl][0]:0);
  box.scrollIntoView({block:"start"});
- try{if(window.gtag)gtag('event','quiz_roadmap_result',{profil:p})}catch(_){}
+ pas(Q.length+1,"fin-"+p);
 }
 show();
 })();
