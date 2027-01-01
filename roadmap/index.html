@@ -413,13 +413,14 @@ h4.fam{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transf
 .cine button:focus-visible{outline:3px solid #F4EEE4;outline-offset:-3px}
 @media print{.cine{display:none}}
 </style>
+<style>@media(max-width:600px){.quiz .results{grid-template-columns:1fr!important}}</style>
 </head>
 <body>
 <header class="wrap wide hero noprint">
   <div class="brand"><b class="has-logo"><svg class="pg-logo" viewBox="0 0 1642 302" role="img" aria-label="PG SARMS"><defs><linearGradient id="pgLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold,#FFB547)"/><stop offset="1" style="stop-color:var(--a2,var(--gold,#FF5A1F))"/></linearGradient></defs><path class="pg" d="M68,4c26.71-.07,53.43-.12,80.14-.16c12.4-.01,24.81-.03,37.21-.07c10.82-.03,21.64-.05,32.45-.05c5.73-.01,11.45-.02,17.17-.04c5.4-.02,10.8-.02,16.2-.02c1.97,0,3.94-.01,5.91-.02c23.37-.13,45.31,3.37,63.11,19.92C331.24,35.2,338.53,51.87,339,68c.04,.46,.04,.46,.22,2.77c1.46,30.78-11.85,63.52-32.22,86.23c-17.28,18.32-41.34,26.27-66.14,27.11c-3.62,.05-7.23,.08-10.85,.1c-1.38,0-2.76,.01-4.14,.03c-3.72,.02-7.44,.04-11.15,.06c-3.9,.03-7.8,.05-11.7,.08c-7.36,.05-14.73,.09-22.09,.14c-8.4,.05-16.79,.1-25.18,.16c-17.25,.11-34.5,.22-51.75,.32c-.22,.84-.44,1.69-.66,2.56c-2.07,7.99-4.15,15.98-6.23,23.96c-1.06,4.11-2.13,8.21-3.19,12.32c-1.03,3.97-2.06,7.94-3.1,11.91c-.39,1.5-.78,3.01-1.17,4.52c-.55,2.13-1.1,4.25-1.66,6.37c-.31,1.21-.62,2.42-.95,3.66c-1.2,4.27-2.63,8.48-4.04,12.7c-27.33,0-54.67,0-82,0c2.53-10.73,5.11-21.44,7.95-32.09c.37-1.41,.75-2.81,1.12-4.22c.79-2.99,1.58-5.97,2.38-8.96c2.15-8.08,4.28-16.17,6.42-24.25c.11-.42,.11-.42,.66-2.5c4.31-16.33,8.57-32.68,12.78-49.04c.17-.65,.34-1.3,.51-1.96c4.7-18.27,9.34-36.56,13.96-54.85c.5-1.99,1-3.97,1.5-5.95c2.21-8.77,4.42-17.54,6.62-26.32c.92-3.64,1.83-7.27,2.75-10.91c.42-1.68,.84-3.37,1.26-5.05c.59-2.34,1.18-4.69,1.77-7.03c.16-.65,.32-1.3,.49-1.97C63.21,19.87,65.64,11.94,68,4Zm65,65c-1.39,5.27-2.78,10.53-4.16,15.8c-.47,1.78-.95,3.57-1.42,5.36c-.68,2.58-1.36,5.16-2.04,7.75c-.1,.39-.1,.39-.63,2.39c-.4,1.51-.79,3.02-1.18,4.53c-.38,1.46-.77,2.92-1.16,4.37c-.9,3.42-1.41,6.24-1.41,9.8c14.87,.07,29.75,.12,44.62,.16c6.91,.01,13.81,.03,20.72,.07c6.66,.03,13.33,.05,19.99,.05c2.55,.01,5.09,.02,7.63,.04c3.56,.02,7.13,.02,10.69,.02c1.05,.01,2.1,.02,3.18,.03c7.86-.03,13.79-1.35,19.83-6.83c6.47-7.43,8.95-20.83,9.51-30.46c-.35-4.76-1.67-7.87-5.17-11.08c-3.43-1.64-6.15-2.25-9.93-2.24c-.97,0-1.93-.01-2.93-.01c-1.04,.01-2.09,.02-3.17,.02c-1.12,0-2.23,0-3.37,0c-3.68,0-7.35,.02-11.03,.03c-2.54,.01-5.09,.01-7.64,.01c-6.02,.01-12.04,.03-18.06,.05c-6.86,.02-13.72,.03-20.57,.04c-14.1,.02-28.2,.06-42.3,.1Z"/><path class="sm" d="M1199.58,45.88c.4,0,.4,0,2.43,.01c.84,0,1.68,0,2.54,0c2.79,0,5.57,0,8.36,.01c1.93,0,3.85,.01,5.78,.01c5.08,0,10.16,.01,15.24,.02c5.19,.01,10.37,.02,15.55,.02c10.17,.01,20.35,.03,30.52,.05c3,6.39,5.41,12.85,7.58,19.57c.17,.5,.17,.5,1.01,3.06c1.08,3.31,2.15,6.62,3.22,9.93c.75,2.3,1.5,4.61,2.25,6.91c5.95,18.29,11.72,36.63,17.38,55.01c.3,.97,.6,1.95,.91,2.95c.57,1.82,1.13,3.64,1.68,5.47c1.86,5.99,1.86,5.99,2.97,7.1c2.84-8.6,5.67-17.21,8.5-25.81c.21-.65,.42-1.29,.64-1.96c7.21-21.92,14.22-43.9,21.05-65.95c.32-1.02,.63-2.05,.96-3.11c.6-1.92,1.19-3.84,1.78-5.76c.26-.84,.52-1.67,.79-2.54c.11-.36,.11-.36,.68-2.2C1352,47,1352,47,1353,46c2.71-.1,5.39-.13,8.1-.11c.85,0,1.7,0,2.57,0c2.82,0,5.64,0,8.46,.01c1.95,0,3.9,.01,5.85,.01c5.14,0,10.28,.01,15.42,.02c5.24,.01,10.48,.02,15.72,.02c10.3,.01,20.59,.03,30.88,.05c1.59,3.19,1.14,6.63,1.13,10.13c0,.85,0,1.7,0,2.58c.01,2.86,0,5.73,0,8.59c0,2.05,0,4.1,0,6.15c.01,5.57,.01,11.15,0,16.72c0,5.82,0,11.64,.01,17.46c0,9.78,0,19.56-.01,29.33c-.01,11.32,0,22.64,0,33.96c.01,9.7,.01,19.41,0,29.11c0,5.8,0,11.6,.01,17.4c0,5.46,0,10.91-.01,16.36c0,2.01,0,4.02,0,6.02c.01,2.73,0,5.46,0,8.19c0,.8,0,1.61,0,2.44c-.02,5.45-.02,5.45-1.13,6.56c-1.96,.09-3.93,.12-5.9,.11c-1.28,0-2.55,0-3.87,0c-1.37,0-2.74-.01-4.11-.01c-1.24,0-2.47,0-3.75-.01c-4.64,0-9.29-.01-13.93-.03c-10.48-.02-20.96-.04-31.44-.06c-.33-37.67-.67-75.33-1-113c-10.48,31.83-20.88,63.65-30.83,95.65c-.17,.55-.17,.55-1.04,3.32c-.64,2.06-1.28,4.11-1.91,6.16c-.28,.9-.56,1.8-.85,2.72c-.12,.39-.12,.39-.73,2.37C1340,256,1340,256,1339,257c-1.44,.09-2.89,.12-4.34,.11c-.92,0-1.84,0-2.79,0c-1,0-2-.01-3.03-.01c-1.02,0-2.04-.01-3.09-.01c-3.27,0-6.54-.01-9.81-.03c-2.21,0-4.43-.01-6.64-.01c-5.43-.01-10.87-.03-16.3-.05c-7.88-23.32-15.43-46.74-22.91-70.2c-4.67-14.61-9.38-29.2-14.09-43.8c-.17,19-.17,19-1,114c-20.67,0-41.33,0-62,0c-.02-27.36-.04-54.73-.05-82.09c-.01-12.7-.01-25.41-.03-38.11c-.01-11.07-.01-22.14-.01-33.21c-.01-5.86-.01-11.73-.02-17.59c0-5.52,0-11.03,0-16.54c0-2.03-.01-4.06-.01-6.09c0-2.76,0-5.52,0-8.28c0-.81-.01-1.63-.01-2.46c.02-6.5,.21-6.74,6.71-6.75Z"/><path class="pg" d="M380.56,143.88c1.15,0,2.3,0,3.48,0c1.32,0,2.63,0,3.98,0c1.47,0,2.94,0,4.41,.01c1.54,0,3.08,0,4.62,0c4.18,0,8.37,0,12.55,.01c4.37,0,8.74,.01,13.11,.01c8.28,0,16.56,.01,24.84,.02c9.43,.01,18.85,.01,28.27,.02c19.4,.01,38.79,.03,58.18,.05c-1.21,4.57-2.42,9.14-3.62,13.71c-.41,1.55-.82,3.1-1.23,4.64c-3.98,15.08-8.08,30.12-12.21,45.15c-.54,1.97-1.08,3.94-1.62,5.9c-2.25,8.18-4.5,16.35-6.75,24.52c-.77,2.8-1.54,5.6-2.31,8.4c-2.24,8.15-4.48,16.29-6.73,24.44c-.53,1.92-1.06,3.85-1.59,5.77c-.98,3.56-1.96,7.11-2.94,10.67c-.29,1.06-.58,2.11-.88,3.2c-.27,.96-.53,1.93-.81,2.92c-.23,.84-.46,1.67-.7,2.53c-.49,1.73-1.04,3.44-1.61,5.15c-28.55,.07-57.11,.12-85.66,.15c-3.38,.01-6.75,.01-10.13,.01c-.67,.01-1.34,.01-2.04,.01c-10.86,.01-21.72,.03-32.58,.06c-11.16,.03-22.31,.05-33.47,.05c-6.26,.01-12.52,.02-18.79,.04c-5.9,.02-11.8,.02-17.7,.02c-2.16,0-4.32,.01-6.47,.02c-22.81,.11-44.05-3.3-61.36-19.4c-12.22-13.26-16.39-31.16-16.12-48.78c.79-13.74,4.91-27.23,9.32-40.18c.78-.02,1.57-.04,2.38-.06c28.14-.75,53.08-1.68,77.99-16.01c1.84-1.05,3.72-2.01,5.63-2.93c-.5,2.02-1,4.04-1.5,6.06c-.08,.34-.08,.34-.5,2.06c-1.12,4.51-2.3,9.01-3.53,13.5c-.75,2.75-1.48,5.49-2.22,8.24c-.37,1.38-.75,2.75-1.13,4.12C291,215.57,289.23,222.16,291,230c2.16,3.46,3.12,4.71,7,6c1.76,.09,3.53,.12,5.3,.12c.55,0,.55,0,3.32,0c.61,0,.61,0,3.65-.01c.64,0,.64,0,3.85,0c3.48,0,6.96,0,10.43-.01c3.64,0,7.28-.01,10.91-.01c6.89,0,13.77-.01,20.66-.02c7.83-.01,15.67-.01,23.51-.02c16.12-.01,32.25-.03,48.37-.05c.24-.84,.47-1.68,.72-2.54c.88-3.1,1.76-6.21,2.64-9.31c.38-1.35,.77-2.69,1.15-4.04c.54-1.93,1.09-3.86,1.64-5.79c.33-1.16,.66-2.32,1-3.52C436,208,436,208,437,206c-27.33,0-54.67,0-82,0c.76-4.55,1.59-8.02,3.15-12.27c.44-1.21,.89-2.41,1.34-3.66c.48-1.29,.97-2.59,1.45-3.88c.49-1.33,.98-2.67,1.47-4c3.3-8.88,6.71-17.71,10.22-26.5c.42-1.07,.85-2.14,1.28-3.23c3.4-8.43,3.4-8.43,6.65-8.58Z"/><path class="sm" d="M1001.42,45.86c.96-.01,1.91-.01,2.9-.02c.52,0,.52,0,3.2,0c.55,0,.55,0,3.36-.02c3.69-.01,7.38-.02,11.07-.02c2.57-.01,5.15-.01,7.72-.02c4.72-.01,9.44-.02,14.16-.02c6.9,0,13.8-.02,20.7-.05c6-.02,12.01-.03,18.01-.03c2.53-.01,5.07-.01,7.6-.03c25.36-.12,54.22-.11,74.02,18.31c12.62,13.96,15.24,30.57,15.22,48.73c-.01,.66-.01,1.32-.01,2c-.03,10.35-.68,19.59-4.37,29.31c-.35,.93-.7,1.86-1.06,2.82c-4.57,10.36-13.13,18.69-22.94,24.18c-1.98,.71-3.98,1.39-6,2c8.07,17.22,16.57,34.21,25.12,51.2C1185,253.8,1185,253.8,1185,257c-24.33,0-48.67,0-73,0c-4.62-9.24-9.09-18.49-13.25-27.94c-4.63-10.46-9.43-20.83-14.5-31.09c-.43-.88-.86-1.76-1.3-2.67c-.38-.76-.76-1.52-1.15-2.31c-.8-1.99-.8-1.99-.8-4.99c-6.33,0-12.67,0-19,0c0,23,0,46,0,69c-22,0-44,0-66,0c-.02-27.36-.04-54.73-.05-82.09c-.01-12.7-.01-25.41-.03-38.11c-.01-11.07-.01-22.14-.01-33.21c-.01-5.86-.01-11.73-.02-17.59c0-5.52,0-11.03,0-16.54c0-2.03-.01-4.06-.01-6.09c0-2.76,0-5.52,0-8.28c0-.81-.01-1.63-.01-2.46c.02-6.75,.02-6.75,5.55-6.77ZM1063,100c-1.17,3.51-1.13,6.65-1.1,10.29c0,.71,.01,1.42,.01,2.14c0,2.25,.01,4.51,.03,6.76c0,1.53,.01,3.05,.01,4.58c.01,3.74,.03,7.49,.05,11.23c5.41,.1,10.81,.17,16.22,.22c1.84,.02,3.68,.05,5.51,.08c2.66,.05,5.31,.07,7.96,.09c.81,.02,1.62,.04,2.46,.06c5.7,.01,10.13-1.17,14.85-4.45c4.54-5.59,5.47-9.89,5-17c-1-4.23-2.26-7.24-5.31-10.37c-5.74-3.48-10.85-3.91-17.37-3.83c-.81,.01-1.63,.01-2.46,.01c-2.58,.01-5.16,.04-7.73,.07c-1.76,.01-3.52,.01-5.27,.02c-4.29,.02-8.57,.06-12.86,.1Z"/><path class="sm" d="M1544.44,41.63c.44,0,.44,0,2.7,.01c26.23,.15,54.77,2.26,74.86,21.36c12.56,14.33,15.18,33.55,14,52c-1,1-1,1-3.51,1.12c-1.12,0-2.24,0-3.39-.01c-1.26,0-2.52,0-3.82,0c-1.39,0-2.77-.01-4.16-.01c-1.41,0-2.82-.01-4.23-.01c-3.72,0-7.44-.01-11.16-.02c-3.8-.01-7.59-.02-11.38-.02c-7.45-.01-14.9-.03-22.35-.05c-.12-.83-.25-1.66-.37-2.52c-.17-1.08-.34-2.17-.52-3.28c-.16-1.08-.33-2.16-.5-3.27c-.75-3.6-1.81-5.53-4.61-7.93c-9.82-5.17-26.59-4.65-37.06-1.69c-3.02,1.03-4.91,2.21-6.94,4.69c-1.05,3.97-1.29,6.24,.17,10.1c3.02,4.79,7.24,5.15,12.54,6.39c10.08,2.24,20.22,4.15,30.36,6.08c35.03,6.7,35.03,6.7,47.37,13.18c.65,.34,1.3,.67,1.98,1.02c12.94,6.96,19.93,16.89,24.82,30.49c5.05,18.17,3.53,41.72-4.93,58.68c-8.8,14.53-22.29,24.36-38.7,28.69c-16.02,3.77-31.78,4.58-48.17,4.56c-.85,0-1.69,0-2.56,0c-12.05-.03-23.99-.09-35.88-2.19c-.71-.12-1.41-.24-2.14-.36c-15.95-2.79-32.67-9.49-43.11-22.39C1452.94,220.56,1453,203.66,1453,185c21.33,0,42.67,0,64,0c.67,4.33,1.33,8.67,2,13c2,5,2,5,4.25,6.19c.91,.27,1.82,.53,2.75,.81c.9,.34,1.8,.68,2.73,1.03c5.41,1.61,10.93,1.34,16.53,1.34c2.1,0,4.21,.04,6.31,.08c7.44,.06,13.17-.15,19.43-4.45c2.84-4.26,2.74-8.01,2-13c-3.94-6.17-11.08-7.1-17.83-8.65c-3.05-.65-6.11-1.27-9.18-1.87c-2.31-.47-4.62-.94-6.93-1.41c-3.58-.72-7.17-1.44-10.76-2.16c-51.43-10.29-51.43-10.29-65.1-28.28c-10.62-16.48-11.45-38.17-8.14-57.07c3.21-14.76,10.71-26.75,23.32-35.25c19.58-12.36,43.5-13.89,66.06-13.68Z"/><path class="sm" d="M689.95,42.68c3.21,.01,6.43-.02,9.65-.04c24.63-.08,49.79,2.4,68.88,19.59C782.71,77.29,783,96.22,783,116c-21,0-42,0-63,0c-.67-4.33-1.33-8.67-2-13c-7.81-7.81-16.99-7.25-27.44-7.25C678.27,95.9,678.27,95.9,673,99c-2.6,2.77-3.43,4.71-3.44,8.5c-.01,.38-.01,.38-.06,2.28c.72,3.22,1.86,4.25,4.5,6.22c2.81,.94,5.43,1.64,8.31,2.25c.88,.2,1.77,.4,2.68,.61c6.43,1.43,12.9,2.73,19.37,4.03c60.25,12.08,60.25,12.08,74.45,30.45c10.76,16.56,11.61,39.26,8.06,58.22c-3.2,14.49-10.71,27.33-23.17,35.8c-20.95,13.11-45.56,13.87-69.57,13.89c-.82,0-1.63,0-2.47,0c-26.42-.03-55.24-1.72-75.43-20.83C602.02,224.97,603,204.8,603,185c21,0,42,0,63,0c.33,4,.67,8,1,12c2.21,4.51,4.47,6.85,9,9c5.47,1.77,11.42,1.26,17.11,1.3c1.42,.01,2.84,.03,4.26,.06c14.87,.31,14.87,.31,21.63-4.36c2.71-4.06,2.52-7.24,2-12c-1.39-3.76-2.42-4.71-6.01-6.5c-4.45-1.82-9-2.68-13.71-3.55c-1.91-.37-3.82-.74-5.73-1.11c-.99-.19-1.98-.38-3-.57C626.54,166.66,626.54,166.66,613,149c-7.43-12.28-9.36-23.01-9.32-37.34c.01-2.03-.02-4.05-.04-6.07C603.63,90.25,607,76.82,617,65c.24-.29,.24-.29,1.45-1.77c7.36-8.2,17.66-13,28.05-16.1c.64-.2,1.28-.39,1.94-.58c13.68-3.74,27.42-3.89,41.51-3.87Z"/><path class="sm" d="M842,46c2.9-.29,5.59-.38,8.49-.34c.44,0,.44,0,2.66,0c2.91,0,5.82,.02,8.73,.05c2.02,0,4.03,.01,6.05,.01c5.31,.01,10.62,.04,15.93,.07c5.41,.03,10.83,.05,16.25,.06c10.63,.04,21.26,.09,31.89,.15c1.68,3.82,3.28,7.52,4.37,11.56c.23,.83,.46,1.67,.7,2.53c.24,.89,.48,1.79,.72,2.71c.13,.48,.13,.48,.8,2.92c.57,2.09,1.14,4.19,1.7,6.28c.92,3.39,1.84,6.78,2.76,10.17c.98,3.59,1.96,7.19,2.94,10.79c3.23,11.87,6.5,23.74,9.78,35.6c.99,3.59,1.98,7.17,2.96,10.76c3.47,12.57,6.95,25.13,10.43,37.7c.61,2.19,1.22,4.38,1.82,6.57c3.27,11.8,3.27,11.8,4.71,16.99c2.11,7.59,4.21,15.18,6.3,22.77c.69,2.48,1.37,4.95,2.05,7.43c1,3.62,2,7.25,2.99,10.88c.3,1.09,.6,2.17,.91,3.3c.27,1,.55,2,.83,3.03c.23,.88,.47,1.75,.72,2.65C990,253,990,253,990,257c-22.33,0-44.67,0-67,0c-3.38-10.14-3.38-10.14-4.61-15.06c-.26-1.04-.52-2.09-.79-3.16c-.26-1.06-.52-2.13-.79-3.22c-.27-1.08-.54-2.17-.82-3.29c-1.99-8-1.99-8-1.99-10.27c-19.33,0-38.67,0-58,0c-.67,3.67-1.33,7.33-2,11c-.46,2.03-.95,4.06-1.47,6.07c-.26,1-.52,2-.79,3.02c-.26,1-.53,2-.8,3.04c-.27,1.03-.54,2.07-.82,3.14c-1.99,7.6-1.99,7.6-3.12,8.73c-2.06,.09-4.11,.12-6.17,.11c-.32,0-.32,0-1.95,0c-2.14,0-4.28,0-6.42-.01c-1.47,0-2.95-.01-4.43-.01c-3.9,0-7.8-.01-11.69-.02c-3.98-.01-7.95-.02-11.93-.02c-7.8-.01-15.61-.03-23.41-.05c1.14-5.31,2.37-10.55,3.9-15.77c.18-.64,.37-1.28,.56-1.94c.42-1.42,.83-2.84,1.25-4.26c.69-2.38,1.39-4.76,2.08-7.14c1.09-3.76,2.19-7.51,3.28-11.27c2.2-7.54,4.39-15.09,6.58-22.64c.2-.71,.41-1.42,.62-2.14c1.49-5.16,2.99-10.31,4.48-15.46c.22-.75,.43-1.49,.65-2.26c1.96-6.76,3.92-13.51,5.88-20.27c1.97-6.8,3.94-13.61,5.91-20.41c1.96-6.75,3.92-13.5,5.87-20.25c.3-1.05,.61-2.09,.92-3.17c3.18-10.98,6.3-21.97,9.32-33c.26-.95,.52-1.9,.78-2.88c1.21-4.43,2.41-8.87,3.6-13.31c.41-1.54,.83-3.08,1.25-4.62c.18-.69,.36-1.38,.55-2.1c.86-3.15,1.68-5.36,3.52-8.11Zm43,57c-1.79,7.13-3.58,14.26-5.37,21.39c-.83,3.31-1.66,6.62-2.5,9.93c-.96,3.82-1.92,7.64-2.87,11.45c-.15,.59-.15,.59-.9,3.56c-.28,1.12-.56,2.24-.85,3.39c-.24,.98-.49,1.95-.74,2.95c-1.02,4.42-1.88,8.88-2.77,13.33c11,0,22,0,33,0c-3.86-17.59-7.73-35.17-11.87-52.69c-.29-1.23-.58-2.46-.87-3.73c-.27-1.13-.54-2.25-.81-3.4c-.24-.98-.47-1.97-.71-2.98C887,104,887,104,885,103Z"/><path class="pg" d="M368.96,47.87c1.61,0,3.22,0,4.83,0c4.35-.01,8.71-.01,13.06,0c4.6,0,9.2,0,13.8-.01c7.75,0,15.5,0,23.26,.01c8.86,.01,17.72,0,26.58,0c7.68-.01,15.35-.01,23.02,0c4.56,0,9.11,0,13.66-.01c23.63-.01,47.22,.35,70.83,1.14c-.68,1.65-1.36,3.29-2.03,4.94c-.38,.91-.76,1.83-1.15,2.77C547,75.68,538.6,94.37,530,113c-62.67,0-125.33,0-188,0c1.12-8.92,1.12-8.92,1.97-11.95c4.61-17.43,4.24-34.56,.03-52.05c8.32-1.17,16.59-1.14,24.96-1.13Z"/></svg><span>Pierre Gourdon</span></b><span>Ta roadmap</span></div>
   <div class="hero-text" style="max-width:52rem">
-    <span class="eyebrow">Gratuit · 6 minutes · Réservé aux plus de 18 ans</span>
-    <h1 style="hyphens:auto;-webkit-hyphens:auto">Découvre ce qui bloque vraiment ta transformation, <span>et ton plan sur 12 semaines.</span></h1>
+    <span class="eyebrow">Gratuit · Réservé aux plus de 18 ans</span>
+    <h1 style="hyphens:manual;-webkit-hyphens:manual">Ton physique, ton énergie&#8239;: trouve ce qui te freine, <span>et repars avec ton plan sur 12 semaines.</span></h1>
     <p class="lead">Entraînement, nutrition, sommeil, bilan sanguin et protocole&#8239;: réponds aux questions, tu repars avec <b class="gold">ton plan complet</b>, à l'écran et en PDF.</p>
     <div class="cta-row">
       <a class="btn" href="#quiz-sec">Je construis ma roadmap →</a>
@@ -450,9 +451,10 @@ var A={},i=0,who={},box=document.getElementById('quiz');
 var ORI=(new URLSearchParams(location.search).get("utm_source")||"direct").slice(0,30);
 // compteur anonyme (pg-compteur) : la dernière étape atteinte et la provenance. Jamais une réponse, un nom ni un cookie.
 var VISITE=Math.random().toString(36).slice(2,12),loin=-1,etape="",dit="";
-function compte(){if(etape===dit)return;dit=etape;try{navigator.sendBeacon("https://pg-compteur.pierregourdonpro.workers.dev/q",JSON.stringify({id:VISITE,e:etape,o:ORI}))}catch(_){}}
+function compte(){if(DEMO||etape===dit)return;dit=etape;try{navigator.sendBeacon("https://pg-compteur.pierregourdonpro.workers.dev/q",JSON.stringify({id:VISITE,e:etape,o:ORI}))}catch(_){}}
 function pas(n,e){if(n>loin){loin=n;etape=e;if(!n||n>=Q.length)compte()}}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")compte()});
+var DEMO=location.hostname!=="pierregourdonpro-lab.github.io"; // hors du site : rien ne part
 var FORM="X5DOYL",KEY="pg_quiz_lead";
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function mol(slug){for(var k=0;k<MOL.length;k++)if(MOL[k][1]===slug)return MOL[k];return null}
@@ -462,12 +464,13 @@ function has(k,v){return(A[k]||[]).indexOf(v)>=0}
 // ---------- questions ----------
 // type : one (choix unique), multi, nums (champs chiffrés), text, consent, fam, mols, details, rev (révélation, hors décompte)
 var Q=[
- {k:"cherche",t:"Tu cherches quoi aujourd'hui ?",type:"one",o:[["Un accompagnement complet avec un suivi humain","acc"],["Un plan à suivre seul","plan"],["Des infos sur des produits précis","infos"]]},
+ {k:"obj",t:"Ton objectif n°1 pour les 12 prochaines semaines ?",type:"one",o:[["Perdre du gras","gras"],["Prendre du muscle","muscle"],["Les deux : perdre du gras et gagner du muscle","recompo"],["Retrouver de l'énergie, au travail comme à la salle","energie"]]},
  {k:"age",t:"Quel âge as-tu ?",type:"one",o:[["Moins de 18 ans","m18"],["18 à 24 ans","24"],["25 à 29 ans","27"],["30 à 39 ans","35"],["40 à 49 ans","45"],["50 ans et plus","55"]]},
+ {k:"pro",t:"Ta situation pro ?",note:"Ça me sert à caler ton plan sur ton emploi du temps réel.",type:"one",o:[["Salarié","salarie"],["Cadre ou poste à responsabilité","cadre"],["Indépendant ou chef d'entreprise","chef"],["Étudiant","etudiant"],["Autre","autre"]]},
+ {k:"horaires",t:"Tes journées de travail, en général ?",type:"one",o:[["Moins de 8 h","court"],["8 à 10 h","normal"],["Plus de 10 h","long"],["Horaires décalés ou variables","decale"]]},
  {k:"sexe",t:"Tu es…",type:"one",o:[["Un homme","h"],["Une femme","f"]]},
  {k:"mes",t:"Tes mesures",note:"Elles servent uniquement à calculer tes repères. Elles restent sur ton téléphone, sauf si tu demandes ta roadmap par e-mail ou en PDF.",type:"nums",f:[["taille","Taille (cm)",140,220,1],["poids","Poids (kg)",40,250,1],["taille_tour","Tour de taille au nombril (cm, facultatif)",50,200,0]]},
  {k:"tendance",t:"Ton poids a-t-il bougé ces 3 derniers mois, et dans quel sens ?",type:"one",o:[["Il monte","monte"],["Il est stable","stable"],["Il descend","descend"],["Je ne sais pas","nsp"]]},
- {k:"obj",t:"Ton objectif n°1 pour les 12 prochaines semaines ?",type:"one",o:[["Perdre du gras","gras"],["Prendre du muscle","muscle"],["Les deux : perdre du gras et gagner du muscle","recompo"],["Énergie, santé et performance","energie"]]},
  {k:"anc",t:"Depuis combien de temps tu t'entraînes régulièrement ?",type:"one",o:[["Je ne m'entraîne pas","0"],["Moins d'1 an","1"],["1 à 3 ans","3"],["Plus de 3 ans","3p"]]},
  {k:"jours",t:"Combien de jours par semaine peux-tu t'entraîner ?",type:"one",o:[["2 jours","2"],["3 jours","3"],["4 jours","4"],["5 jours ou plus","5"]]},
  {k:"seances",t:"Combien de séances fais-tu vraiment, en moyenne, sur les 4 dernières semaines ?",type:"one",skip:noTrain,o:[["Aucune","0"],["1 ou 2 par semaine","2"],["3 ou 4 par semaine","4"],["5 ou plus par semaine","5"]]},
@@ -475,7 +478,6 @@ var Q=[
  {k:"act",t:"Ta journée type, hors sport ?",type:"one",o:[["Surtout assis (bureau, voiture)","assis"],["Souvent debout ou en déplacement","debout"],["Travail physique","physique"]]},
  {k:"gene",t:"As-tu une blessure ou une gêne qui limite certains mouvements ?",type:"multi",o:[["L'épaule","épaule"],["Le dos","dos"],["Le genou ou la hanche","genou ou hanche"],["Le coude ou le poignet","coude ou poignet"],["Une autre zone","autre zone"],["Aucune gêne","rien"]]},
  {k:"repas",t:"Combien de repas par jour, en général ?",type:"one",o:[["1 ou 2","2"],["3","3"],["4 ou plus","4"]]},
- {k:"essai",t:"Qu'est-ce que tu as déjà essayé, et qu'est-ce qui a fait que ça n'a pas duré ?",type:"multi",o:[["Un régime trop strict pour tenir","strict"],["Un programme suivi seul, arrêté en route","seul"],["Un coach, sans vrais ajustements","coach"],["Un plan aux résultats trop lents","lent"],["Une blessure ou un imprévu m'a coupé","imprevu"],["Rien de structuré jusqu'ici","rien"]]},
  {k:"rev1",type:"rev"},
  {k:"coince",t:"Côté alimentation, qu'est-ce qui coince ?",type:"multi",o:[["Le grignotage","grignote"],["Les restos, apéros, déplacements","resto"],["Pas assez de protéines","proteines"],["Je ne sais pas combien manger","quantites"],["Rien de particulier","rien"]]},
  {k:"som",t:"Combien d'heures tu dors par nuit ?",type:"one",o:[["Moins de 6 h","5"],["6 à 7 h","6"],["7 à 8 h","7"],["Plus de 8 h","8"]]},
@@ -483,6 +485,9 @@ var Q=[
  {k:"forme",t:"Ton niveau d'énergie dans la journée est…",type:"one",o:[["En baisse","baisse"],["Stable","stable"],["En hausse","hausse"]]},
  {k:"stress",t:"Ton niveau de stress en ce moment ?",type:"one",o:[["Faible","faible"],["Moyen","moyen"],["Élevé","eleve"]]},
  {k:"bilan",t:"Ton dernier bilan sanguin complet ?",type:"one",o:[["Il y a moins de 6 mois","recent"],["Il y a plus de 6 mois","ancien"],["Jamais","jamais"]]},
+ {k:"deja",t:"As-tu déjà payé quelqu'un pour t'aider ?",type:"one",o:[["Non","non"],["Oui, un plan ou un conseil","plan"],["Oui, un suivi","suivi"],["Oui, plusieurs fois","plusieurs"],["Je suis suivi en ce moment","encours"]]},
+ {k:"manque",t:"Qu'est-ce qui t'a le plus manqué ?",type:"one",skip:jamaisPaye,o:[["Des ajustements réguliers","ajust"],["Je devais toujours relancer","relance"],["Il fallait tout réexpliquer","dossier"],["Une vision de la suite","vision"],["Un plan adapté à ma vie","adapte"],["Rien, c'était bien","rien"]]},
+ {k:"reprise",t:"La dernière fois que ça a déraillé, il s'est passé quoi ?",type:"one",o:[["J'ai ajusté seul et j'ai tenu","tient"],["J'ai adapté, mais je n'ai pas tenu","tientpas"],["J'ai attendu qu'on me dise quoi faire","attend"],["J'ai arrêté","arret"],["Ça ne m'est jamais arrivé","jamais"]]},
  {k:"rev2",type:"rev"},
  {k:"rgpd",t:"Maintenant, la partie protocole",type:"consent"},
  {k:"trt",t:"As-tu un traitement médical ou un problème de santé suivi par un médecin ?",type:"one",skip:noP,o:[["Non","non"],["Oui","oui"]]},
@@ -491,10 +496,14 @@ var Q=[
  {k:"mols",t:"Lesquels précisément ?",note:"Ouvre chaque liste et choisis tes produits, un par un. Tu pourras préciser ensuite.",type:"mols",skip:noUse},
  {k:"det",t:"Détaille ce que tu as pris",note:"Comme tu l'as fait toi, avec tes mots (dose, fréquence, durée). Ça reste entre toi et moi, et ça me sert à lire ta situation.",type:"details",skip:noUse},
  {k:"interet",t:"Pour la suite, qu'est-ce qui t'intéresse ?",type:"multi",skip:noP,o:[["Perte de gras (GLP-1, peptides)","gras"],["Prise de muscle et récupération","muscle"],["Optimisation hormonale","hormones"],["Énergie, cerveau et longévité","longevite"],["Rien, je veux rester 100 % naturel","naturel"]]},
- {k:"pro",t:"Ta situation pro ?",note:"Ça me sert à caler ton plan sur ton emploi du temps réel.",type:"one",o:[["Salarié","salarie"],["Cadre ou poste à responsabilité","cadre"],["Indépendant ou chef d'entreprise","chef"],["Étudiant","etudiant"],["Autre","autre"]]},
- {k:"horaires",t:"Tes journées de travail, en général ?",type:"one",o:[["Moins de 8 h","court"],["8 à 10 h","normal"],["Plus de 10 h","long"],["Horaires décalés ou variables","decale"]]},
- {k:"conso",t:"Consommes-tu régulièrement de l'alcool ou du tabac ?",type:"one",o:[["Non","non"],["De l'alcool","alcool"],["Du tabac","tabac"],["Les deux","deux"]]},
- {k:"budget",t:"Pour que ton plan soit réaliste : combien comptes-tu investir dans ta transformation sur les 6 prochains mois ?",note:"Bilans, compléments, produits, accompagnement : tout compris. Ton plan s'adapte à ce que tu peux mettre.",type:"one",o:[["Moins de 500 €","500"],["500 à 1 000 €","1000"],["1 000 à 2 500 €","2500"],["2 500 à 5 000 €","5000"],["Plus de 5 000 €","5000p"]]},
+ {k:"ajuste",t:"Quand tes résultats bloquent, tu sais corriger quoi tout seul ?",type:"one",o:[["Mon entraînement et mon alimentation","deux"],["Un des deux","un"],["Ni l'un ni l'autre","aucun"]]},
+ {k:"decide",t:"Et si ton plan ne marche plus, tu préfères quoi ?",type:"one",o:[["Décider seul, avec des règles claires","moi"],["Décider, puis faire vérifier","verif"],["Qu'on réajuste avec moi, concrètement","concret"],["Tout revoir avec quelqu'un qui connaît mon dossier","strategie"]]},
+ {k:"horizon",t:"Tu te projettes sur combien de temps ?",type:"one",o:[["Quelques semaines","court"],["3 mois","3m"],["6 mois","6m"],["Un an ou plus","an"],["Je ne sais pas","nsp"]]},
+ {k:"confiance",t:"Et moi, tu me connais comment ?",type:"one",o:[["Je te découvre","decouvre"],["Je compare plusieurs personnes","compare"],["Ton approche me parle","parle"],["Je te fais déjà confiance","forte"],["Je veux bosser avec toi","veut"]]},
+ {k:"quand",t:"Tu veux commencer quand ?",type:"one",o:[["Maintenant","maintenant"],["Dans les prochaines semaines","bientot"],["Plus tard, je me renseigne","tard"]]},
+ {k:"aide",t:"Aujourd'hui, qu'est-ce qui t'aiderait le plus ?",type:"one",o:[["Comprendre, à mon rythme","comprendre"],["Un plan écrit, à appliquer seul","plan"],["Qu'on vérifie mes choix","verif"],["Un suivi complet","suivi"],["Je ne sais pas encore","nsp"]]},
+ {k:"argent",t:"Côté budget, pour te faire aider, où en es-tu ?",note:"Pour l'aide seulement, sans compter tes bilans ni tes compléments.",type:"one",o:[["Je ne peux rien mettre pour l'instant","rien"],["Moins de 1 000 €","moins"],["Plusieurs milliers d'euros, si ça en vaut la peine","milliers"],["Je veux d'abord comprendre ce qui existe","voir"]]},
+ {k:"ferme",t:"Ce montant, c'est plutôt…",type:"one",skip:pasMoins,o:[["Ma limite, je n'irai pas au-delà","limite"],["Ce que j'imaginais, sans connaître les prix","imagine"]]},
  {k:"pourquoi",t:"Dernière question : pourquoi maintenant ?",note:"Facultatif. En une phrase.",type:"text"}
 ];
 // écrans de révélation : un résultat réel, calculé sur les réponses déjà données
@@ -502,11 +511,13 @@ function rev(k){
  if(k==="rev1"){var n=nutri();return'<span class="tag">Premier résultat</span><h3>Tes repères de départ</h3><div class="kpi"><div><b>'+n.kcal.toLocaleString("fr-FR")+'</b><span>kcal par jour</span></div><div><b>'+n.prot+' g</b><span>protéines par jour</span></div></div><p class="muted small">Une estimation, à ajuster sur deux semaines. Voyons maintenant ce qui te freine.</p>'}
  var b=blocage();return'<span class="tag">Premier constat</span><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p>'+declic()+'<p class="muted small">La suite de tes réponses peut encore l\'affiner.</p>'}
 function noTrain(){return A.anc==="0"}
+function jamaisPaye(){return!A.deja||A.deja==="non"}
+function pasMoins(){return A.argent!=="moins"}
 function noP(){return A.rgpd!=="oui"}
 function noUse(){return noP()||!A.usage||A.usage==="jamais"}
 
 // ---------- rendu des questions ----------
-function oublie(){if(noTrain())delete A.seances;if(noP()){delete A.trt;delete A.usage;delete A.interet}if(noUse()){delete A.fams;delete A.mols;delete A.det;delete A.autre}}
+function oublie(){if(noTrain())delete A.seances;if(jamaisPaye())delete A.manque;if(pasMoins())delete A.ferme;if(noP()){delete A.trt;delete A.usage;delete A.interet}if(noUse()){delete A.fams;delete A.mols;delete A.det;delete A.autre}}
 function step(d){oublie();do{i+=d}while(i>=0&&i<Q.length&&Q[i].skip&&Q[i].skip());if(i<0)i=0}
 function next(){step(1);show()}
 function back(){step(-1);show()}
@@ -559,9 +570,41 @@ function minor(){A={};etape=dit;box.innerHTML='<div class="res"><span class="tag
 
 // ---------- contact (Tally X5DOYL, le même que le quiz en ligne : lu par la synchro des leads et le brief) ----------
 function okLead(){try{return localStorage.getItem(KEY)==="1"}catch(_){return false}}
-// tranches de Pierre (28/12), comme le quiz en ligne : moins de 1 000 € = Protocole PG, 1 000-2 500 € = appel Pilotage, 2 500 € et plus = appel accompagnement
 // profil J : veut un plan seul ou des infos = Protocole PG, quel que soit le budget
-function profil(){if(A.cherche&&A.cherche!=="acc")return"j";var b=A.budget;return b==="5000"||b==="5000p"?"a":b==="2500"?"b":"c"}
+// a = appel, d = appel sur demande, c = Protocole PG, e = candidature Élite, g = ressources gratuites. Quatre sorties, aucune autre (Pierre, 01/01).
+// La santé et les produits n'entrent pas dans ce calcul.
+function besoin(){
+ var n=0,fait={"0":0,"2":1.5,"4":3.5,"5":5}[A.seances];
+ if(A.reprise==="tientpas"||A.reprise==="attend"||A.reprise==="arret")n+=2;
+ n+={concret:2,strategie:2,verif:1}[A.decide]||0;
+ if(A.manque&&A.manque!=="rien")n+=2;
+ if(A.ajuste!=="deux")n++;
+ if(ecart(fait))n++;
+ if(A.deja==="plusieurs")n++;
+ return n}
+function ecart(fait){return fait!==undefined&&+A.jours-fait>=2}
+function autonome(){return A.reprise==="tient"&&A.ajuste==="deux"&&(A.decide==="moi"||A.decide==="verif")&&!ecart({"0":0,"2":1.5,"4":3.5,"5":5}[A.seances])}
+function proche(){return A.confiance==="forte"||A.confiance==="veut"}
+// Élite : profils proches de Rémi et Jean-François. Un an, confiance forte et responsabilités obligatoires, puis 2 signes sur 4.
+function elite(){return A.horizon==="an"&&proche()&&(A.pro==="cadre"||A.pro==="chef")&&(A.argent==="milliers"||A.argent==="voir")&&
+ [+A.age>=35,!jamaisPaye(),A.decide==="strategie",A.obj==="energie"||A.horaires==="long"].filter(Boolean).length>=2}
+function reco(){
+ var fort=besoin()>=3,elan=(proche()?2:A.confiance==="parle"?1:0)+({maintenant:2,bientot:1}[A.quand]||0);
+ if(!A.argent)return["c",""]; // réponses de l'ancienne version, relues par l'envoi d'e-mail
+ if(A.argent==="rien")return["g",""];
+ if(A.argent==="moins"&&A.ferme==="limite")return fort?["g","c"]:["c",""];
+ if(!proche()&&A.confiance!=="parle"&&(A.quand==="tard"||A.aide==="comprendre"))return["g","d"];
+ if(A.argent==="moins")return fort&&!autonome()&&elan>=3?["d","c"]:["c","d"];
+ if(elite())return["e","a"];
+ if(autonome()&&A.aide==="plan")return["c","a"];
+ return["a","c"]}
+function profil(){return reco()[0]}
+function raison(){
+ var l=[{tientpas:"La dernière fois, tu as adapté ton plan, mais tu n'as pas tenu.",attend:"La dernière fois, tu as attendu qu'on te dise quoi faire.",arret:"La dernière fois que ça a déraillé, tu as arrêté."}[A.reprise],
+  {ajust:"Dans ton ancien suivi, il te manquait des ajustements.",relance:"Dans ton ancien suivi, tu devais toujours relancer.",dossier:"Dans ton ancien suivi, il fallait tout réexpliquer.",vision:"Dans ton ancien suivi, il te manquait une vision de la suite.",adapte:"Ton ancien plan n'était pas adapté à ta vie."}[A.manque],
+  {concret:"Tu préfères qu'on réajuste avec toi.",strategie:"Tu veux tout revoir avec quelqu'un qui connaît ton dossier."}[A.decide],
+  A.ajuste==="aucun"||A.ajuste==="un"?"Quand ça bloque, tu ne sais pas encore tout corriger seul.":""].filter(Boolean).slice(0,2);
+ return l.length?l.join(" "):"Tu as de bonnes bases, et tu veux savoir quel niveau de suivi te serait vraiment utile."}
 // réponses en codes « question-valeur », relues par le brief du matin et par l'envoi de la roadmap (roadmap_email.mjs)
 function codes(){
  var m=A.mes||{},r=["blocage-"+blocages().slice(0,2).map(function(b){return b[2]}).join("."),"mes-"+[m.taille,m.poids,m.taille_tour||""].join("x")];
@@ -570,13 +613,15 @@ function codes(){
  return r.join("_")}
 function resume(){
  var p=(A.mols||[]).concat(A.autre?["autre"]:[]).map(function(s){var m=mol(s),d=(A.det||{})[s]||{};return(m?m[0]:A.autre)+" ["+[d.dose,d.duree,d.bilan?"bilan "+d.bilan:"",d.effets?"effets: "+d.effets:""].filter(Boolean).join(" ; ")+"]"}).join(" | ");
- return(codes()+(p?" || PROTOCOLE : "+p:"")+(A.pourquoi?" || POURQUOI : "+A.pourquoi:"")).slice(0,2400)}
+ return(codes()+(demande?" || DEMANDE : "+demande:"")+(p?" || PROTOCOLE : "+p:"")+(A.pourquoi?" || POURQUOI : "+A.pourquoi:"")).slice(0,2400)}
 // coordonnées demandées APRÈS la roadmap affichée, au moment du PDF (SooWei, 18/12)
+var demande=""; // les deux phrases de la demande d'appel
 function lead(then,encore){
  var done=false;
+ if(DEMO){alert("Démo : ici s'ouvre le formulaire (prénom, e-mail). Rien n'est envoyé.");then();return}
  if((okLead()&&!encore)||!window.Tally){then();return} // déjà donné, ou le formulaire ne charge pas : on ne bloque jamais le PDF
  Tally.openPopup(FORM,{layout:"modal",width:520,autoClose:800,
-   hiddenFields:{resultat:"Quiz roadmap · profil "+profil().toUpperCase(),reponses:resume(),source:"quiz-"+ORI},
+   hiddenFields:{resultat:"Quiz roadmap · profil "+profil().toUpperCase()+(demande?" · DEMANDE D'APPEL":"")+(profil()!=="e"&&A.horizon==="an"&&proche()?" · potentiel Élite":""),reponses:resume(),source:"quiz-"+ORI},
    onSubmit:function(p){done=true;try{localStorage.setItem(KEY,"1")}catch(_){}
     try{(p.fields||[]).forEach(function(f){var v=f.answer&&f.answer.value!==undefined?f.answer.value:f.value;if(f.type==="INPUT_EMAIL")who.email=v;else if(f.type==="INPUT_TEXT"&&!who.name)who.name=v})}catch(_){}},
    onClose:function(){if(done)then()}});
@@ -634,12 +679,15 @@ function blocages(){
 function blocage(){return blocages()[0]}
 // ce qui n'a pas tenu avant, relié au plan
 var ESSAI={
- strict:"Le régime strict n'a pas tenu : ici, tu ne changes qu'un levier à la fois.",
- seul:"Le programme suivi seul s'est arrêté en route : bloque un point fixe tous les 14 jours.",
- coach:"Le coach n'ajustait pas vraiment : ici, chaque changement part de tes chiffres.",
- lent:"Les résultats te semblaient lents : regarde ta moyenne sur 14 jours, jamais la pesée du jour.",
- imprevu:"Un imprévu t'a coupé : prépare dès maintenant une version courte de ta semaine."};
-function declic(){var l=(A.essai||[]).filter(function(x){return ESSAI[x]}).slice(0,2);return l.length?'<p style="margin-top:1.6rem"><b>Ce qui n\'a pas tenu avant.</b> '+l.map(function(x){return esc(ESSAI[x])}).join(" ")+'</p>':""}
+ ajust:"Il te manquait des ajustements : ici, chaque changement part de tes chiffres.",
+ relance:"Tu devais toujours relancer : bloque un point fixe tous les 14 jours.",
+ dossier:"Il fallait tout réexpliquer : garde cette roadmap, tes chiffres de départ y sont.",
+ vision:"Il te manquait une vision : tes 12 semaines sont posées, phase par phase.",
+ adapte:"Le plan ne collait pas à ta vie : pars du nombre de séances que tu tiens vraiment.",
+ tientpas:"Tu as adapté sans tenir : ici, tu ne changes qu'un levier à la fois.",
+ attend:"Tu attendais qu'on te dise quoi faire : la règle des 14 jours te dit quand changer, et quoi.",
+ arret:"Tu as tout arrêté : prépare dès maintenant une version courte de ta semaine."};
+function declic(){var l=[A.manque,A.reprise].filter(function(x){return ESSAI[x]});return l.length?'<p style="margin-top:1.6rem"><b>Ce qui n\'a pas tenu avant.</b> '+l.map(function(x){return esc(ESSAI[x])}).join(" ")+'</p>':""}
 // 5 vidéos muettes du quiz en ligne, montrées seulement quand elles parlent du blocage affiché
 var FILM={
  stagne:[17.4,"Tu forces, et rien ne bouge. Ton corps connaît ta routine par cœur. Il n'a plus de raison de changer. Change une chose à la fois, et regarde ce que ça donne. Pas plus dur. Plus précis."],
@@ -691,7 +739,7 @@ function result(){
  var h='<div class="res roadmap"><span class="tag">Ta roadmap · 12 semaines</span><h3>'+nom+' ta roadmap pour '+esc(obj)+'.</h3><p class="muted small">Établie le '+new Date().toLocaleDateString("fr-FR")+' à partir de tes réponses. Ce n\'est pas un avis médical.</p>'+
  '<div class="cta-row noprint"><button class="btn ghost" type="button" id="pdf">Télécharger en PDF</button></div>'+
  '<h4>1. Ton blocage n°1</h4><div class="blk"><b>'+esc(b[0])+'.</b> '+esc(b[1])+'</div><div class="cta-row noprint" id="mailbox"><button class="btn" type="button" id="mail">Reçois ta roadmap par e-mail</button></div>'+(bs[1]?'<p style="margin-top:1.6rem"><b>Ton blocage n°2&#8239;: '+esc(bs[1][0].charAt(0).toLowerCase()+bs[1][0].slice(1))+'.</b> '+esc(bs[1][3])+'</p>':'')+declic();
- var clip=filmDe(b[2]);if(clip)h+='<figure class="cine noprint" aria-live="off"><video muted playsinline preload="none" poster="/motion/poster-quiz-'+clip+'-9x16-v1.jpg" data-src="/motion/pg-quiz-'+clip+'-9x16-v1.mp4" aria-label="Vidéo sans son. '+esc(FILM[clip][1])+'"></video><button type="button"></button></figure>';
+ var clip=filmDe(b[2]);if(clip)h+='<figure class="cine noprint" aria-live="off"><video muted playsinline preload="none" poster="https://pierregourdonpro-lab.github.io/motion/poster-quiz-'+clip+'-9x16-v1.jpg" data-src="https://pierregourdonpro-lab.github.io/motion/pg-quiz-'+clip+'-9x16-v1.mp4" aria-label="Vidéo sans son. '+esc(FILM[clip][1])+'"></video><button type="button"></button></figure>';
  // repères
  h+='<h4>2. Tes repères de départ</h4><div class="kpi"><div><b>'+n.kcal.toLocaleString("fr-FR")+'</b><span>kcal par jour</span></div><div><b>'+n.prot+' g</b><span>protéines par jour</span></div><div><b>'+J+'</b><span>séances par semaine</span></div><div><b>8 000+</b><span>pas par jour</span></div></div>'+
  '<p class="small muted">Ton entretien estimé est autour de '+n.ent.toLocaleString("fr-FR")+' kcal. Ces chiffres sont un point de départ&#8239;: on ajuste sur la moyenne de deux semaines, jamais sur une pesée.'+(sansSurplus()?' Avec tes mesures, tu peux construire du muscle sans surplus de calories.'+(A.mes.taille_tour?'':' Si ton poids vient surtout du muscle, reviens indiquer ton tour de taille&#8239;: le calcul s\'adapte.'):'')+(sansDeficit()?' Avec tes mesures, un déficit n\'a pas de sens&#8239;: on reste à l\'entretien et on construit du muscle.':'')+(A.mes.taille_tour?' Tour de taille de départ&#8239;: '+A.mes.taille_tour+' cm, à reprendre chaque semaine.':'')+'</p>';
@@ -754,25 +802,43 @@ function result(){
  if(fl.indexOf(7)>=0||A.obj==="gras")mk.push(MARK.glp);
  h+='<h4>5. Ton bilan sanguin</h4><p>'+esc(mk.join(", ").split(", ").filter(function(x,j,l){return l.indexOf(x)===j}).join(", "))+'.</p><p class="small muted">À jeun, à distance d\'une séance lourde, toujours dans le même laboratoire. Calendrier&#8239;: '+(garde?'ton bilan récent sert de départ, puis':'départ,')+' semaine 6, semaine 12.</p>';
  // suite
- var cta=p==="c"||p==="j"
-  ?'<h4>Tu veux ton protocole écrit&#8239;?</h4><p>Le Protocole PG, c\'est ton plan écrit sur mesure, à partir de ton bilan&#8239;: ce qui manque à cette roadmap, réglé pour toi.</p><div class="cta-row"><a class="btn" href="https://pierregourdonpro-lab.github.io/protocole/?utm_source=quiz&amp;utm_campaign=roadmap-'+p+'">Découvrir le Protocole PG →</a></div><p class="alt">Tu préfères d\'abord apprendre&#8239;? <a href="https://www.youtube.com/@pgsarms" target="_blank" rel="noopener">Mes vidéos YouTube</a>.</p>'
-  :'<h4>Tu veux qu\'on l\'applique ensemble&#8239;?</h4><p>'+(p==="a"?"En appel, on part de ta roadmap et on construit ton protocole complet, ajusté à ton bilan. Je te dis franchement si je peux t'aider.":"En appel, on regarde ta roadmap ensemble et on voit comment tu peux avancer en autonomie, avec mon regard régulier.")+'</p><div class="cal-wrap"><p class="cal-loading">Chargement du calendrier…</p><div class="calendly-inline-widget" data-url="'+esc(calUrl(p))+'" style="min-width:300px;height:760px"></div></div><p class="muted small">Le calendrier ne s\'affiche pas&#8239;? <a href="'+esc(calUrl(p))+'" target="_blank" rel="noopener">Ouvre-le ici</a>.</p>'+(p==="b"?'<p class="alt">Tu préfères un plan à suivre de ton côté, sans appel&#8239;? <a href="https://pierregourdonpro-lab.github.io/protocole/?utm_source=quiz&amp;utm_campaign=roadmap-b">Découvre le Protocole PG</a>.</p>':'')+(p==="a"?'<h4>Ils sont passés par là</h4>'+document.getElementById('tpl-cards').innerHTML:'')+'<p class="alt">Pas d\'appel pour l\'instant&#8239;? <a href="https://www.youtube.com/@pgsarms" target="_blank" rel="noopener">Regarde d\'abord mes vidéos</a>.</p>';
- var pg=p==="c"||p==="j";
+ var alt=reco()[1],cal=esc(calUrl());
+ var lienPG='https://pierregourdonpro-lab.github.io/protocole/?utm_source=quiz&amp;utm_campaign=roadmap-'+p;
+ var form='<p>Explique-moi ta situation en deux phrases. Je lis ta demande moi-même. Si je peux vraiment t\'aider, je t\'envoie un créneau.</p><label class="fld"><span>Ta situation, et ce que tu attends de moi</span><textarea id="dem" maxlength="500"></textarea></label><p class="err" id="demerr" role="alert" hidden>Écris-moi au moins une phrase.</p><div class="cta-row"><button class="btn'+(p==="d"?'':' ghost')+'" type="button" id="demgo">Envoyer ma demande →</button></div>';
+ var yt='<p class="alt">Tu préfères d\'abord apprendre&#8239;? <a href="https://www.youtube.com/@pgsarms" target="_blank" rel="noopener">Mes vidéos YouTube</a>.</p>';
+ var cta={
+  a:'<h4>Ce que je te conseille&#8239;: qu\'on en parle</h4><p>'+esc(raison())+' En appel, on part de ta roadmap et je te dis franchement si je peux t\'aider.</p><div class="cal-wrap">'+(DEMO?'<p class="cal-loading">Démo&#8239;: ici s\'affiche ton calendrier d\'appel. Il est désactivé.</p></div>':'<p class="cal-loading">Chargement du calendrier…</p><div class="calendly-inline-widget" data-url="'+cal+'" style="min-width:300px;height:760px"></div></div><p class="muted small">Le calendrier ne s\'affiche pas&#8239;? <a href="'+cal+'" target="_blank" rel="noopener">Ouvre-le ici</a>.</p>')+(A.horizon==="an"?'<p class="muted small">Tu te projettes sur un an&#8239;: dis-le-moi en appel, on posera la suite ensemble.</p>':''),
+  d:'<h4>Ce que je te conseille&#8239;: qu\'on voie si un appel a du sens</h4><p>'+esc(raison())+'</p><div id="dembox">'+form+'</div>',
+  c:'<h4>Ce que je te conseille&#8239;: un plan écrit</h4><p>'+(autonome()?'Tu sais t\'ajuster seul, tu n\'as pas besoin d\'un suivi complet.':'C\'est ce qui colle à ce que tu m\'as dit.')+' Le Protocole PG, c\'est ton plan sur mesure, à partir de ton bilan. Attention, il n\'y a pas de suivi après&#8239;: c\'est toi qui ajustes.</p><div class="cta-row"><a class="btn" href="'+lienPG+'">Découvrir le Protocole PG →</a></div>',
+  e:'<h4>Ce que je te conseille&#8239;: qu\'on construise ton année</h4><p>'+esc(raison())+' Tu te projettes sur un an, avec des responsabilités à côté. Réponds à quelques questions, je lis ta candidature moi-même.</p><div class="cta-row"><a class="btn" id="cand" href="https://tally.so/r/Vp5rg6?source=quiz" target="_blank" rel="noopener">Déposer ma candidature →</a></div>',
+  g:'<h4>La suite</h4><p>Garde ta roadmap et commence par les semaines 1 à 4, seulement elles.</p>'}[p];
+ cta+={c:p==="g"?'<p class="alt">Un plan écrit existe aussi, <b>sans suivi</b>. D\'après tes réponses, c\'est le suivi qui te manque le plus, alors prends ta roadmap d\'abord. <a href="'+lienPG+'">Voir le Protocole PG</a>.</p>':'<p class="alt">Tu préfères un plan écrit, sans suivi&#8239;? <a href="'+lienPG+'">Voir le Protocole PG</a>.</p>',
+  a:'<p class="alt">'+(p==="e"?'Tu préfères d\'abord un appel&#8239;?':'Tu veux en parler avant&#8239;?')+' <a id="altcal" href="'+cal+'" target="_blank" rel="noopener">Réserve un créneau</a>.</p>',
+  d:'<div class="faq"><details><summary>'+(p==="g"?'Une question avant d\'aller plus loin&#8239;? Écris-moi':'Tu préfères en parler&#8239;? Demande un appel')+'</summary><div id="dembox">'+form+'</div></details></div>'}[alt]||"";
+ if(p==="a"||p==="e")cta+='<h4>Ils sont passés par là</h4>'+document.getElementById('tpl-cards').innerHTML;
+ cta+=yt;
+ var pg=p!=="a";
  var faq=pg?'':'<h4>Avant de réserver</h4><div class="faq"><details><summary>Qu\'est-ce que l\'appel m\'apporte de plus que ma roadmap&#8239;?</summary><p>Ta roadmap part de ce que tu as répondu. En appel, on vérifie si c\'est bien ça qui te bloque, et par quoi commencer.</p></details><details><summary>Est-ce qu\'on va me forcer à acheter&#8239;?</summary><p>Non. On regarde ta situation. Si ce n\'est pas pour toi, je te le dis et tu repars avec ta roadmap.</p></details></div>';
  h+='<div class="noprint">'+cta+faq+'</div></div>';
  box.innerHTML=h;
  document.getElementById('mail').onclick=function(){
   var z=document.getElementById('mailbox');
   if(!window.Tally){if(!z.querySelector('.err'))z.insertAdjacentHTML('beforeend','<p class="err" role="alert">Le formulaire ne charge pas. Réessaie dans quelques secondes, ou télécharge le PDF.</p>');return}
-  lead(function(){z.innerHTML='<p role="status"><b>C\'est noté.</b> Ta roadmap arrive par e-mail dans l\'heure. Regarde aussi tes spams.</p>'},true)};
+  lead(function(){z.innerHTML='<p role="status"><b>C\'est noté.</b> Ta roadmap arrive par e-mail dans la journée. Regarde aussi tes spams.</p>'},true)};
+ var dg=document.getElementById('demgo');if(dg)dg.onclick=function(){
+  var t=document.getElementById('dem').value.trim(),er=document.getElementById('demerr');er.hidden=t.length>=10;if(t.length<10)return;
+  demande=t;
+  if(!DEMO&&!window.Tally){er.textContent="Le formulaire ne charge pas. Réessaie dans quelques secondes.";er.hidden=false;return}
+  lead(function(){document.getElementById('dembox').innerHTML='<p role="status"><b>C\'est noté.</b> Je lis ta demande et je te réponds sous 24 à 48 h en semaine.</p>'},true)};
+ if(DEMO)['cand','altcal'].forEach(function(k){var l=document.getElementById(k);if(l)l.onclick=function(){alert("Démo : ce lien est désactivé.");return false}});
  document.getElementById('pdf').onclick=function(){lead(function(){window.print()})};
- if(!pg){var s=document.createElement('script');s.src="https://assets.calendly.com/assets/external/widget.js";s.async=true;document.body.appendChild(s)}
+ if(!pg&&!DEMO){var s=document.createElement('script');s.src="https://assets.calendly.com/assets/external/widget.js";s.async=true;document.body.appendChild(s)}
  box.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){if(b.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.appendChild(f)})});
  box.scrollIntoView({block:"start"});
  pas(Q.length,"fin-"+p);
  film(pg&&clip?FILM[clip][0]:0);
 }
-function calUrl(p){var u={a:"https://calendly.com/pgsarms/appel-de-protocole",b:"https://calendly.com/pgsarms/appel-pilotage-pg-protocol"}[p]+"?hide_gdpr_banner=1&background_color=121014&text_color=f4eee4&primary_color=ff7a2a&utm_source=quiz&utm_medium=roadmap&utm_campaign=roadmap-"+p+"&utm_term="+encodeURIComponent(ORI)+"&utm_content="+"blocage-"+blocage()[2];
+function calUrl(){var u="https://calendly.com/pgsarms/appel-de-protocole?hide_gdpr_banner=1&background_color=121014&text_color=f4eee4&primary_color=ff7a2a&utm_source=quiz&utm_medium=roadmap&utm_campaign=roadmap-"+profil()+"&utm_term="+encodeURIComponent(ORI)+"&utm_content=objectif-"+A.obj;
  if(typeof who.name==="string"&&who.name)u+="&name="+encodeURIComponent(who.name);if(typeof who.email==="string"&&who.email)u+="&email="+encodeURIComponent(who.email);return u}
 window.__pgq={MOL:MOL,A:A,Q:Q,result:result,voir:function(n){i=n;show()}}; // pour les tests et la planche 119g
 show();

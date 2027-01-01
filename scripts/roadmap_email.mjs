@@ -26,12 +26,13 @@ export function decode(P, txt) {
     if (v.length) a[q.k] = q.type === "one" || q.type === "consent" ? v[0] : v;
   }
   if (c.effets === "oui") a.det = { x: { effets: "signalés" } };
-  return ["age", "sexe", "obj", "anc", "jours", "act", "repas", "som", "bilan", "budget"].every(k => a[k]) && a.age !== "m18" ? a : null;
+  return ["age", "sexe", "obj", "anc", "jours", "act", "repas", "som", "bilan"].every(k => a[k]) && a.age !== "m18" ? a : null;
 }
 export function email({ P, box }, a, prenom) {
   Object.keys(P.A).forEach(k => delete P.A[k]); Object.assign(P.A, a); P.result();
   const p = P.profil(), pg = `<a href="${SITE}/protocole/?utm_source=quiz&amp;utm_medium=email&amp;utm_campaign=roadmap-${p}">Découvrir le Protocole PG</a>`;
-  const suite = { a: `Tu veux qu'on l'applique ensemble ? <a href="https://calendly.com/pgsarms/appel-de-protocole?utm_source=quiz&amp;utm_medium=email">Réserve ton appel</a>.`, b: `Tu veux qu'on la regarde ensemble ? <a href="https://calendly.com/pgsarms/appel-pilotage-pg-protocol?utm_source=quiz&amp;utm_medium=email">Réserve ton appel</a>. Tu préfères avancer seul ? ${pg}.` }[p] || `Tu veux ton plan écrit sur mesure, à suivre de ton côté ? ${pg}.`;
+  const appel = `<a href="https://calendly.com/pgsarms/appel-de-protocole?utm_source=quiz&amp;utm_medium=email">Réserve ton appel</a>`;
+  const suite = { a: `Tu veux qu'on l'applique ensemble ? ${appel}.`, e: `Tu te projettes sur un an. <a href="https://tally.so/r/Vp5rg6?source=quiz-email">Dépose ta candidature</a>, je la lis moi-même. Tu préfères d'abord en parler ? ${appel}.`, c: `Tu veux ton plan écrit sur mesure, à suivre de ton côté ? ${pg}. Il n'y a pas de suivi après.`, d: `Tu veux en parler ? Réponds à cet e-mail avec ta situation en deux phrases, je te dirai si un appel a du sens.` }[p] || `Commence par là, et reviens me voir quand tu veux.`;
   let h = box.innerHTML.replace(/<div class="noprint">[\s\S]*$/, "</div>")
     .replace(/<figure class="cine[\s\S]*?<\/figure>/, "")
     .replace(/<div class="cta-row noprint"[^>]*>[\s\S]*?<\/div>/g, "")
@@ -55,7 +56,7 @@ export async function envoyer({ html, env, fetch, now = Date.now() }) {
     if (!r.ok) throw new Error(`${method} ${new URL(url).hostname} : ${r.status}`);
     const t = await r.text(); return t ? JSON.parse(t) : {};
   };
-  const B = "https://api.brevo.com/v3", depuis = now - 6 * 3600e3, L = [];
+  const B = "https://api.brevo.com/v3", depuis = now - 48 * 3600e3, L = [];
   for (let page = 1, d; page <= 20; page++) {
     d = await call(`https://api.tally.so/forms/${FORM}/submissions?filter=completed&page=${page}`);
     const T = Object.fromEntries((d.questions || []).map(q => [q.id, (q.title || "").toLowerCase()]));
