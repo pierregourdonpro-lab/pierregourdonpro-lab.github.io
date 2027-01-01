@@ -5,18 +5,18 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ton plan de transformation personnalisé · PG Protocol</title>
-<meta name="description" content="Réponds à quelques questions et reçois ta roadmap : ce qui te bloque aujourd'hui et les 3 étapes pour avancer.">
+<meta name="description" content="Découvre ce qui bloque vraiment ta transformation, et repars avec ton plan sur 12 semaines.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pierregourdonpro-lab.github.io/roadmap/">
 <meta property="og:title" content="Ton plan de transformation personnalisé · PG Protocol">
-<meta property="og:description" content="Réponds à quelques questions et reçois ta roadmap : ce qui te bloque aujourd'hui et les 3 étapes pour avancer.">
+<meta property="og:description" content="Découvre ce qui bloque vraiment ta transformation, et repars avec ton plan sur 12 semaines.">
 <meta property="og:image" content="https://pierregourdonpro-lab.github.io/og-image-ambre1.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pierregourdonpro-lab.github.io/roadmap/">
-<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/png" href="https://pierregourdonpro-lab.github.io/favicon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -368,6 +368,41 @@ html { scroll-behavior: smooth; }
 .res h4{font-family:var(--display);font-size:1.15rem;margin:1.6rem 0 .5rem}
 .res ol{margin:0 0 1rem;padding-left:1.3rem}.res ol li{margin-bottom:.7rem}
 .blk{padding:1.1rem 1.2rem;border-left:3px solid var(--gold);background:rgba(201,164,92,.07);margin:1rem 0}
+.quiz textarea{width:100%;min-height:6rem;padding:.9rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.small{font-size:.85rem}
+.mini .opts{display:flex;flex-wrap:wrap;gap:.45rem}.mini .opts button{padding:.5rem .8rem;font-size:.9rem;border-radius:999px}
+.opts button.on{border-color:var(--gold);background:rgba(255,181,71,.08)}
+.fld{display:block;margin:.8rem 0}.fld span{display:block;font-size:.9rem;color:var(--muted);margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.8rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.err{color:#ff8a6a;font-size:.9rem}
+h4.fam{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:1.4rem 0 .6rem}
+.det{border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}.det h4{margin:0 0 .3rem}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0}.kpi div{border:1px solid var(--line);border-radius:10px;padding:.8rem;text-align:center}
+.kpi b{display:block;font-family:var(--display);font-size:1.5rem;color:var(--gold)}.kpi span{font-size:.8rem;color:var(--muted)}
+@media(max-width:560px){.kpi{grid-template-columns:1fr 1fr}}
+.phase{border-left:3px solid var(--gold);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}.phase>span{font-family:var(--mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.phase ul{margin:.5rem 0 0;padding-left:1.1rem}.phase li{margin-bottom:.5rem}
+.blk.warn{border-left-color:#ff7a5a;background:rgba(255,122,90,.08)}.red{color:#ff8a6a}
+.tbl{overflow-x:auto}.tbl table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.5rem 0 1rem}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:.55rem .4rem;text-align:left;vertical-align:top}.tbl th{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.btn.ghost{background:transparent;color:var(--gold-hi);border:1px solid var(--gold)}
+@media print{.noprint,.pbar,.cursor-glow,.qback{display:none!important}body{background:#fff!important;color:#111!important}.roadmap *{color:#111!important}.roadmap a{color:#7a4f00!important}section{padding:0;border:0}.blk,.det,.kpi div{background:#f6f1e7!important}}
+</style>
+<link rel="stylesheet" href="https://pierregourdonpro-lab.github.io/assets/ambre.css">
+<style>
+/* Quiz à la charte Ambre feu (design_kit_pg) */
+.quiz{border-radius:20px;background:linear-gradient(180deg,#151217,#0f0d11);box-shadow:0 30px 80px -40px rgba(255,120,30,.45)}
+.quiz h3{font-weight:700;letter-spacing:-.025em}
+.opts button,.det,.kpi div{border-radius:16px}
+.opts button{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.opts button:hover,.opts button.on{border-color:var(--gold);background:rgba(255,140,40,.10)}
+.mini .opts button{border-radius:999px}
+.fld input,.fld select,.quiz textarea{border-radius:14px}
+.fld select{appearance:none;-webkit-appearance:none;padding-right:2.6rem;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23FFB547' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 1.1rem center}
+.fld input:focus-visible,.fld select:focus-visible,.quiz textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.kpi b{font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.blk{border-radius:0 16px 16px 0;background:rgba(255,140,40,.08)}
+.qbar{height:4px}
+.quiz button.btn:not(.ghost){border:0}
 /* vidéo du blocage : le lecteur de l'accueil (premium.css), en vertical */
 .cine{position:relative;margin:1.2rem auto;max-width:19rem;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0c0a0c;box-shadow:0 0 0 1px rgba(255,255,255,.09)}
 .cine video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -376,27 +411,24 @@ html { scroll-behavior: smooth; }
 .cine.stop button::before{border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor;height:0;box-sizing:content-box;width:0;margin-left:3px}
 .cine.fini button{padding:0 1.1rem 0 .9rem}
 .cine button:focus-visible{outline:3px solid #F4EEE4;outline-offset:-3px}
-.quiz textarea{width:100%;min-height:6rem;padding:.9rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
-.small{font-size:.85rem}
+@media print{.cine{display:none}}
 </style>
-<link rel="stylesheet" href="/assets/ambre.css">
 </head>
 <body>
-<header class="wrap wide hero">
+<header class="wrap wide hero noprint">
   <div class="brand"><b class="has-logo"><svg class="pg-logo" viewBox="0 0 1642 302" role="img" aria-label="PG SARMS"><defs><linearGradient id="pgLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold,#FFB547)"/><stop offset="1" style="stop-color:var(--a2,var(--gold,#FF5A1F))"/></linearGradient></defs><path class="pg" d="M68,4c26.71-.07,53.43-.12,80.14-.16c12.4-.01,24.81-.03,37.21-.07c10.82-.03,21.64-.05,32.45-.05c5.73-.01,11.45-.02,17.17-.04c5.4-.02,10.8-.02,16.2-.02c1.97,0,3.94-.01,5.91-.02c23.37-.13,45.31,3.37,63.11,19.92C331.24,35.2,338.53,51.87,339,68c.04,.46,.04,.46,.22,2.77c1.46,30.78-11.85,63.52-32.22,86.23c-17.28,18.32-41.34,26.27-66.14,27.11c-3.62,.05-7.23,.08-10.85,.1c-1.38,0-2.76,.01-4.14,.03c-3.72,.02-7.44,.04-11.15,.06c-3.9,.03-7.8,.05-11.7,.08c-7.36,.05-14.73,.09-22.09,.14c-8.4,.05-16.79,.1-25.18,.16c-17.25,.11-34.5,.22-51.75,.32c-.22,.84-.44,1.69-.66,2.56c-2.07,7.99-4.15,15.98-6.23,23.96c-1.06,4.11-2.13,8.21-3.19,12.32c-1.03,3.97-2.06,7.94-3.1,11.91c-.39,1.5-.78,3.01-1.17,4.52c-.55,2.13-1.1,4.25-1.66,6.37c-.31,1.21-.62,2.42-.95,3.66c-1.2,4.27-2.63,8.48-4.04,12.7c-27.33,0-54.67,0-82,0c2.53-10.73,5.11-21.44,7.95-32.09c.37-1.41,.75-2.81,1.12-4.22c.79-2.99,1.58-5.97,2.38-8.96c2.15-8.08,4.28-16.17,6.42-24.25c.11-.42,.11-.42,.66-2.5c4.31-16.33,8.57-32.68,12.78-49.04c.17-.65,.34-1.3,.51-1.96c4.7-18.27,9.34-36.56,13.96-54.85c.5-1.99,1-3.97,1.5-5.95c2.21-8.77,4.42-17.54,6.62-26.32c.92-3.64,1.83-7.27,2.75-10.91c.42-1.68,.84-3.37,1.26-5.05c.59-2.34,1.18-4.69,1.77-7.03c.16-.65,.32-1.3,.49-1.97C63.21,19.87,65.64,11.94,68,4Zm65,65c-1.39,5.27-2.78,10.53-4.16,15.8c-.47,1.78-.95,3.57-1.42,5.36c-.68,2.58-1.36,5.16-2.04,7.75c-.1,.39-.1,.39-.63,2.39c-.4,1.51-.79,3.02-1.18,4.53c-.38,1.46-.77,2.92-1.16,4.37c-.9,3.42-1.41,6.24-1.41,9.8c14.87,.07,29.75,.12,44.62,.16c6.91,.01,13.81,.03,20.72,.07c6.66,.03,13.33,.05,19.99,.05c2.55,.01,5.09,.02,7.63,.04c3.56,.02,7.13,.02,10.69,.02c1.05,.01,2.1,.02,3.18,.03c7.86-.03,13.79-1.35,19.83-6.83c6.47-7.43,8.95-20.83,9.51-30.46c-.35-4.76-1.67-7.87-5.17-11.08c-3.43-1.64-6.15-2.25-9.93-2.24c-.97,0-1.93-.01-2.93-.01c-1.04,.01-2.09,.02-3.17,.02c-1.12,0-2.23,0-3.37,0c-3.68,0-7.35,.02-11.03,.03c-2.54,.01-5.09,.01-7.64,.01c-6.02,.01-12.04,.03-18.06,.05c-6.86,.02-13.72,.03-20.57,.04c-14.1,.02-28.2,.06-42.3,.1Z"/><path class="sm" d="M1199.58,45.88c.4,0,.4,0,2.43,.01c.84,0,1.68,0,2.54,0c2.79,0,5.57,0,8.36,.01c1.93,0,3.85,.01,5.78,.01c5.08,0,10.16,.01,15.24,.02c5.19,.01,10.37,.02,15.55,.02c10.17,.01,20.35,.03,30.52,.05c3,6.39,5.41,12.85,7.58,19.57c.17,.5,.17,.5,1.01,3.06c1.08,3.31,2.15,6.62,3.22,9.93c.75,2.3,1.5,4.61,2.25,6.91c5.95,18.29,11.72,36.63,17.38,55.01c.3,.97,.6,1.95,.91,2.95c.57,1.82,1.13,3.64,1.68,5.47c1.86,5.99,1.86,5.99,2.97,7.1c2.84-8.6,5.67-17.21,8.5-25.81c.21-.65,.42-1.29,.64-1.96c7.21-21.92,14.22-43.9,21.05-65.95c.32-1.02,.63-2.05,.96-3.11c.6-1.92,1.19-3.84,1.78-5.76c.26-.84,.52-1.67,.79-2.54c.11-.36,.11-.36,.68-2.2C1352,47,1352,47,1353,46c2.71-.1,5.39-.13,8.1-.11c.85,0,1.7,0,2.57,0c2.82,0,5.64,0,8.46,.01c1.95,0,3.9,.01,5.85,.01c5.14,0,10.28,.01,15.42,.02c5.24,.01,10.48,.02,15.72,.02c10.3,.01,20.59,.03,30.88,.05c1.59,3.19,1.14,6.63,1.13,10.13c0,.85,0,1.7,0,2.58c.01,2.86,0,5.73,0,8.59c0,2.05,0,4.1,0,6.15c.01,5.57,.01,11.15,0,16.72c0,5.82,0,11.64,.01,17.46c0,9.78,0,19.56-.01,29.33c-.01,11.32,0,22.64,0,33.96c.01,9.7,.01,19.41,0,29.11c0,5.8,0,11.6,.01,17.4c0,5.46,0,10.91-.01,16.36c0,2.01,0,4.02,0,6.02c.01,2.73,0,5.46,0,8.19c0,.8,0,1.61,0,2.44c-.02,5.45-.02,5.45-1.13,6.56c-1.96,.09-3.93,.12-5.9,.11c-1.28,0-2.55,0-3.87,0c-1.37,0-2.74-.01-4.11-.01c-1.24,0-2.47,0-3.75-.01c-4.64,0-9.29-.01-13.93-.03c-10.48-.02-20.96-.04-31.44-.06c-.33-37.67-.67-75.33-1-113c-10.48,31.83-20.88,63.65-30.83,95.65c-.17,.55-.17,.55-1.04,3.32c-.64,2.06-1.28,4.11-1.91,6.16c-.28,.9-.56,1.8-.85,2.72c-.12,.39-.12,.39-.73,2.37C1340,256,1340,256,1339,257c-1.44,.09-2.89,.12-4.34,.11c-.92,0-1.84,0-2.79,0c-1,0-2-.01-3.03-.01c-1.02,0-2.04-.01-3.09-.01c-3.27,0-6.54-.01-9.81-.03c-2.21,0-4.43-.01-6.64-.01c-5.43-.01-10.87-.03-16.3-.05c-7.88-23.32-15.43-46.74-22.91-70.2c-4.67-14.61-9.38-29.2-14.09-43.8c-.17,19-.17,19-1,114c-20.67,0-41.33,0-62,0c-.02-27.36-.04-54.73-.05-82.09c-.01-12.7-.01-25.41-.03-38.11c-.01-11.07-.01-22.14-.01-33.21c-.01-5.86-.01-11.73-.02-17.59c0-5.52,0-11.03,0-16.54c0-2.03-.01-4.06-.01-6.09c0-2.76,0-5.52,0-8.28c0-.81-.01-1.63-.01-2.46c.02-6.5,.21-6.74,6.71-6.75Z"/><path class="pg" d="M380.56,143.88c1.15,0,2.3,0,3.48,0c1.32,0,2.63,0,3.98,0c1.47,0,2.94,0,4.41,.01c1.54,0,3.08,0,4.62,0c4.18,0,8.37,0,12.55,.01c4.37,0,8.74,.01,13.11,.01c8.28,0,16.56,.01,24.84,.02c9.43,.01,18.85,.01,28.27,.02c19.4,.01,38.79,.03,58.18,.05c-1.21,4.57-2.42,9.14-3.62,13.71c-.41,1.55-.82,3.1-1.23,4.64c-3.98,15.08-8.08,30.12-12.21,45.15c-.54,1.97-1.08,3.94-1.62,5.9c-2.25,8.18-4.5,16.35-6.75,24.52c-.77,2.8-1.54,5.6-2.31,8.4c-2.24,8.15-4.48,16.29-6.73,24.44c-.53,1.92-1.06,3.85-1.59,5.77c-.98,3.56-1.96,7.11-2.94,10.67c-.29,1.06-.58,2.11-.88,3.2c-.27,.96-.53,1.93-.81,2.92c-.23,.84-.46,1.67-.7,2.53c-.49,1.73-1.04,3.44-1.61,5.15c-28.55,.07-57.11,.12-85.66,.15c-3.38,.01-6.75,.01-10.13,.01c-.67,.01-1.34,.01-2.04,.01c-10.86,.01-21.72,.03-32.58,.06c-11.16,.03-22.31,.05-33.47,.05c-6.26,.01-12.52,.02-18.79,.04c-5.9,.02-11.8,.02-17.7,.02c-2.16,0-4.32,.01-6.47,.02c-22.81,.11-44.05-3.3-61.36-19.4c-12.22-13.26-16.39-31.16-16.12-48.78c.79-13.74,4.91-27.23,9.32-40.18c.78-.02,1.57-.04,2.38-.06c28.14-.75,53.08-1.68,77.99-16.01c1.84-1.05,3.72-2.01,5.63-2.93c-.5,2.02-1,4.04-1.5,6.06c-.08,.34-.08,.34-.5,2.06c-1.12,4.51-2.3,9.01-3.53,13.5c-.75,2.75-1.48,5.49-2.22,8.24c-.37,1.38-.75,2.75-1.13,4.12C291,215.57,289.23,222.16,291,230c2.16,3.46,3.12,4.71,7,6c1.76,.09,3.53,.12,5.3,.12c.55,0,.55,0,3.32,0c.61,0,.61,0,3.65-.01c.64,0,.64,0,3.85,0c3.48,0,6.96,0,10.43-.01c3.64,0,7.28-.01,10.91-.01c6.89,0,13.77-.01,20.66-.02c7.83-.01,15.67-.01,23.51-.02c16.12-.01,32.25-.03,48.37-.05c.24-.84,.47-1.68,.72-2.54c.88-3.1,1.76-6.21,2.64-9.31c.38-1.35,.77-2.69,1.15-4.04c.54-1.93,1.09-3.86,1.64-5.79c.33-1.16,.66-2.32,1-3.52C436,208,436,208,437,206c-27.33,0-54.67,0-82,0c.76-4.55,1.59-8.02,3.15-12.27c.44-1.21,.89-2.41,1.34-3.66c.48-1.29,.97-2.59,1.45-3.88c.49-1.33,.98-2.67,1.47-4c3.3-8.88,6.71-17.71,10.22-26.5c.42-1.07,.85-2.14,1.28-3.23c3.4-8.43,3.4-8.43,6.65-8.58Z"/><path class="sm" d="M1001.42,45.86c.96-.01,1.91-.01,2.9-.02c.52,0,.52,0,3.2,0c.55,0,.55,0,3.36-.02c3.69-.01,7.38-.02,11.07-.02c2.57-.01,5.15-.01,7.72-.02c4.72-.01,9.44-.02,14.16-.02c6.9,0,13.8-.02,20.7-.05c6-.02,12.01-.03,18.01-.03c2.53-.01,5.07-.01,7.6-.03c25.36-.12,54.22-.11,74.02,18.31c12.62,13.96,15.24,30.57,15.22,48.73c-.01,.66-.01,1.32-.01,2c-.03,10.35-.68,19.59-4.37,29.31c-.35,.93-.7,1.86-1.06,2.82c-4.57,10.36-13.13,18.69-22.94,24.18c-1.98,.71-3.98,1.39-6,2c8.07,17.22,16.57,34.21,25.12,51.2C1185,253.8,1185,253.8,1185,257c-24.33,0-48.67,0-73,0c-4.62-9.24-9.09-18.49-13.25-27.94c-4.63-10.46-9.43-20.83-14.5-31.09c-.43-.88-.86-1.76-1.3-2.67c-.38-.76-.76-1.52-1.15-2.31c-.8-1.99-.8-1.99-.8-4.99c-6.33,0-12.67,0-19,0c0,23,0,46,0,69c-22,0-44,0-66,0c-.02-27.36-.04-54.73-.05-82.09c-.01-12.7-.01-25.41-.03-38.11c-.01-11.07-.01-22.14-.01-33.21c-.01-5.86-.01-11.73-.02-17.59c0-5.52,0-11.03,0-16.54c0-2.03-.01-4.06-.01-6.09c0-2.76,0-5.52,0-8.28c0-.81-.01-1.63-.01-2.46c.02-6.75,.02-6.75,5.55-6.77ZM1063,100c-1.17,3.51-1.13,6.65-1.1,10.29c0,.71,.01,1.42,.01,2.14c0,2.25,.01,4.51,.03,6.76c0,1.53,.01,3.05,.01,4.58c.01,3.74,.03,7.49,.05,11.23c5.41,.1,10.81,.17,16.22,.22c1.84,.02,3.68,.05,5.51,.08c2.66,.05,5.31,.07,7.96,.09c.81,.02,1.62,.04,2.46,.06c5.7,.01,10.13-1.17,14.85-4.45c4.54-5.59,5.47-9.89,5-17c-1-4.23-2.26-7.24-5.31-10.37c-5.74-3.48-10.85-3.91-17.37-3.83c-.81,.01-1.63,.01-2.46,.01c-2.58,.01-5.16,.04-7.73,.07c-1.76,.01-3.52,.01-5.27,.02c-4.29,.02-8.57,.06-12.86,.1Z"/><path class="sm" d="M1544.44,41.63c.44,0,.44,0,2.7,.01c26.23,.15,54.77,2.26,74.86,21.36c12.56,14.33,15.18,33.55,14,52c-1,1-1,1-3.51,1.12c-1.12,0-2.24,0-3.39-.01c-1.26,0-2.52,0-3.82,0c-1.39,0-2.77-.01-4.16-.01c-1.41,0-2.82-.01-4.23-.01c-3.72,0-7.44-.01-11.16-.02c-3.8-.01-7.59-.02-11.38-.02c-7.45-.01-14.9-.03-22.35-.05c-.12-.83-.25-1.66-.37-2.52c-.17-1.08-.34-2.17-.52-3.28c-.16-1.08-.33-2.16-.5-3.27c-.75-3.6-1.81-5.53-4.61-7.93c-9.82-5.17-26.59-4.65-37.06-1.69c-3.02,1.03-4.91,2.21-6.94,4.69c-1.05,3.97-1.29,6.24,.17,10.1c3.02,4.79,7.24,5.15,12.54,6.39c10.08,2.24,20.22,4.15,30.36,6.08c35.03,6.7,35.03,6.7,47.37,13.18c.65,.34,1.3,.67,1.98,1.02c12.94,6.96,19.93,16.89,24.82,30.49c5.05,18.17,3.53,41.72-4.93,58.68c-8.8,14.53-22.29,24.36-38.7,28.69c-16.02,3.77-31.78,4.58-48.17,4.56c-.85,0-1.69,0-2.56,0c-12.05-.03-23.99-.09-35.88-2.19c-.71-.12-1.41-.24-2.14-.36c-15.95-2.79-32.67-9.49-43.11-22.39C1452.94,220.56,1453,203.66,1453,185c21.33,0,42.67,0,64,0c.67,4.33,1.33,8.67,2,13c2,5,2,5,4.25,6.19c.91,.27,1.82,.53,2.75,.81c.9,.34,1.8,.68,2.73,1.03c5.41,1.61,10.93,1.34,16.53,1.34c2.1,0,4.21,.04,6.31,.08c7.44,.06,13.17-.15,19.43-4.45c2.84-4.26,2.74-8.01,2-13c-3.94-6.17-11.08-7.1-17.83-8.65c-3.05-.65-6.11-1.27-9.18-1.87c-2.31-.47-4.62-.94-6.93-1.41c-3.58-.72-7.17-1.44-10.76-2.16c-51.43-10.29-51.43-10.29-65.1-28.28c-10.62-16.48-11.45-38.17-8.14-57.07c3.21-14.76,10.71-26.75,23.32-35.25c19.58-12.36,43.5-13.89,66.06-13.68Z"/><path class="sm" d="M689.95,42.68c3.21,.01,6.43-.02,9.65-.04c24.63-.08,49.79,2.4,68.88,19.59C782.71,77.29,783,96.22,783,116c-21,0-42,0-63,0c-.67-4.33-1.33-8.67-2-13c-7.81-7.81-16.99-7.25-27.44-7.25C678.27,95.9,678.27,95.9,673,99c-2.6,2.77-3.43,4.71-3.44,8.5c-.01,.38-.01,.38-.06,2.28c.72,3.22,1.86,4.25,4.5,6.22c2.81,.94,5.43,1.64,8.31,2.25c.88,.2,1.77,.4,2.68,.61c6.43,1.43,12.9,2.73,19.37,4.03c60.25,12.08,60.25,12.08,74.45,30.45c10.76,16.56,11.61,39.26,8.06,58.22c-3.2,14.49-10.71,27.33-23.17,35.8c-20.95,13.11-45.56,13.87-69.57,13.89c-.82,0-1.63,0-2.47,0c-26.42-.03-55.24-1.72-75.43-20.83C602.02,224.97,603,204.8,603,185c21,0,42,0,63,0c.33,4,.67,8,1,12c2.21,4.51,4.47,6.85,9,9c5.47,1.77,11.42,1.26,17.11,1.3c1.42,.01,2.84,.03,4.26,.06c14.87,.31,14.87,.31,21.63-4.36c2.71-4.06,2.52-7.24,2-12c-1.39-3.76-2.42-4.71-6.01-6.5c-4.45-1.82-9-2.68-13.71-3.55c-1.91-.37-3.82-.74-5.73-1.11c-.99-.19-1.98-.38-3-.57C626.54,166.66,626.54,166.66,613,149c-7.43-12.28-9.36-23.01-9.32-37.34c.01-2.03-.02-4.05-.04-6.07C603.63,90.25,607,76.82,617,65c.24-.29,.24-.29,1.45-1.77c7.36-8.2,17.66-13,28.05-16.1c.64-.2,1.28-.39,1.94-.58c13.68-3.74,27.42-3.89,41.51-3.87Z"/><path class="sm" d="M842,46c2.9-.29,5.59-.38,8.49-.34c.44,0,.44,0,2.66,0c2.91,0,5.82,.02,8.73,.05c2.02,0,4.03,.01,6.05,.01c5.31,.01,10.62,.04,15.93,.07c5.41,.03,10.83,.05,16.25,.06c10.63,.04,21.26,.09,31.89,.15c1.68,3.82,3.28,7.52,4.37,11.56c.23,.83,.46,1.67,.7,2.53c.24,.89,.48,1.79,.72,2.71c.13,.48,.13,.48,.8,2.92c.57,2.09,1.14,4.19,1.7,6.28c.92,3.39,1.84,6.78,2.76,10.17c.98,3.59,1.96,7.19,2.94,10.79c3.23,11.87,6.5,23.74,9.78,35.6c.99,3.59,1.98,7.17,2.96,10.76c3.47,12.57,6.95,25.13,10.43,37.7c.61,2.19,1.22,4.38,1.82,6.57c3.27,11.8,3.27,11.8,4.71,16.99c2.11,7.59,4.21,15.18,6.3,22.77c.69,2.48,1.37,4.95,2.05,7.43c1,3.62,2,7.25,2.99,10.88c.3,1.09,.6,2.17,.91,3.3c.27,1,.55,2,.83,3.03c.23,.88,.47,1.75,.72,2.65C990,253,990,253,990,257c-22.33,0-44.67,0-67,0c-3.38-10.14-3.38-10.14-4.61-15.06c-.26-1.04-.52-2.09-.79-3.16c-.26-1.06-.52-2.13-.79-3.22c-.27-1.08-.54-2.17-.82-3.29c-1.99-8-1.99-8-1.99-10.27c-19.33,0-38.67,0-58,0c-.67,3.67-1.33,7.33-2,11c-.46,2.03-.95,4.06-1.47,6.07c-.26,1-.52,2-.79,3.02c-.26,1-.53,2-.8,3.04c-.27,1.03-.54,2.07-.82,3.14c-1.99,7.6-1.99,7.6-3.12,8.73c-2.06,.09-4.11,.12-6.17,.11c-.32,0-.32,0-1.95,0c-2.14,0-4.28,0-6.42-.01c-1.47,0-2.95-.01-4.43-.01c-3.9,0-7.8-.01-11.69-.02c-3.98-.01-7.95-.02-11.93-.02c-7.8-.01-15.61-.03-23.41-.05c1.14-5.31,2.37-10.55,3.9-15.77c.18-.64,.37-1.28,.56-1.94c.42-1.42,.83-2.84,1.25-4.26c.69-2.38,1.39-4.76,2.08-7.14c1.09-3.76,2.19-7.51,3.28-11.27c2.2-7.54,4.39-15.09,6.58-22.64c.2-.71,.41-1.42,.62-2.14c1.49-5.16,2.99-10.31,4.48-15.46c.22-.75,.43-1.49,.65-2.26c1.96-6.76,3.92-13.51,5.88-20.27c1.97-6.8,3.94-13.61,5.91-20.41c1.96-6.75,3.92-13.5,5.87-20.25c.3-1.05,.61-2.09,.92-3.17c3.18-10.98,6.3-21.97,9.32-33c.26-.95,.52-1.9,.78-2.88c1.21-4.43,2.41-8.87,3.6-13.31c.41-1.54,.83-3.08,1.25-4.62c.18-.69,.36-1.38,.55-2.1c.86-3.15,1.68-5.36,3.52-8.11Zm43,57c-1.79,7.13-3.58,14.26-5.37,21.39c-.83,3.31-1.66,6.62-2.5,9.93c-.96,3.82-1.92,7.64-2.87,11.45c-.15,.59-.15,.59-.9,3.56c-.28,1.12-.56,2.24-.85,3.39c-.24,.98-.49,1.95-.74,2.95c-1.02,4.42-1.88,8.88-2.77,13.33c11,0,22,0,33,0c-3.86-17.59-7.73-35.17-11.87-52.69c-.29-1.23-.58-2.46-.87-3.73c-.27-1.13-.54-2.25-.81-3.4c-.24-.98-.47-1.97-.71-2.98C887,104,887,104,885,103Z"/><path class="pg" d="M368.96,47.87c1.61,0,3.22,0,4.83,0c4.35-.01,8.71-.01,13.06,0c4.6,0,9.2,0,13.8-.01c7.75,0,15.5,0,23.26,.01c8.86,.01,17.72,0,26.58,0c7.68-.01,15.35-.01,23.02,0c4.56,0,9.11,0,13.66-.01c23.63-.01,47.22,.35,70.83,1.14c-.68,1.65-1.36,3.29-2.03,4.94c-.38,.91-.76,1.83-1.15,2.77C547,75.68,538.6,94.37,530,113c-62.67,0-125.33,0-188,0c1.12-8.92,1.12-8.92,1.97-11.95c4.61-17.43,4.24-34.56,.03-52.05c8.32-1.17,16.59-1.14,24.96-1.13Z"/></svg><span>Pierre Gourdon</span></b><span>Ta roadmap</span></div>
   <div class="hero-text" style="max-width:52rem">
-    <span class="eyebrow">Gratuit · 2 minutes · Réservé aux plus de 18 ans</span>
-    <h1 style="hyphens:auto;-webkit-hyphens:auto">Ton plan de transformation personnalisé, <span>en 2 minutes.</span></h1>
-    <p class="lead">Réponds à quelques questions. Tu obtiens ta roadmap&#8239;: <b class="gold">ce qui te bloque aujourd'hui</b> et les 3 étapes pour avancer.</p>
+    <span class="eyebrow">Gratuit · 6 minutes · Réservé aux plus de 18 ans</span>
+    <h1 style="hyphens:auto;-webkit-hyphens:auto">Découvre ce qui bloque vraiment ta transformation, <span>et ton plan sur 12 semaines.</span></h1>
+    <p class="lead">Entraînement, nutrition, sommeil, bilan sanguin et protocole&#8239;: réponds aux questions, tu repars avec <b class="gold">ton plan complet</b>, à l'écran et en PDF.</p>
     <div class="cta-row">
-      <a class="btn" href="#quiz-sec">Je fais mon plan →</a>
+      <a class="btn" href="#quiz-sec">Je construis ma roadmap →</a>
     </div>
   </div>
 </header>
 
 <section id="quiz-sec">
   <div class="wrap">
-    <span class="eyebrow">Ta roadmap</span>
     <div class="quiz" id="quiz" aria-live="polite">
       <noscript><p>Le questionnaire a besoin de JavaScript pour fonctionner.</p></noscript>
     </div>
@@ -409,96 +441,215 @@ html { scroll-behavior: smooth; }
 
 <script>
 (function(){
-var Q=[
- {t:"Tu cherches quoi aujourd'hui ?",k:"cherche",o:[["Un accompagnement complet avec un suivi humain","acc"],["Un plan à suivre seul","plan"],["Des infos sur des produits précis","infos"]]},
- {t:"Quel âge as-tu ?",k:"age",o:[["Moins de 18 ans","m18"],["18 à 29 ans","18"],["30 à 39 ans","30"],["40 à 49 ans","40"],["50 ans et plus","50"]]},
- {t:"Ton objectif n°1 pour les 6 prochains mois ?",k:"obj",o:[["Perdre du gras (surtout le ventre)","gras"],["Prendre du muscle","muscle"],["Les deux à la fois","recompo"],["Retrouver énergie et performance","energie"]]},
- {t:"Depuis combien de temps tu t'entraînes ?",k:"anc",o:[["Je ne m'entraîne pas","0"],["Moins d'1 an","1"],["1 à 5 ans","5"],["Plus de 5 ans","5p"]]},
- {t:"Combien de séances par semaine aujourd'hui ?",k:"seances",o:[["0","0"],["1 ou 2","12"],["3 ou 4","34"],["5 et plus","5"]]},
- {t:"Qu'est-ce qui te bloque le plus, selon toi ?",k:"bloc",o:[["Je stagne malgré mes efforts","stagne"],["Le ventre ne part pas","ventre"],["Je manque d'énergie, je dors mal","energie"],["Je ne sais pas quoi faire exactement","plan"],["Je manque de temps","temps"]]},
- {t:"Qu'as-tu déjà essayé ?",k:"essai",multi:1,o:[["Un programme ou une appli","appli"],["Un coach","coach"],["Un régime strict","regime"],["Un protocole d'optimisation avancé","protocole"],["Rien de structuré","rien"]]},
- {t:"Ton dernier bilan sanguin ?",k:"bilan",o:[["Il y a moins de 6 mois","recent"],["Il y a plus de 6 mois","ancien"],["Jamais","jamais"]]},
- {t:"Combien de temps peux-tu y consacrer par semaine ?",k:"dispo",o:[["Moins de 3 h","3"],["3 à 5 h","35"],["Plus de 5 h","5"]]},
- {t:"Pourquoi maintenant ?",k:"pourquoi",text:1},
- {t:"Ta situation pro aujourd'hui ?",k:"pro",note:"Ton plan s'adapte à ton rythme de vie.",o:[["Salarié","sal"],["Cadre ou poste à responsabilité","cadre"],["Indépendant ou chef d'entreprise","indep"],["Étudiant","etu"],["Autre","autre"]]},
- {t:"Tes horaires de travail ?",k:"horaires",o:[["Fixes, en journée","fixe"],["Décalés ou de nuit","decale"],["Variables, avec des déplacements","variable"],["Je gère mon emploi du temps","libre"]]},
- {t:"Pour que ton plan soit réaliste : quel budget comptes-tu investir dans ta transformation sur les 6 prochains mois ?",k:"budget",note:"Il n'y a pas de bonne réponse : ton plan s'adapte à ce que tu peux mettre.",o:[["Moins de 500 €","500"],["500 à 1 000 €","1000"],["1 000 à 2 500 €","2500"],["2 500 à 5 000 €","5000"],["Plus de 5 000 €","5000p"]]},
- {t:"Si c'est le bon accompagnement pour toi, es-tu prêt à démarrer rapidement ?",k:"pret",o:[["Oui","oui"],["Pas encore, je me renseigne","renseigne"]]},
-];
-function vue(q){return!q.si||q.si()}
-var OBJ={gras:"perdre du gras",muscle:"prendre du muscle",recompo:"perdre du gras et prendre du muscle",energie:"retrouver énergie et performance"};
-var BLOC={
- stagne:"Ton corps s'est adapté. Tu refais ce qui a marché au début, et ça ne suffit plus.",
- ventre:"Après 35 ans, l'entraînement seul suffit rarement à faire partir le ventre. Il faut regarder l'ensemble : alimentation, sommeil, récupération et marqueurs sanguins.",
- energie:"Tu ne peux pas construire un physique sur une récupération à moitié vide. On commence par là.",
- plan:"Tu n'as pas un problème de motivation, tu as un problème de plan.",
- temps:"Il te faut moins de séances, mais mieux construites."};
-// Vidéo du blocage. [seconde d'arrêt quand la suite n'est pas un appel (profils j et c) : la dernière phrase parle d'appel ; texte pour les lecteurs d'écran]
-var FILM={
- stagne:[17.4,"Tu forces, et rien ne bouge. Ton corps connaît ta routine par cœur. Il n'a plus de raison de changer. Change une chose à la fois, et regarde ce que ça donne. Pas plus dur. Plus précis."],
- ventre:[17.9,"Tu te bouges, et le ventre reste là. Normal. Une séance, c'est une heure. Il reste les 23 autres : ce que tu manges, comment tu dors. Ton ventre se joue sur toute ta journée. Tout compte."],
- energie:[16,"Tu te lèves déjà fatigué. Ton corps se recharge quand tu dors. Mal dormi ? Tu démarres à plat. Forcer plus te vide plus vite. Recharge d'abord. Force ensuite."],
- plan:[19,"Tu ne sais pas quoi faire ? Dix vidéos, dix avis différents. Tu essaies tout, rien ne tient. Un plan te dit quoi faire lundi, et ce que tu peux oublier. Une chose après l'autre."],
- temps:[15.9,"Tes journées sont déjà pleines. Un plan trop gros, ça déborde. Tu rates une séance, puis tu lâches. Compte le temps que tu as vraiment. Peu de temps. Bien placé."]};
-var ESSAI={appli:"un programme ou une appli",coach:"un coach",regime:"un régime strict",protocole:"un protocole d'optimisation avancé"};
-var CAL={a:"https://calendly.com/pgsarms/appel-de-protocole",b:"https://calendly.com/pgsarms/appel-pilotage-pg-protocol"};
-var YT="https://www.youtube.com/@pgsarms";
-var FORM="X5DOYL",KEY="pg_quiz_lead";
-var box=document.getElementById('quiz'),i=0,ans={},who={};
+var FAM=["SARMs","Stéroïdes anabolisants","Prohormones","Hormones","Ancillaires","Sécrétagogues","Peptides","GLP-1","Métaboliques","Nootropiques","Compléments","Protections","Autres"];
+var MOL=[["(−)-BPAP","bpap",9],["(−)-PPAP","ppap",9],["1-Andro (1-DHEA)","1-andro-1-dhea",2],["1-testostérone (DHB)","1-testosterone-dhb",1],["11-Oxo (adrénostérone)","11-oxo-adrenosterone",2],["19-Nor-Andro (19-nor-DHEA)","19-nor-andro-19-nor-dhea",2],["4-Andro (4-DHEA)","4-andro-4-dhea",2],["4-chlorodéhydrométhyltestostérone (Turinabol)","4-chlorodehydromethyltestosterone-turinabol",1],["5-amino-1MQ","5-amino-1mq",8],["7-Keto-DHEA (et bêta-androstenetriol)","7-keto-dhea-et-beta-androstenetriol",10],["9-Me-BC (9-méthyl-β-carboline)","9-me-bc-9-methyl-carboline",9],["AC-262,536","ac-262-536",0],["ACD856","acd856",9],["ACE-031 (ramatercept)","ace-031-ramatercept",6],["Acide ursodesoxycholique (UDCA, ursodiol)","acide-ursodesoxycholique-udca-ursodiol",11],["ACP-105","acp-105",0],["Adipotide (FTPP)","adipotide-ftpp",6],["Adrafinil","adrafinil",9],["AF710B (ANAVEX 3-71)","af710b-anavex-3-71",9],["AICAR (acadesine)","aicar-acadesine",8],["Alpha-GPC et citicoline","alpha-gpc-et-citicoline",9],["Anastrozole","anastrozole",4],["Andarine (S-4)","andarine-s-4",0],["Aniracetam","aniracetam",9],["AOD-9604 et fragment 176-191","aod-9604-et-fragment-176-191",6],["ARA-290 (cibinetide)","ara-290-cibinetide",6],["Ashwagandha","ashwagandha",10],["Aspirine à faible dose","aspirine-a-faible-dose",11],["Bacopa monnieri","bacopa-monnieri",10],["BAM-15","bam-15",8],["Berbérine","berberine",10],["Bergamote (Citrus bergamia)","bergamote-citrus-bergamia",11],["Bleu de méthylène (chlorure de méthylthioninium)","bleu-de-methylene-chlorure-de-methylthioninium",9],["Boldenone (Equipoise)","boldenone-equipoise",1],["BPC-157","bpc-157",6],["Bromantane","bromantane",9],["Bupropion (Wellbutrin, Zyban)","bupropion-wellbutrin-zyban",9],["Cabergoline","cabergoline",4],["Caféine et L-théanine","cafeine-et-l-theanine",9],["Cagrilintide (et CagriSema)","cagrilintide-et-cagrisema",7],["Cardarine (GW-501516)","cardarine-gw-501516",0],["Cardiogen (AEDR)","cardiogen-aedr",6],["Cartalax (AED)","cartalax-aed",6],["CJC-1295 (avec et sans DAC)","cjc-1295-avec-et-sans-dac",5],["Clenbuterol","clenbuterol",8],["Clomifene","clomifene",4],["Coenzyme Q10","coenzyme-q10",11],["Coluracetam (MKC-231)","coluracetam-mkc-231",9],["Créatine","creatine",10],["Dapoxétine (Priligy)","dapoxetine-priligy",12],["DHEA (déhydroépiandrostérone)","dhea-dehydroepiandrosterone",3],["Dihexa","dihexa",9],["DMAA (1,3-dimethylamylamine)","dmaa-1-3-dimethylamylamine",8],["DMHA (octodrine, 2-aminoisoheptane)","dmha-octodrine-2-aminoisoheptane",8],["DMZ (diméthazine, mebolazine)","dmz-dimethazine-mebolazine",2],["DNP (2,4-dinitrophénol)","dnp-2-4-dinitrophenol",8],["Don du sang et saignée","don-du-sang-et-saignee",12],["Drostanolone (Masteron)","drostanolone-masteron",1],["DSIP (peptide inducteur du sommeil delta)","dsip-peptide-inducteur-du-sommeil-delta",6],["Ecdysterone et turkesterone","ecdysterone-et-turkesterone",10],["Enclomiphene","enclomiphene",4],["Ephedrine (et « ECA »)","ephedrine-et-eca",8],["Epitalon (epithalon)","epitalon-epithalon",6],["Exemestane","exemestane",4],["Ezetimibe","ezetimibe",11],["Fadogia agrestis","fadogia-agrestis",10],["Fasoracetam (NS-105)","fasoracetam-ns-105",9],["Finasteride et dutasteride","finasteride-et-dutasteride",4],["Fluoxymesterone (Halotestin)","fluoxymesterone-halotestin",1],["Follistatine-344","follistatine-344",6],["FOXO4-DRI","foxo4-dri",6],["GB-115 (Ranquilon)","gb-115-ranquilon",9],["GHK-Cu","ghk-cu",6],["GHRP-2 (pralmoreline)","ghrp-2-pralmoreline",5],["GHRP-6","ghrp-6",5],["Glutathion","glutathion",11],["Gonadoreline","gonadoreline",6],["Guanfacine (Intuniv)","guanfacine-intuniv",9],["GW-0742","gw-0742",0],["Halodrol (CDMA)","halodrol-cdma",2],["hCG (gonadotrophine chorionique)","hcg-gonadotrophine-chorionique",4],["Hexareline","hexareline",5],["HMG / ménotropine (Menopur)","hmg-menotropine-menopur",4],["Hormone de croissance (somatropine)","hormone-de-croissance-somatropine",3],["Hydne hérisson (lion’s mane)","hydne-herisson-lion-s-mane",10],["IGF-1 (et IGF-1 LR3)","igf-1-et-igf-1-lr3",3],["Ipamoreline","ipamoreline",5],["Isotretinoine","isotretinoine",11],["Kisspeptine","kisspeptine",6],["KPV","kpv",6],["L-carnitine","l-carnitine",10],["Letrozole","letrozole",4],["Levothyroxine (T4)","levothyroxine-t4",3],["Levure de riz rouge (monacoline K)","levure-de-riz-rouge-monacoline-k",11],["LGD-3303","lgd-3303",0],["Ligandrol (LGD-4033)","ligandrol-lgd-4033",0],["Liothyronine (T3)","liothyronine-t3",3],["Liraglutide","liraglutide",7],["LL-37 (cathélicidine)","ll-37-cathelicidine",6],["Mazdutide","mazdutide",7],["Melanotan II","melanotan-ii",6],["Mesterolone (Proviron)","mesterolone-proviron",1],["Metandienone (Dianabol)","metandienone-dianabol",1],["Metformine","metformine",8],["Methasterone (Superdrol)","methasterone-superdrol",1],["Methenolone (Primobolan)","methenolone-primobolan",1],["Methylstenbolone (M-Sten)","methylstenbolone-m-sten",1],["Minoxidil","minoxidil",11],["MK-677 (ibutamoren)","mk-677-ibutamoren",5],["Modafinil et armodafinil","modafinil-et-armodafinil",9],["MOTS-c","mots-c",6],["Mélatonine","melatonine",10],["NAC (N-acetylcysteine)","nac-n-acetylcysteine",11],["NAD+ et précurseurs (NMN, NR)","nad-et-precurseurs-nmn-nr",10],["Nandrolone (Deca, NPP)","nandrolone-deca-npp",1],["Nebivolol (et bêtabloquants)","nebivolol-et-betabloquants",11],["Nefiracetam","nefiracetam",9],["Niacine (vitamine B3 à forte dose)","niacine-vitamine-b3-a-forte-dose",11],["Noopept (omberacetam)","noopept-omberacetam",9],["NSI-189 (amdiglurax)","nsi-189-amdiglurax",9],["Ocytocine","ocytocine",3],["Oméga-3 (EPA et DHA)","omega-3-epa-et-dha",10],["Oméga-3 à visée cardiovasculaire","omega-3-a-visee-cardiovasculaire",11],["Orforglipron","orforglipron",7],["Orlistat","orlistat",8],["Ostarine (enobosarm)","ostarine-enobosarm",0],["Oxandrolone (Anavar)","oxandrolone-anavar",1],["Oxiracetam","oxiracetam",9],["Oxymetholone (Anadrol)","oxymetholone-anadrol",1],["PEG-MGF (facteur de croissance mécanique pégylé)","peg-mgf-facteur-de-croissance-mecanique-pegyle",6],["Phenibut","phenibut",9],["Phentermine","phentermine",8],["Phenylpiracetam","phenylpiracetam",9],["Pinealon","pinealon",6],["Piracetam","piracetam",9],["Pramipexole (Sifrol)","pramipexole-sifrol",12],["Pramiracetam","pramiracetam",9],["PRL-8-53","prl-8-53",9],["PT-141 (bremelanotide)","pt-141-bremelanotide",6],["RAD-140 (testolone)","rad-140-testolone",0],["RAD-150 (TLB-150)","rad-150-tlb-150",0],["Raloxifene","raloxifene",4],["Retatrutide","retatrutide",7],["Rhodiola rosea","rhodiola-rosea",10],["RU-58841","ru-58841",4],["S-23","s-23",0],["Salbutamol (albuterol)","salbutamol-albuterol",8],["Selank","selank",9],["Semaglutide","semaglutide",7],["Semax","semax",9],["Sermoreline","sermoreline",5],["Shilajit","shilajit",10],["Sibutramine","sibutramine",8],["Sildenafil (Viagra)","sildenafil-viagra",11],["Silymarine (chardon-Marie)","silymarine-chardon-marie",11],["SLU-PP-332","slu-pp-332",8],["Sobétirome (GC-1)","sobetirome-gc-1",8],["SR9009 (stenabolic)","sr9009-stenabolic",8],["SR9011","sr9011",8],["SS-31 (elamipretide)","ss-31-elamipretide",6],["Stanozolol (Winstrol)","stanozolol-winstrol",1],["Statines","statines",11],["Survodutide","survodutide",7],["T2 (3,5-diiodothyronine)","t2-3-5-diiodothyronine",3],["Tadalafil","tadalafil",11],["TAK-653 (osavampator)","tak-653-osavampator",9],["Tamoxifene","tamoxifene",4],["Taurine","taurine",11],["TB-500","tb-500",6],["Telmisartan","telmisartan",11],["Tesamoreline","tesamoreline",5],["Tesofensine","tesofensine",8],["Testagen (KEDG)","testagen-kedg",6],["Testostérone (TRT vs usage hors cadre)","testosterone-trt-vs-usage-hors-cadre",3],["Thymosine alpha-1 (thymalfasine)","thymosine-alpha-1-thymalfasine",6],["Tianeptine","tianeptine",9],["Tirzepatide","tirzepatide",7],["Tongkat ali (Eurycoma longifolia)","tongkat-ali-eurycoma-longifolia",10],["Toremifene","toremifene",4],["Trenavar (trendione)","trenavar-trendione",2],["Trenbolone","trenbolone",1],["Trestolone (MENT)","trestolone-ment",1],["Triptoreline","triptoreline",4],["Tropisetron","tropisetron",9],["TUDCA (acide tauroursodesoxycholique)","tudca-acide-tauroursodesoxycholique",11],["Usmarapride, prucalopride et récepteurs 5-HT4","usmarapride-prucalopride-et-recepteurs-5-ht4",9],["Vesugen (KED)","vesugen-ked",6],["Vilon (KE)","vilon-ke",6],["Vitamine B12 (cobalamine)","vitamine-b12-cobalamine",10],["Vitamine D","vitamine-d",10],["Vitamine K2","vitamine-k2",11],["YK-11","yk-11",0],["Yohimbine","yohimbine",10],["Zinc et magnésium","zinc-et-magnesium",10],["Épi-andro (épiandrostérone)","epi-andro-epiandrosterone",2]];
+
+var U="https://pgsarms.com/molecules-decodees/";
+var HORM=[0,1,2,3]; // familles hormonales : SARM, stéroïdes, prohormones, hormones
+var A={},i=0,who={},box=document.getElementById('quiz');
 var ORI=(new URLSearchParams(location.search).get("utm_source")||"direct").slice(0,30);
 // compteur anonyme (pg-compteur) : la dernière étape atteinte et la provenance. Jamais une réponse, un nom ni un cookie.
 var VISITE=Math.random().toString(36).slice(2,12),loin=-1,etape="",dit="";
 function compte(){if(etape===dit)return;dit=etape;try{navigator.sendBeacon("https://pg-compteur.pierregourdonpro.workers.dev/q",JSON.stringify({id:VISITE,e:etape,o:ORI}))}catch(_){}}
 function pas(n,e){if(n>loin){loin=n;etape=e;if(!n||n>=Q.length)compte()}}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")compte()});
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-// tranches de Pierre (28/12) : moins de 1 000 € = Protocole PG, 1 000-2 500 € = appel Pilotage, 2 500 € et plus = appel accompagnement (Pilotage en repli à l'oral)
-function profil(){if(ans.cherche&&ans.cherche!=="acc")return"j";var b=ans.budget;return(b==="5000"||b==="5000p")?"a":b==="2500"?"b":"c"}
-function codes(){return Q.filter(function(q){return!q.text&&vue(q)&&ans[q.k]}).map(function(q){return q.k+"-"+[].concat(ans[q.k]).join(".")}).join("_")}
-function okLead(){try{return localStorage.getItem(KEY)==="1"}catch(_){return false}}
-function back(){do{i--}while(i>0&&!vue(Q[i]));show()}
+var FORM="X5DOYL",KEY="pg_quiz_lead";
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function mol(slug){for(var k=0;k<MOL.length;k++)if(MOL[k][1]===slug)return MOL[k];return null}
+function link(slug){var m=mol(slug);return m?'<a href="'+U+m[1]+'/" target="_blank" rel="noopener">'+esc(m[0])+'</a>':""}
+function has(k,v){return(A[k]||[]).indexOf(v)>=0}
+
+// ---------- questions ----------
+// type : one (choix unique), multi, nums (champs chiffrés), text, consent, fam, mols, details, rev (révélation, hors décompte)
+var Q=[
+ {k:"cherche",t:"Tu cherches quoi aujourd'hui ?",type:"one",o:[["Un accompagnement complet avec un suivi humain","acc"],["Un plan à suivre seul","plan"],["Des infos sur des produits précis","infos"]]},
+ {k:"age",t:"Quel âge as-tu ?",type:"one",o:[["Moins de 18 ans","m18"],["18 à 24 ans","24"],["25 à 29 ans","27"],["30 à 39 ans","35"],["40 à 49 ans","45"],["50 ans et plus","55"]]},
+ {k:"sexe",t:"Tu es…",type:"one",o:[["Un homme","h"],["Une femme","f"]]},
+ {k:"mes",t:"Tes mesures",note:"Elles servent uniquement à calculer tes repères. Elles restent sur ton téléphone, sauf si tu demandes ta roadmap par e-mail ou en PDF.",type:"nums",f:[["taille","Taille (cm)",140,220,1],["poids","Poids (kg)",40,250,1],["taille_tour","Tour de taille au nombril (cm, facultatif)",50,200,0]]},
+ {k:"tendance",t:"Ton poids a-t-il bougé ces 3 derniers mois, et dans quel sens ?",type:"one",o:[["Il monte","monte"],["Il est stable","stable"],["Il descend","descend"],["Je ne sais pas","nsp"]]},
+ {k:"obj",t:"Ton objectif n°1 pour les 12 prochaines semaines ?",type:"one",o:[["Perdre du gras","gras"],["Prendre du muscle","muscle"],["Les deux : perdre du gras et gagner du muscle","recompo"],["Énergie, santé et performance","energie"]]},
+ {k:"anc",t:"Depuis combien de temps tu t'entraînes régulièrement ?",type:"one",o:[["Je ne m'entraîne pas","0"],["Moins d'1 an","1"],["1 à 3 ans","3"],["Plus de 3 ans","3p"]]},
+ {k:"jours",t:"Combien de jours par semaine peux-tu t'entraîner ?",type:"one",o:[["2 jours","2"],["3 jours","3"],["4 jours","4"],["5 jours ou plus","5"]]},
+ {k:"seances",t:"Combien de séances fais-tu vraiment, en moyenne, sur les 4 dernières semaines ?",type:"one",skip:noTrain,o:[["Aucune","0"],["1 ou 2 par semaine","2"],["3 ou 4 par semaine","4"],["5 ou plus par semaine","5"]]},
+ {k:"lieu",t:"Où tu t'entraînes ?",type:"one",o:[["En salle","salle"],["À la maison, avec du matériel","maison"],["À la maison, sans matériel","rien"]]},
+ {k:"act",t:"Ta journée type, hors sport ?",type:"one",o:[["Surtout assis (bureau, voiture)","assis"],["Souvent debout ou en déplacement","debout"],["Travail physique","physique"]]},
+ {k:"gene",t:"As-tu une blessure ou une gêne qui limite certains mouvements ?",type:"multi",o:[["L'épaule","épaule"],["Le dos","dos"],["Le genou ou la hanche","genou ou hanche"],["Le coude ou le poignet","coude ou poignet"],["Une autre zone","autre zone"],["Aucune gêne","rien"]]},
+ {k:"repas",t:"Combien de repas par jour, en général ?",type:"one",o:[["1 ou 2","2"],["3","3"],["4 ou plus","4"]]},
+ {k:"essai",t:"Qu'est-ce que tu as déjà essayé, et qu'est-ce qui a fait que ça n'a pas duré ?",type:"multi",o:[["Un régime trop strict pour tenir","strict"],["Un programme suivi seul, arrêté en route","seul"],["Un coach, sans vrais ajustements","coach"],["Un plan aux résultats trop lents","lent"],["Une blessure ou un imprévu m'a coupé","imprevu"],["Rien de structuré jusqu'ici","rien"]]},
+ {k:"rev1",type:"rev"},
+ {k:"coince",t:"Côté alimentation, qu'est-ce qui coince ?",type:"multi",o:[["Le grignotage","grignote"],["Les restos, apéros, déplacements","resto"],["Pas assez de protéines","proteines"],["Je ne sais pas combien manger","quantites"],["Rien de particulier","rien"]]},
+ {k:"som",t:"Combien d'heures tu dors par nuit ?",type:"one",o:[["Moins de 6 h","5"],["6 à 7 h","6"],["7 à 8 h","7"],["Plus de 8 h","8"]]},
+ {k:"somq",t:"Et ton sommeil, il est comment ?",type:"multi",o:[["Je me réveille la nuit","reveils"],["Je ronfle","ronfle"],["Je me réveille fatigué","fatigue"],["Il est bon","bon"]]},
+ {k:"forme",t:"Ton niveau d'énergie dans la journée est…",type:"one",o:[["En baisse","baisse"],["Stable","stable"],["En hausse","hausse"]]},
+ {k:"stress",t:"Ton niveau de stress en ce moment ?",type:"one",o:[["Faible","faible"],["Moyen","moyen"],["Élevé","eleve"]]},
+ {k:"bilan",t:"Ton dernier bilan sanguin complet ?",type:"one",o:[["Il y a moins de 6 mois","recent"],["Il y a plus de 6 mois","ancien"],["Jamais","jamais"]]},
+ {k:"rev2",type:"rev"},
+ {k:"rgpd",t:"Maintenant, la partie protocole",type:"consent"},
+ {k:"trt",t:"As-tu un traitement médical ou un problème de santé suivi par un médecin ?",type:"one",skip:noP,o:[["Non","non"],["Oui","oui"]]},
+ {k:"usage",t:"As-tu déjà utilisé des produits d'optimisation (hors compléments classiques) ?",type:"one",skip:noP,o:[["Jamais","jamais"],["Oui, par le passé","passe"],["Oui, en ce moment","actuel"]]},
+ {k:"fams",t:"Quelles catégories de produits as-tu utilisées ?",note:"Plusieurs choix possibles.",type:"fam",skip:noUse},
+ {k:"mols",t:"Lesquels précisément ?",note:"Ouvre chaque liste et choisis tes produits, un par un. Tu pourras préciser ensuite.",type:"mols",skip:noUse},
+ {k:"det",t:"Détaille ce que tu as pris",note:"Comme tu l'as fait toi, avec tes mots (dose, fréquence, durée). Ça reste entre toi et moi, et ça me sert à lire ta situation.",type:"details",skip:noUse},
+ {k:"interet",t:"Pour la suite, qu'est-ce qui t'intéresse ?",type:"multi",skip:noP,o:[["Perte de gras (GLP-1, peptides)","gras"],["Prise de muscle et récupération","muscle"],["Optimisation hormonale","hormones"],["Énergie, cerveau et longévité","longevite"],["Rien, je veux rester 100 % naturel","naturel"]]},
+ {k:"pro",t:"Ta situation pro ?",note:"Ça me sert à caler ton plan sur ton emploi du temps réel.",type:"one",o:[["Salarié","salarie"],["Cadre ou poste à responsabilité","cadre"],["Indépendant ou chef d'entreprise","chef"],["Étudiant","etudiant"],["Autre","autre"]]},
+ {k:"horaires",t:"Tes journées de travail, en général ?",type:"one",o:[["Moins de 8 h","court"],["8 à 10 h","normal"],["Plus de 10 h","long"],["Horaires décalés ou variables","decale"]]},
+ {k:"conso",t:"Consommes-tu régulièrement de l'alcool ou du tabac ?",type:"one",o:[["Non","non"],["De l'alcool","alcool"],["Du tabac","tabac"],["Les deux","deux"]]},
+ {k:"budget",t:"Pour que ton plan soit réaliste : combien comptes-tu investir dans ta transformation sur les 6 prochains mois ?",note:"Bilans, compléments, produits, accompagnement : tout compris. Ton plan s'adapte à ce que tu peux mettre.",type:"one",o:[["Moins de 500 €","500"],["500 à 1 000 €","1000"],["1 000 à 2 500 €","2500"],["2 500 à 5 000 €","5000"],["Plus de 5 000 €","5000p"]]},
+ {k:"pourquoi",t:"Dernière question : pourquoi maintenant ?",note:"Facultatif. En une phrase.",type:"text"}
+];
+// écrans de révélation : un résultat réel, calculé sur les réponses déjà données
+function rev(k){
+ if(k==="rev1"){var n=nutri();return'<span class="tag">Premier résultat</span><h3>Tes repères de départ</h3><div class="kpi"><div><b>'+n.kcal.toLocaleString("fr-FR")+'</b><span>kcal par jour</span></div><div><b>'+n.prot+' g</b><span>protéines par jour</span></div></div><p class="muted small">Une estimation, à ajuster sur deux semaines. Voyons maintenant ce qui te freine.</p>'}
+ var b=blocage();return'<span class="tag">Premier constat</span><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p>'+declic()+'<p class="muted small">La suite de tes réponses peut encore l\'affiner.</p>'}
+function noTrain(){return A.anc==="0"}
+function noP(){return A.rgpd!=="oui"}
+function noUse(){return noP()||!A.usage||A.usage==="jamais"}
+
+// ---------- rendu des questions ----------
+function oublie(){if(noTrain())delete A.seances;if(noP()){delete A.trt;delete A.usage;delete A.interet}if(noUse()){delete A.fams;delete A.mols;delete A.det;delete A.autre}}
+function step(d){oublie();do{i+=d}while(i>=0&&i<Q.length&&Q[i].skip&&Q[i].skip());if(i<0)i=0}
+function next(){step(1);show()}
+function back(){step(-1);show()}
+function vraie(q){return q.type!=="rev"&&!(q.skip&&q.skip())}
+function bar(){var n=Q.filter(vraie).length,p=Q.slice(0,i).filter(vraie).length;return'<div class="qbar"><i style="width:'+(p/n*100)+'%"></i></div><div class="qstep">Étape '+(p+1)+' sur '+n+'</div>'}
+function chips(list,sel){return'<div class="opts">'+list.map(function(o,j){var on=sel.indexOf(o[1])>=0;return'<button type="button" aria-pressed="'+on+'" data-j="'+j+'"'+(on?' class="on"':'')+'>'+(on?'✓ ':'')+esc(o[0])+'</button>'}).join("")+'</div>'}
+function nextBtn(lbl){return'<div class="cta-row"><button class="btn" type="button" id="qn">'+(lbl||"Suivant →")+'</button></div>'}
 function show(){
- while(i<Q.length&&!vue(Q[i]))i++;
- var N=Q.filter(vue).length+1;
- if(i>=Q.length){okLead()?result():gate();return}
- var q=Q[i];pas(i,q.k);
- var h='<div class="qbar"><i style="width:'+(i/(N-1)*100)+'%"></i></div><div class="qstep">Question '+(i+1)+' sur '+N+'</div><h3>'+esc(q.t)+'</h3>';
- if(q.note)h+='<p class="muted small">'+esc(q.note)+'</p>';
- if(q.text)h+='<textarea id="qt" maxlength="300" placeholder="En une phrase, ce qui te pousse à t\'y mettre maintenant">'+esc(ans[q.k]||"")+'</textarea><div class="cta-row"><button class="btn" type="button" id="qn">Suivant →</button></div>';
- else if(q.multi)h+='<p class="muted small">Plusieurs choix possibles.</p><div class="opts">'+q.o.map(function(o,j){var on=(ans[q.k]||[]).indexOf(o[1])>=0;return'<button type="button" aria-pressed="'+on+'" data-j="'+j+'"'+(on?' style="border-color:var(--gold);background:rgba(255,181,71,.08)"':'')+'>'+(on?'✓ ':'')+esc(o[0])+'</button>'}).join("")+'</div><div class="cta-row"><button class="btn" type="button" id="qn">Suivant →</button></div>';
- else h+='<div class="opts">'+q.o.map(function(o,j){return'<button type="button" data-j="'+j+'">'+esc(o[0])+'</button>'}).join("")+'</div>';
- if(i)h+='<button class="qback" type="button" id="qb">← Question précédente</button>';
+ if(i>=Q.length){result();return}
+ var q=Q[i];if(q.type!=="rev")pas(i,q.k);
+ var h=q.type==="rev"?rev(q.k)+nextBtn("Continuer →"):bar()+'<h3>'+esc(q.t)+'</h3>'+(q.note?'<p class="muted small">'+esc(q.note)+'</p>':'');
+ if(q.type==="one")h+=chips(q.o,[]);
+ else if(q.type==="multi")h+='<p class="muted small">Plusieurs choix possibles.</p>'+chips(q.o,A[q.k]||[])+nextBtn();
+ else if(q.type==="nums")h+=q.f.map(function(f){return'<label class="fld"><span>'+esc(f[1])+'</span><input type="number" inputmode="numeric" id="n-'+f[0]+'" min="'+f[2]+'" max="'+f[3]+'" value="'+esc((A.mes||{})[f[0]]||"")+'"></label>'}).join("")+'<p class="err" id="qerr" hidden>Indique ta taille et ton poids pour qu\'on calcule tes repères.</p>'+nextBtn();
+ else if(q.type==="text")h+='<textarea id="qt" maxlength="300">'+esc(A[q.k]||"")+'</textarea>'+nextBtn("Construire ma roadmap →");
+ else if(q.type==="consent")h+='<p>Pour que ta roadmap aille jusqu\'au protocole, j\'ai besoin de savoir ce que tu as déjà utilisé&#8239;: produits, doses, durées, effets. Ce sont des données de santé.</p><ul class="small"><li>Elles servent uniquement à construire ta roadmap et à préparer notre échange si tu en demandes un.</li><li>Elles ne sont ni revendues ni publiées, et tu peux demander leur suppression à tout moment.</li></ul><div class="opts"><button type="button" id="c-oui">J\'accepte, on continue</button><button type="button" id="c-non">Je préfère passer cette partie</button></div>';
+ else if(q.type==="fam")h+=chips(FAM.slice(0,12).map(function(f,j){return[f,String(j)]}),A.fams||[])+nextBtn();
+ else if(q.type==="mols"){var sel=A.mols||[];h+=(A.fams||[]).slice().sort(function(a,b){return a-b}).map(function(f){
+   var L=MOL.filter(function(m){return String(m[2])===f}).sort(function(a,b){return a[0].localeCompare(b[0],"fr",{ignorePunctuation:true,numeric:true})}),pris=L.filter(function(m){return sel.indexOf(m[1])>=0});
+   return'<div class="mini"><label class="fld"><span>'+esc(FAM[+f])+'</span><select data-fam="'+f+'"><option value="">'+(pris.length?"Ajouter un autre produit":"Choisis un produit")+'</option>'+L.filter(function(m){return pris.indexOf(m)<0}).map(function(m){return'<option value="'+esc(m[1])+'">'+esc(m[0])+'</option>'}).join("")+'</select></label>'+(pris.length?'<div class="opts">'+pris.map(function(m){return'<button type="button" class="on" data-off="'+esc(m[1])+'" aria-label="Retirer '+esc(m[0])+'">'+esc(m[0])+' ✕</button>'}).join("")+'</div>':'')+'</div>'}).join("")+'<label class="fld" style="margin-top:1.6rem"><span>Tu ne trouves pas la molécule que tu as prise&#8239;? Tape son nom ici.</span><input type="text" id="autre" maxlength="120" placeholder="Plusieurs&#8239;? Sépare-les par une virgule" value="'+esc(A.autre||"")+'"></label>'+nextBtn()}
+ else if(q.type==="details"){var D=A.det||{};h+=(A.mols||[]).concat(A.autre?["autre"]:[]).map(function(s){var m=mol(s),n=m?m[0]:A.autre,d=D[s]||{};return'<div class="det" data-s="'+esc(s)+'"><h4>'+esc(n)+'</h4><label class="fld"><span>Dose et fréquence</span><input type="text" maxlength="80" data-f="dose" value="'+esc(d.dose||"")+'" placeholder="Ce que tu prenais, avec tes mots"></label><label class="fld"><span>Pendant combien de temps</span><input type="text" maxlength="40" data-f="duree" value="'+esc(d.duree||"")+'" placeholder="Ex. 8 semaines"></label><label class="fld"><span>Effets indésirables ressentis (facultatif)</span><input type="text" maxlength="120" data-f="effets" value="'+esc(d.effets||"")+'"></label><label class="fld"><span>Bilan sanguin pendant ou après&#8239;?</span><select data-f="bilan"><option value="">Choisir</option><option'+(d.bilan==="oui"?" selected":"")+' value="oui">Oui</option><option'+(d.bilan==="non"?" selected":"")+' value="non">Non</option></select></label></div>'}).join("")+nextBtn()}
+ if(i)h+='<button class="qback" type="button" id="qb">← Retour</button>';
  box.innerHTML=h;
  var qb=document.getElementById('qb');if(qb)qb.onclick=back;
- if(q.text){document.getElementById('qn').onclick=function(){ans[q.k]=document.getElementById('qt').value.trim();i++;show()};return}
- box.querySelectorAll('.opts button').forEach(function(bt){bt.onclick=function(){var v=q.o[+bt.dataset.j][1];
-  if(q.multi){var a=ans[q.k]||[],p=a.indexOf(v);if(p<0){if(v==="rien")a=[];else a=a.filter(function(x){return x!=="rien"});a.push(v)}else a.splice(p,1);ans[q.k]=a;show();return}
-  ans[q.k]=v;
-  if(q.k==="age"&&v==="m18"){minor();return}
-  i++;show();box.scrollIntoView({block:"nearest"})}});
- if(q.multi)document.getElementById('qn').onclick=function(){if(!(ans[q.k]||[]).length)ans[q.k]=["rien"];i++;show()};
+ wire(q);
 }
-function minor(){ans={};etape=dit;box.innerHTML='<div class="res"><span class="tag">Désolé</span><h3>Ce programme est réservé aux majeurs.</h3><p>Reviens quand tu auras 18 ans. Aucune de tes réponses n\'a été enregistrée.</p></div>'}
-// coordonnées avant le résultat : formulaire Tally X5DOYL (même que /offres/), source=quiz
-function gate(){
- var done=false,N=Q.filter(vue).length+1;pas(Q.length,"contact");
- box.innerHTML='<div class="qbar"><i style="width:'+((N-1)/N*100)+'%"></i></div><div class="qstep">Question '+N+' sur '+N+'</div><div class="res"><span class="tag">Ta roadmap est prête</span><h3>Où t\'envoyer ta roadmap&#8239;?</h3><p>Tu la vois tout de suite à l\'écran.</p><div class="cta-row"><button class="btn" type="button" id="qlead">Voir ma roadmap →</button></div><button class="qback" type="button" id="qb2">← Question précédente</button></div>';
- document.getElementById('qb2').onclick=back;
- function pop(){
-  if(!window.Tally){result();return} // le formulaire ne charge pas : on ne bloque jamais le résultat
-  Tally.openPopup(FORM,{layout:"modal",width:520,autoClose:800,
-   hiddenFields:{resultat:"Quiz roadmap · profil "+profil().toUpperCase(),reponses:(codes()+"_pourquoi-"+(ans.pourquoi||"")).slice(0,600),source:"quiz-"+ORI},
+function wire(q){
+ var nb=document.getElementById('qn');
+ if(q.type==="one")box.querySelectorAll('.opts button').forEach(function(b){b.onclick=function(){var v=q.o[+b.dataset.j][1];A[q.k]=v;if(q.k==="age"&&v==="m18"){minor();return}next();box.scrollIntoView({block:"nearest"})}});
+ if(q.type==="multi"||q.type==="fam")box.querySelectorAll('.opts button').forEach(function(b){b.onclick=function(){
+  var v=(q.type==="multi"?q.o:FAM.map(function(f,j){return[f,String(j)]}))[+b.dataset.j][1];
+  var a=A[q.k]||[],p=a.indexOf(v),excl=["rien","bon","naturel"];
+  if(p<0){a=excl.indexOf(v)>=0?[]:a.filter(function(x){return excl.indexOf(x)<0});a.push(v)}else a.splice(p,1);
+  A[q.k]=a;var y=scrollY;show();scrollTo(0,y)}});
+ if(q.type==="multi"||q.type==="fam")nb.onclick=function(){if(!(A[q.k]||[]).length&&q.type==="multi")A[q.k]=[q.o[q.o.length-1][1]];next()};
+ if(q.type==="rev")nb.onclick=next;
+ if(q.type==="mols"){
+  // on oublie les produits d'une catégorie décochée après un retour en arrière
+  A.mols=(A.mols||[]).filter(function(x){return(A.fams||[]).indexOf(String(mol(x)[2]))>=0});
+  var maj=function(l,f){A.autre=document.getElementById('autre').value.trim();A.mols=l;var y=scrollY;show();scrollTo(0,y);var z=box.querySelector('select[data-fam="'+f+'"]');if(z)z.focus({preventScroll:true})};
+  box.querySelectorAll('select[data-fam]').forEach(function(z){z.onchange=function(){if(z.value)maj(A.mols.concat(z.value),z.dataset.fam)}});
+  box.querySelectorAll('[data-off]').forEach(function(b){b.onclick=function(){maj(A.mols.filter(function(x){return x!==b.dataset.off}),mol(b.dataset.off)[2])}});
+  nb.onclick=function(){A.autre=document.getElementById('autre').value.trim();next()}}
+ if(q.type==="nums")nb.onclick=function(){var m={};q.f.forEach(function(f){var v=parseFloat(document.getElementById('n-'+f[0]).value);if(v>=f[2]&&v<=f[3])m[f[0]]=v});if(!m.taille||!m.poids){document.getElementById('qerr').hidden=false;return}A.mes=m;next()};
+ if(q.type==="text")nb.onclick=function(){A[q.k]=document.getElementById('qt').value.trim();next()};
+ if(q.type==="consent"){document.getElementById('c-oui').onclick=function(){A.rgpd="oui";next()};document.getElementById('c-non').onclick=function(){A.rgpd="non";next()}}
+ if(q.type==="details")nb.onclick=function(){var D={};box.querySelectorAll('.det').forEach(function(el){var d={};el.querySelectorAll('[data-f]').forEach(function(x){d[x.dataset.f]=x.value.trim()});D[el.dataset.s]=d});A.det=D;next()};
+}
+function minor(){A={};etape=dit;box.innerHTML='<div class="res"><span class="tag">Désolé</span><h3>Ce programme est réservé aux majeurs.</h3><p>Reviens quand tu auras 18 ans. Aucune de tes réponses n\'a été enregistrée.</p></div>'}
+
+// ---------- contact (Tally X5DOYL, le même que le quiz en ligne : lu par la synchro des leads et le brief) ----------
+function okLead(){try{return localStorage.getItem(KEY)==="1"}catch(_){return false}}
+// tranches de Pierre (28/12), comme le quiz en ligne : moins de 1 000 € = Protocole PG, 1 000-2 500 € = appel Pilotage, 2 500 € et plus = appel accompagnement
+// profil J : veut un plan seul ou des infos = Protocole PG, quel que soit le budget
+function profil(){if(A.cherche&&A.cherche!=="acc")return"j";var b=A.budget;return b==="5000"||b==="5000p"?"a":b==="2500"?"b":"c"}
+// réponses en codes « question-valeur », relues par le brief du matin et par l'envoi de la roadmap (roadmap_email.mjs)
+function codes(){
+ var m=A.mes||{},r=["blocage-"+blocages().slice(0,2).map(function(b){return b[2]}).join("."),"mes-"+[m.taille,m.poids,m.taille_tour||""].join("x")];
+ Q.forEach(function(q){if((q.type==="one"||q.type==="multi"||q.type==="fam"||q.type==="mols"||q.type==="consent")&&A[q.k]&&A[q.k].length&&!(q.k==="conso"&&noP()))r.push(q.k+"-"+[].concat(A[q.k]).join("."))});
+ if(effets())r.push("effets-oui");
+ return r.join("_")}
+function resume(){
+ var p=(A.mols||[]).concat(A.autre?["autre"]:[]).map(function(s){var m=mol(s),d=(A.det||{})[s]||{};return(m?m[0]:A.autre)+" ["+[d.dose,d.duree,d.bilan?"bilan "+d.bilan:"",d.effets?"effets: "+d.effets:""].filter(Boolean).join(" ; ")+"]"}).join(" | ");
+ return(codes()+(p?" || PROTOCOLE : "+p:"")+(A.pourquoi?" || POURQUOI : "+A.pourquoi:"")).slice(0,2400)}
+// coordonnées demandées APRÈS la roadmap affichée, au moment du PDF (SooWei, 18/12)
+function lead(then,encore){
+ var done=false;
+ if((okLead()&&!encore)||!window.Tally){then();return} // déjà donné, ou le formulaire ne charge pas : on ne bloque jamais le PDF
+ Tally.openPopup(FORM,{layout:"modal",width:520,autoClose:800,
+   hiddenFields:{resultat:"Quiz roadmap · profil "+profil().toUpperCase(),reponses:resume(),source:"quiz-"+ORI},
    onSubmit:function(p){done=true;try{localStorage.setItem(KEY,"1")}catch(_){}
-    try{(p.fields||[]).forEach(function(f){if(f.type==="INPUT_EMAIL")who.email=f.answer&&f.answer.value||f.value;else if(f.type==="INPUT_TEXT"&&!who.name)who.name=f.answer&&f.answer.value||f.value})}catch(_){}},
-   onClose:function(){if(done)result()}});
- }
- document.getElementById('qlead').onclick=pop;pop();
+    try{(p.fields||[]).forEach(function(f){var v=f.answer&&f.answer.value!==undefined?f.answer.value:f.value;if(f.type==="INPUT_EMAIL")who.email=v;else if(f.type==="INPUT_TEXT"&&!who.name)who.name=v})}catch(_){}},
+   onClose:function(){if(done)then()}});
 }
-function calUrl(p){var u=CAL[p]+"?hide_gdpr_banner=1&background_color=121014&text_color=f4eee4&primary_color=ff7a2a&utm_source=quiz&utm_medium=roadmap&utm_campaign=roadmap-"+p+"&utm_term="+encodeURIComponent(ORI)+"&utm_content="+encodeURIComponent(codes().slice(0,200));
- if(typeof who.name==="string"&&who.name)u+="&name="+encodeURIComponent(who.name);if(typeof who.email==="string"&&who.email)u+="&email="+encodeURIComponent(who.email);return u}
+
+// ---------- calculs de la roadmap ----------
+function r50(x){return Math.round(x/50)*50}
+// IMC de 30 ou plus : pas de surplus, sauf si le tour de taille montre que le poids vient du muscle
+function sansSurplus(){var m=A.mes;return A.obj==="muscle"&&m.poids/Math.pow(m.taille/100,2)>=30&&!(m.taille_tour&&m.taille_tour/m.taille<.5)}
+// IMC sous 20 : pas de déficit
+function sansDeficit(){return(A.obj==="gras"||A.obj==="recompo")&&A.mes.poids/Math.pow(A.mes.taille/100,2)<20}
+function nutri(){
+ var m=A.mes,a=+A.age,h=m.taille,w=m.poids,bmr=10*w+6.25*h-5*a+(A.sexe==="f"?-161:5);
+ var f={assis:1.3,debout:1.45,physique:1.65}[A.act]+0.035*(+A.jours);
+ var tdee=bmr*f,k={gras:.82,muscle:1.08,recompo:.95,energie:1}[A.obj];if(sansSurplus())k=.95;if(sansDeficit())k=1;
+ var ref=Math.min(w,(h-100)*1.1); // protéines calculées sur un poids de référence si surpoids
+ var p=Math.round(ref*(A.obj==="muscle"||A.obj==="energie"?1.8:2.0)/5)*5;
+ return{kcal:Math.max(r50(tdee*k),Math.min(r50(tdee),A.sexe==="f"?1200:1500)),ent:r50(tdee),prot:p}}
+var SPLIT={
+ "2":["Corps complet A","Corps complet B"],
+ "3":["Corps complet A","Corps complet B","Corps complet C"],
+ "4":["Haut du corps A","Bas du corps A","Haut du corps B","Bas du corps B"],
+ "5":["Haut du corps A","Bas du corps A","Haut du corps B","Bas du corps B","Point faible + cardio zone 2"]};
+// points d'attention par famille (éducatif, aucune dose)
+var ATT={
+ 0:"Axe hormonal mis au repos (testostérone, LH, FSH), cholestérol HDL qui chute, foie à surveiller.",
+ 1:"Axe hormonal coupé, hématocrite, tension, cholestérol, foie (surtout les formes orales). Bilan avant, pendant et de sortie obligatoires.",
+ 2:"Toxicité hépatique fréquente (formes orales), axe hormonal, tension et cholestérol.",
+ 3:"Une hormone se pilote sur bilan, idéalement avec un médecin : jamais à l'aveugle.",
+ 4:"Ces produits agissent sur l'œstradiol et l'axe hormonal : mal dosés, ils créent plus de problèmes qu'ils n'en règlent.",
+ 5:"Glycémie à jeun, HbA1c et IGF-1 à suivre, rétention d'eau et fourmillements possibles.",
+ 6:"Peu de données chez l'humain pour beaucoup d'entre eux, et une qualité très variable selon la source.",
+ 7:"Perte de muscle si les protéines et la musculation ne suivent pas, troubles digestifs, et un arrêt à préparer.",
+ 8:"Cœur (fréquence, tension) et sommeil en première ligne. Certains produits de cette famille ont un risque vital.",
+ 9:"Sommeil, humeur et accoutumance pour certains : un seul à la fois, et des pauses.",
+ 10:"Faible risque, mais pas sans effet : vérifie les interactions si tu as un traitement.",
+ 11:"Ce sont des protections : elles ne rattrapent pas un protocole mal construit.",
+ 12:"À regarder au cas par cas."};
+var MARK={
+ base:"Numération, fer et ferritine, glycémie à jeun et HbA1c, bilan lipidique, foie (ASAT, ALAT, GGT), reins (créatinine, DFG), TSH, vitamine D, CRP ultrasensible",
+ horm:"Testostérone totale et libre, SHBG, LH, FSH, œstradiol, prolactine, hématocrite, PSA (après 40 ans)",
+ gh:"IGF-1, insuline à jeun",
+ glp:"Lipase, insuline à jeun"};
+function effets(){return Object.keys(A.det||{}).some(function(s){return(A.det[s].effets||"").length>2})}
+// tous les blocages présents, du plus au moins prioritaire
+function blocages(){
+ var r=[],court=A.som==="5"||A.som==="6",horm=(A.fams||[]).some(function(f){return HORM.indexOf(+f)>=0})&&A.bilan!=="recent";
+ if(horm)r.push(["Tu as utilisé des produits hormonaux sans bilan récent","Avant toute autre décision, il faut savoir où en est ton corps aujourd'hui. C'est la priorité n°1 de ta roadmap.",1]);
+ if(effets())r.push(["Tu signales des effets indésirables","On les regarde en premier. Si un effet persiste, parles-en à ton médecin sans attendre.",2,"Si un effet persiste, parles-en à ton médecin sans attendre."]);
+ if(court||has("somq","reveils")||has("somq","fatigue"))r.push(["Ta récupération est le facteur qui te limite",(court?"Tu dors moins de 7 h, et tout le reste marche à moitié.":"Tu dors, mais ton sommeil ne te recharge pas assez.")+" C'est le premier levier, avant l'entraînement et avant tout produit.",3,court?"Tu dors moins de 7 h.":"Ton sommeil ne te recharge pas assez."]);
+ if(A.bilan==="jamais"&&!horm)r.push(["Tu avances sans données","Sans bilan sanguin, chaque décision est un pari. On commence par mesurer.",4,"Sans bilan sanguin, chaque décision est un pari."]);
+ if(has("coince","quantites")||has("coince","grignote"))r.push(["Tu n'as pas de repère chiffré pour manger","Un objectif clair de calories et de protéines te donne un vrai cap.",5,"Tes calories et tes protéines sont en partie 2."]);
+ if(A.jours==="5"&&A.seances==="5"&&(A.anc==="3"||A.anc==="3p"))r.push(["Tu en fais probablement trop","Les meilleurs résultats passent par moins de volume, mieux construit. Faire moins, mieux.",6,"Ton plan passe à 4 séances, mieux construites."]);
+ return r.length?r:[["Il te manque un plan qui s'ajuste","Pas un programme de plus : des règles chiffrées, et des ajustements toutes les deux semaines.",7]]}
+function blocage(){return blocages()[0]}
+// ce qui n'a pas tenu avant, relié au plan
+var ESSAI={
+ strict:"Le régime strict n'a pas tenu : ici, tu ne changes qu'un levier à la fois.",
+ seul:"Le programme suivi seul s'est arrêté en route : bloque un point fixe tous les 14 jours.",
+ coach:"Le coach n'ajustait pas vraiment : ici, chaque changement part de tes chiffres.",
+ lent:"Les résultats te semblaient lents : regarde ta moyenne sur 14 jours, jamais la pesée du jour.",
+ imprevu:"Un imprévu t'a coupé : prépare dès maintenant une version courte de ta semaine."};
+function declic(){var l=(A.essai||[]).filter(function(x){return ESSAI[x]}).slice(0,2);return l.length?'<p style="margin-top:1.6rem"><b>Ce qui n\'a pas tenu avant.</b> '+l.map(function(x){return esc(ESSAI[x])}).join(" ")+'</p>':""}
+// 5 vidéos muettes du quiz en ligne, montrées seulement quand elles parlent du blocage affiché
+var FILM={
+ stagne:[17.4,"Tu forces, et rien ne bouge. Ton corps connaît ta routine par cœur. Il n'a plus de raison de changer. Change une chose à la fois, et regarde ce que ça donne. Pas plus dur. Plus précis."],
+ ventre:[17.9,"Tu te bouges, et le ventre reste là. Normal. Une séance, c'est une heure. Il reste les 23 autres : ce que tu manges, comment tu dors. Ton ventre se joue sur toute ta journée. Tout compte."],
+ energie:[16,"Tu te lèves déjà fatigué. Ton corps se recharge quand tu dors. Mal dormi ? Tu démarres à plat. Forcer plus te vide plus vite. Recharge d'abord. Force ensuite."],
+ plan:[19,"Tu ne sais pas quoi faire ? Dix vidéos, dix avis différents. Tu essaies tout, rien ne tient. Un plan te dit quoi faire lundi, et ce que tu peux oublier. Une chose après l'autre."],
+ temps:[15.9,"Tes journées sont déjà pleines. Un plan trop gros, ça déborde. Tu rates une séance, puis tu lâches. Compte le temps que tu as vraiment. Peu de temps. Bien placé."]};
 // se lance seule quand elle arrive au milieu de l'écran, joue une fois ; « stop » : seconde d'arrêt, 0 = jusqu'au bout
 function film(stop){
- var f=box.querySelector('.cine'),v=f.querySelector('video'),b=f.querySelector('button'),user=matchMedia('(prefers-reduced-motion: reduce)').matches,vis=false,fini=false;
+ var f=box.querySelector('.cine');if(!f)return;var v=f.querySelector('video'),b=f.querySelector('button'),user=matchMedia('(prefers-reduced-motion: reduce)').matches,vis=false,fini=false;
  function etat(){f.classList.toggle('stop',v.paused);f.classList.toggle('fini',fini);b.textContent=fini?'Revoir':'';b.setAttribute('aria-label',fini?'Revoir la vidéo':v.paused?'Lire la vidéo':'Mettre la vidéo en pause')}
  function sync(){if(vis&&!user&&!fini){if(!v.getAttribute('src'))v.src=v.dataset.src;var p=v.play();if(p)p.catch(etat)}else v.pause()}
  function fin(){fini=true;v.pause();if(stop)v.currentTime=stop;etat()}
@@ -509,43 +660,125 @@ function film(stop){
  etat();
  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting;sync()},{rootMargin:'-49% 0px'}).observe(f);else{vis=true;sync()}
 }
+function filmDe(n){return{3:"energie",6:"stagne",7:"plan"}[n]||(n===5&&(A.obj==="gras"||A.obj==="recompo")?"ventre":"")}
+// pistes par objectif : familles et exemples (fiches éducatives, sans dose)
+var PISTE={
+ gras:[[7,["semaglutide","tirzepatide","retatrutide"]],[6,["aod-9604-et-fragment-176-191","mots-c"]],[10,["berberine","l-carnitine"]]],
+ muscle:[[5,["mk-677-ibutamoren","ipamoreline","cjc-1295-avec-et-sans-dac"]],[6,["bpc-157","tb-500"]],[0,["ostarine-enobosarm","ligandrol-lgd-4033"]]],
+ recompo:[[7,["tirzepatide","retatrutide"]],[5,["tesamoreline","ipamoreline"]],[0,["ostarine-enobosarm"]],[6,["bpc-157"]]],
+ energie:[[10,["ashwagandha","rhodiola-rosea","nad-et-precurseurs-nmn-nr"]],[9,["cafeine-et-l-theanine","semax"]],[3,["testosterone-trt-vs-usage-hors-cadre"]],[6,["epitalon-epithalon","mots-c"]]],
+ hormones:[[3,["testosterone-trt-vs-usage-hors-cadre"]]]};
+// bilan conseillé avant de regarder une piste de cette famille
+var BIL={0:"testostérone totale et libre, SHBG, LH, FSH, cholestérol, foie",3:"testostérone totale et libre, SHBG, LH, FSH, œstradiol, hématocrite",5:"glycémie à jeun, HbA1c, insuline, IGF-1",6:"numération, foie, reins, CRP ultrasensible",7:"glycémie à jeun, HbA1c, lipase, foie, reins",9:"TSH et ferritine, plus ta tension au repos",10:"foie, reins, ferritine, vitamine D"};
+// les pistes suivent « qu'est-ce qui t'intéresse ? » ; plusieurs intérêts : on regroupe par famille, sans doublon
+// 100 % naturel : compléments alimentaires classiques seulement, selon l'objectif (Pierre, 28/12)
+var NAT={gras:["creatine","berberine","l-carnitine","omega-3-epa-et-dha"],muscle:["creatine","vitamine-d","zinc-et-magnesium","ashwagandha"],recompo:["creatine","omega-3-epa-et-dha","l-carnitine","ashwagandha"],energie:["rhodiola-rosea","ashwagandha","vitamine-b12-cobalamine","bacopa-monnieri"]};
+function pistesDe(){
+ function pour(ks){var r=[];ks.forEach(function(k){PISTE[k].forEach(function(x){
+  if(A.sexe==="f"&&(x[0]===1||x[0]===3))return; // femmes : ni stéroïdes ni testostérone, les SARMs restent (Pierre, 27/12)
+  var f=r.filter(function(y){return y[0]===x[0]})[0];if(!f)r.push(f=[x[0],[]]);
+  x[1].forEach(function(s){if(f[1].indexOf(s)<0)f[1].push(s)})})});return r}
+ if(has("interet","naturel"))return[];
+ var ks=(A.interet||[]).map(function(x){return x==="longevite"?"energie":x}).filter(function(x){return PISTE[x]}),r=pour(ks);
+ return r.length?r:pour([A.obj])} // sans intérêt indiqué : selon l'objectif
+function porteH(){var r=[];if(+A.age<25)r.push("moins de 25 ans");if(A.anc==="0"||A.anc==="1")r.push("moins d'un an d'entraînement");if(A.bilan!=="recent")r.push("pas de bilan récent");if(A.trt==="oui")r.push("un traitement en cours");return r}
+
+// ---------- la roadmap ----------
 function result(){
- i=Q.length;var p=profil(),bl=BLOC[ans.bloc]?ans.bloc:"plan",ess=(ans.essai||[]).filter(function(x){return ESSAI[x]}).map(function(x){return ESSAI[x]});
- var s1=ans.seances==="0"||ans.seances==="12"||ans.anc==="0"?"Tu pars d'une base légère : 3 séances bien construites par semaine suffisent pour démarrer.":"Tu as déjà du volume : garde-le, c'est la structure qu'il faut changer.";
- if(ans.dispo==="3")s1+=" Avec moins de 3 h par semaine, chaque séance doit compter.";
- var s2=ans.bilan==="recent"?"Tu as un bilan sanguin récent : c'est ta base de départ, il faut le lire avec ton objectif en tête.":"Un bilan sanguin complet avant toute décision. C'est la base de tout ce qu'on fait au PG Protocol.";
- var s3=ess.length?"Tu as déjà essayé "+ess.join(", ")+" : sans ajustements réguliers, un plan finit dans un tiroir.":"Un plan qui marche, c'est un plan qu'on ajuste chaque semaine en fonction de tes résultats.";
- var h='<div class="res"><span class="tag">Ta roadmap</span><h3>'+(who.name&&typeof who.name==="string"?esc(who.name)+", voici":"Voici")+' ta roadmap pour '+esc(OBJ[ans.obj]||"avancer")+'.</h3>'+
-  '<h4>Ton blocage n°1</h4><div class="blk">'+esc(BLOC[bl])+'</div>'+
-   '<figure class="cine" aria-live="off"><video muted playsinline preload="none" poster="/motion/poster-quiz-'+bl+'-9x16-v1.jpg" data-src="/motion/pg-quiz-'+bl+'-9x16-v1.mp4" aria-label="Vidéo sans son. '+esc(FILM[bl][1])+'"></video><button type="button"></button></figure>'+
-  '<h4>Tes 3 étapes</h4><ol><li><b>Faire le point.</b> '+esc(s1)+'</li><li><b>Mesurer avant d\'agir.</b> '+esc(s2)+'</li><li><b>Un plan suivi, pas un plan de plus.</b> '+esc(s3)+'</li></ol>';
- if(p==="j"){
-  h+='<h4>La suite pour toi</h4><p>Tu cherches un plan clair, à suivre de ton côté. C\'est exactement le Protocole PG&#8239;: ton plan complet, construit sur ta situation, sans appel.</p><div class="cta-row"><a class="btn" href="/protocole/?utm_source=quiz&amp;utm_campaign=roadmap-j&amp;utm_term='+encodeURIComponent(ORI)+'">Découvrir le Protocole PG →</a></div></div>';
-  box.innerHTML=h;
- }else if(p==="c"){
-  h+='<h4>La suite pour toi</h4><p>Avec ce budget, le plus utile, c\'est le Protocole PG&#8239;: ton plan complet, construit sur ta situation, à suivre de ton côté, sans appel.</p><div class="cta-row"><a class="btn" href="/protocole/?utm_source=quiz&amp;utm_campaign=roadmap-c&amp;utm_term='+encodeURIComponent(ORI)+'">Découvrir le Protocole PG →</a></div><p class="alt">Tu préfères commencer gratuitement&#8239;? <a href="'+YT+'" target="_blank" rel="noopener">Regarde mes vidéos</a>.</p><p class="alt">Tu as laissé ton WhatsApp&#8239;? Je t\'écris pour voir avec toi la suite la plus adaptée.</p></div>';
-  box.innerHTML=h;
- }else{
-  h+='<h4>On en parle&#8239;?</h4><p>'+(p==="a"?"En appel, on transforme ta roadmap en plan précis pour toi. Je te dis franchement si je peux t'aider et comment.":"En appel, on regarde ta roadmap ensemble et on voit comment tu peux avancer en autonomie, avec un regard extérieur régulier.")+'</p>'+
-   '<div class="cal-wrap"><p class="cal-loading">Chargement du calendrier…</p><div class="calendly-inline-widget" data-url="'+esc(calUrl(p))+'" style="min-width:300px;height:760px"></div></div>'+
-   '<p class="muted small">Le calendrier ne s\'affiche pas&#8239;? <a href="'+esc(calUrl(p))+'" target="_blank" rel="noopener">Ouvre-le ici</a>.</p>'+
-   (p==="b"?'<p class="alt">Tu préfères un plan à suivre de ton côté, sans appel&#8239;? <a href="/protocole/?utm_source=quiz&amp;utm_campaign=roadmap-b&amp;utm_term='+encodeURIComponent(ORI)+'">Découvre le Protocole PG</a>.</p>':'')+
-   (p==="a"?'<h4>Ils sont passés par là</h4>'+document.getElementById('tpl-cards').innerHTML:'')+ // Pilotage : jamais de témoignages de transformation (règle /pilotage/)
-   
-   '<h4>Avant de réserver</h4><div class="faq"><details><summary>Qu\'est-ce que l\'appel m\'apporte de plus que ma roadmap&#8239;?</summary><p>La roadmap te donne la direction. En appel, on regarde ta situation en détail, l\'ordre exact des étapes et ce qui est faisable pour toi.</p></details><details><summary>Est-ce qu\'on va me forcer à acheter&#8239;?</summary><p>Non. On regarde ta situation. Si ce n\'est pas pour toi, je te le dis et tu repars avec ta roadmap.</p></details></div>'+
-   '<p class="alt">Pas d\'appel pour l\'instant&#8239;? <a href="'+YT+'" target="_blank" rel="noopener">Regarde d\'abord mes vidéos</a>.</p></div>';
-  box.innerHTML=h;
-  var s=document.createElement('script');s.src="https://assets.calendly.com/assets/external/widget.js";s.async=true;document.body.appendChild(s);
-  box.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){if(b.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.appendChild(f)})});
+ i=Q.length;var p=profil(),n=nutri(),bs=blocages(),b=bs[0],J=bs.some(function(x){return x[2]===6})?"4":A.jours,split=SPLIT[J],P=A.rgpd==="oui";
+ var nom=typeof who.name==="string"&&who.name?esc(who.name)+", voici":"Voici";
+ var obj={gras:"perdre du gras",muscle:"prendre du muscle",recompo:"perdre du gras et gagner du muscle",energie:"retrouver énergie et performance"}[A.obj];
+ var h='<div class="res roadmap"><span class="tag">Ta roadmap · 12 semaines</span><h3>'+nom+' ta roadmap pour '+esc(obj)+'.</h3><p class="muted small">Établie le '+new Date().toLocaleDateString("fr-FR")+' à partir de tes réponses. Ce n\'est pas un avis médical.</p>'+
+ '<div class="cta-row noprint"><button class="btn ghost" type="button" id="pdf">Télécharger en PDF</button></div>'+
+ '<h4>1. Ton blocage n°1</h4><div class="blk"><b>'+esc(b[0])+'.</b> '+esc(b[1])+'</div><div class="cta-row noprint" id="mailbox"><button class="btn" type="button" id="mail">Reçois ta roadmap par e-mail</button></div>'+(bs[1]?'<p style="margin-top:1.6rem"><b>Ton blocage n°2&#8239;: '+esc(bs[1][0].charAt(0).toLowerCase()+bs[1][0].slice(1))+'.</b> '+esc(bs[1][3])+'</p>':'')+declic();
+ var clip=filmDe(b[2]);if(clip)h+='<figure class="cine noprint" aria-live="off"><video muted playsinline preload="none" poster="/motion/poster-quiz-'+clip+'-9x16-v1.jpg" data-src="/motion/pg-quiz-'+clip+'-9x16-v1.mp4" aria-label="Vidéo sans son. '+esc(FILM[clip][1])+'"></video><button type="button"></button></figure>';
+ // repères
+ h+='<h4>2. Tes repères de départ</h4><div class="kpi"><div><b>'+n.kcal.toLocaleString("fr-FR")+'</b><span>kcal par jour</span></div><div><b>'+n.prot+' g</b><span>protéines par jour</span></div><div><b>'+J+'</b><span>séances par semaine</span></div><div><b>8 000+</b><span>pas par jour</span></div></div>'+
+ '<p class="small muted">Ton entretien estimé est autour de '+n.ent.toLocaleString("fr-FR")+' kcal. Ces chiffres sont un point de départ&#8239;: on ajuste sur la moyenne de deux semaines, jamais sur une pesée.'+(sansSurplus()?' Avec tes mesures, tu peux construire du muscle sans surplus de calories.'+(A.mes.taille_tour?'':' Si ton poids vient surtout du muscle, reviens indiquer ton tour de taille&#8239;: le calcul s\'adapte.'):'')+(sansDeficit()?' Avec tes mesures, un déficit n\'a pas de sens&#8239;: on reste à l\'entretien et on construit du muscle.':'')+(A.mes.taille_tour?' Tour de taille de départ&#8239;: '+A.mes.taille_tour+' cm, à reprendre chaque semaine.':'')+'</p>';
+ // phases
+ var garde=A.bilan==="recent"&&A.usage!=="actuel"&&!effets();
+ var monte={"0":2,2:3,4:4}[A.seances];monte=monte&&monte<+J?monte:0; // montée progressive depuis les séances réelles
+ var gene=(A.gene||[]).filter(function(x){return x!=="rien"});
+ var ph1=[garde?"<b>Bilan sanguin</b> : le tien a moins de 6 mois, pars de celui-là. Compare-le à la liste en partie 5 et complète seulement ce qui manque.":"<b>Bilan sanguin complet</b> cette semaine ou la suivante (liste en partie 5).","<b>Mesures</b> : pesée 3 matins par semaine, tour de taille 1 fois par semaine, photos le même jour.","<b>Nutrition</b> : "+n.kcal.toLocaleString("fr-FR")+" kcal et "+n.prot+" g de protéines, en "+(A.repas==="2"?"2 à 3":A.repas)+" repas."+(has("coince","resto")?" Écris tes règles pour le resto et l'apéro avant d'y aller (une assiette protéines + légumes, un seul extra).":"")+(has("coince","grignote")?" Protéines au premier repas, et rien à portée de main entre les repas.":"")+({monte:" Ton poids monte en ce moment : note ce que tu manges pendant 3 jours et compare à ce repère.",stable:" Ton poids est stable : ce que tu manges aujourd'hui est ton entretien réel, compare-le à ce repère.",descend:" Ton poids descend déjà : "+(A.obj==="gras"?"ne baisse rien de plus avant ta première moyenne sur 14 jours.":"vérifie d'abord que tu manges assez.")}[A.tendance]||""),
+  "<b>Entraînement</b> : "+split.join(" · ")+". "+(A.anc==="0"?"4 à 5 exercices simples, 30 à 45 min. Garde 3 à 4 répétitions de marge à chaque série, le temps d'apprendre les gestes.":(A.horaires==="long"?"4 à 5 exercices, 45 min, pour tenir avec tes journées":"5 à 7 exercices, 60 à 75 min")+", chaque série à 1-2 répétitions de l'échec.")+(A.lieu==="rien"?" Sans matériel : élastiques et poids du corps, en ralentissant le tempo pour garder l'intensité.":"")+(monte?" Tu fais "+{"0":"zéro séance",2:"1 à 2 séances",4:"3 à 4 séances"}[A.seances]+" par semaine en ce moment : commence à "+monte+(A.stress==="eleve"?" les quatre premières semaines":" les deux premières semaines")+", puis passe à "+J+".":"")+(gene.length?" Gêne signalée ("+gene.join(", ")+") : remplace tout mouvement qui la réveille par une variante sans douleur, et montre-la à un professionnel de santé si elle dure.":""),
+  "<b>Sommeil</b> : "+(A.horaires==="decale"?"tes horaires bougent, alors garde la même durée de sommeil et la même routine avant de dormir, chambre noire, pas de caféine dans les 8 h avant le coucher.":"lever à heure fixe, lumière le matin, caféine avant 14 h, écrans coupés une heure avant.")+(has("somq","ronfle")&&A.mes.poids/Math.pow(A.mes.taille/100,2)>27?" Tu ronfles : parle d'un dépistage de l'apnée du sommeil à ton médecin.":""),
+  A.stress==="eleve"?"<b>Stress</b> : il est élevé en ce moment, alors on n'ajoute pas tout d'un coup. 10 minutes de marche après deux repas, et le volume d'entraînement ne monte pas avant la semaine 5.":"",
+  "<b>Le socle</b> : "+[link("creatine"),link("omega-3-epa-et-dha"),link("vitamine-d"),link("zinc-et-magnesium")].join(", ")+". Rien d'autre tant que la base n'est pas en place."];
+ if(A.usage==="actuel")ph1.unshift("<b>Tu utilises des produits en ce moment</b> : ne démarre rien de nouveau, et fais un bilan de contrôle dès maintenant.");
+ // semaines 5 à 12 : la structure est la même pour tous ; l'intensité et la nutrition changent selon le profil (SooWei, 27/12)
+ var cap=sansDeficit()?"energie":sansSurplus()?"recompo":A.obj,nv=A.anc==="0"?0:A.anc==="1"?1:2,fragile=bs.some(function(x){return x[2]===3})||A.stress==="eleve",nat=has("interet","naturel"),ent=n.ent.toLocaleString("fr-FR");
+ var ph2=["<b>La règle des 14 jours</b> : tous les 14 jours, tu regardes ta moyenne de poids et ton tour de taille, et tu changes <b>un seul</b> levier. "+{
+   gras:"Rien ne descend : 100 à 200 kcal de moins, ou 2 000 pas de plus.",
+   muscle:"Le poids ne monte pas : 100 à 200 kcal de plus. Le tour de taille monte plus vite que tes charges : 100 à 200 kcal de moins.",
+   recompo:"Le tour de taille stagne : 100 à 200 kcal de moins, ou 2 000 pas de plus. Tes charges baissent : remonte de 100 kcal.",
+   energie:"Le poids dérive : corrige de 100 kcal. Il est stable : ne touche à rien, et note ton énergie chaque semaine."}[cap],
+  "<b>Progression</b> : "+["les gestes sont en place, passe à 2 à 3 répétitions de marge. Tu montes la charge quand toutes tes séries sont propres.","garde 1 à 2 répétitions de marge. Quand tu atteins le haut de ta fourchette sur toutes les séries, tu montes la charge.","quand tu atteins le haut de ta fourchette de répétitions sur toutes les séries, tu montes la charge. Deux séances sans progrès : regarde ton sommeil et tes calories avant de toucher au programme."][nv]+(fragile?" N'ajoute aucune série tant que ta récupération ne s'améliore pas.":nv===2&&cap==="muscle"?" Si tu récupères bien, ajoute une série sur ton point faible.":""),
+  "<b>Ton bilan oriente ton assiette</b> : "+{gras:"regarde d'abord la glycémie, l'HbA1c et les triglycérides, ils aident à répartir tes glucides.",muscle:"regarde d'abord la ferritine, la vitamine D et le foie avant de monter les calories.",recompo:"regarde d'abord la glycémie, les triglycérides et la ferritine.",energie:"regarde d'abord la ferritine, la vitamine D et la TSH."}[cap]+(A.forme==="baisse"&&cap!=="energie"?" Ton énergie baisse : ajoute la TSH à ce premier regard.":"")+" Une valeur hors norme se voit avec ton médecin.",
+  "<b>Cardio</b> : "+(cap==="gras"||cap==="recompo"?(A.act==="physique"?"1 à 2 séances de zone 2 de 30 min, ton travail te fait déjà bouger.":"2 à 3 séances de zone 2 de 30 à 45 min."):cap==="energie"&&!sansDeficit()?"2 séances de zone 2 de 30 min, à un rythme où tu peux parler.":"le minimum, tes pas quotidiens suffisent."),
+  "<b>Semaine 8</b> : semaine allégée (volume réduit de moitié)."];
+ var pousse=fragile&&!(nv===2&&(cap==="gras"||cap==="recompo")); // récupération fragile : on n'intensifie que sous condition
+ var ph3=[nat?"<b>Ta suite, sans produit</b> : un seul changement à la fois, et seulement si tes chiffres le demandent.":"<b>La porte</b> : rien ne démarre sans un bilan à jour et des seuils d'arrêt écrits à l'avance. Une seule nouveauté à la fois, la suivante après une fenêtre de tolérance.",
+  "<b>Entraînement</b> : "+(pousse?"si ta récupération s'améliore et que tes charges montent, ":"")+["garde 2 répétitions de marge et ajoute une série par exercice principal.","ajoute une série sur tes exercices principaux, avec la même marge.",cap==="gras"||cap==="recompo"?"garde tes charges lourdes. Si la force baisse, retire une série plutôt que du poids.":"pousse la dernière série de tes exercices guidés près de l'échec, jamais les mouvements lourds."][nv]+(pousse?" Sinon, reste sur le volume des semaines 5 à 8.":""),
+  "<b>Nutrition</b> : "+{gras:"après 8 semaines de déficit, 7 jours à l'entretien ("+ent+" kcal), puis tu reprends si l'objectif n'est pas atteint.",muscle:"garde ton surplus seulement si tes charges montent encore. Sinon, 7 jours à l'entretien ("+ent+" kcal).",recompo:"si le tour de taille a baissé, passe à l'entretien ("+ent+" kcal) pour construire. Sinon, garde ton léger déficit.",energie:"reste à l'entretien ("+ent+" kcal) et garde les repas qui te donnent une énergie stable."}[cap],
+  "<b>Semaine 12</b> : bilan de contrôle, nouvelles mesures et photos, et on décide de la phase suivante."];
+ h+='<h4>3. Tes 12 semaines</h4><div class="phase"><span>Semaines 1 à 4 · La base</span><ul>'+ph1.filter(Boolean).map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></div><div class="phase"><span>Semaines 5 à 8 · Les ajustements</span><ul>'+ph2.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></div><div class="phase"><span>Semaines 9 à 12 · L\'optimisation</span><ul>'+ph3.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></div>';
+ // protocole
+ h+='<h4>4. Ton protocole</h4>';
+ var pistes=pistesDe();
+ if(!P)h+='<p>Tu as préféré ne pas partager ton historique. Voici les pistes qui correspondent à ton objectif.</p>';
+ if(P){
+  if(A.trt==="oui")h+='<div class="blk warn"><b>Tu as un traitement ou un suivi médical.</b> Les pistes ci-dessous se regardent avec ton médecin, ta roadmap en main, avant toute décision.</div>';
+  var lst=(A.mols||[]).concat(A.autre?["autre"]:[]);
+  if(lst.length){
+   h+='<p><b>Ce que tu as déjà utilisé</b></p><div class="tbl"><table><tr><th>Produit</th><th>Ce que tu as pris</th><th>Durée</th><th>Bilan</th></tr>'+lst.map(function(s){var m=mol(s),d=(A.det||{})[s]||{};return'<tr><td>'+(m?link(s):esc(A.autre))+'</td><td>'+esc(d.dose||"Non précisé")+(d.effets?'<br><span class="muted small">Effets : '+esc(d.effets)+'</span>':'')+'</td><td>'+esc(d.duree||"")+'</td><td>'+(d.bilan==="oui"?"Oui":d.bilan==="non"?'<b class="red">Non</b>':"")+'</td></tr>'}).join("")+'</table></div>';
+   var fs=[];lst.forEach(function(s){var m=mol(s);if(m&&fs.indexOf(m[2])<0)fs.push(m[2])});
+   h+='<p><b>Les points d\'attention</b></p><ul>'+fs.map(function(f){return'<li><b>'+esc(FAM[f])+'</b> : '+esc(ATT[f])+'</li>'}).join("")+'</ul>';
+   if(lst.some(function(s){return((A.det||{})[s]||{}).bilan==="non"}))h+='<div class="blk warn">Au moins un produit a été pris <b>sans bilan</b>. Ton bilan de départ doit couvrir les marqueurs de la partie 5 avant d\'envisager la suite.</div>';
+  }
+  if(effets())h+='<div class="blk warn"><b>Tu signales des effets indésirables.</b> On les comprend d\'abord, avant d\'ajouter quoi que ce soit. S\'ils persistent, vois ton médecin sans attendre.</div>';
+  if(A.usage==="actuel")h+='<div class="blk warn"><b>Tu utilises déjà des produits.</b> Fais ton bilan de contrôle avant d\'ajouter une des pistes ci-dessous.</div>';
  }
- film(p==="j"||p==="c"?FILM[bl][0]:0);
+ if(has("interet","naturel"))h+='<p>Tu veux rester 100 % naturel&#8239;: les phases 1 à 3 suffisent pour un vrai résultat, et c\'est par là que tout le monde devrait commencer.</p><p><b>Les compléments classiques pour ton objectif</b></p><ul>'+NAT[A.obj].map(function(x){return'<li>'+link(x)+'</li>'}).join("")+'</ul><p class="small muted">Bilan conseillé avant&#8239;: '+esc(BIL[10])+'. Un traitement, une grossesse, un souci de thyroïde ou de foie&#8239;: demande d\'abord à ton médecin ou à ton pharmacien.</p>';
+ if(A.sexe==="f"&&has("interet","hormones"))h+='<p>L\'optimisation hormonale chez une femme se regarde avec un médecin, à partir d\'un bilan.</p>';
+ if(pistes.length){
+  h+='<p><b>'+(P?'Les pistes qui correspondent à ce qui t\'intéresse':'Les pistes pour ton objectif')+'</b></p><p class="small muted">Pour comprendre, pas pour te lancer seul&#8239;: chaque fiche explique le mécanisme, les preuves et les risques.'+(A.bilan==="recent"?'':' Fais d\'abord ton bilan&#8239;: c\'est lui qui dit si une piste a du sens pour toi.')+'</p><ul>'+pistes.map(function(x){return'<li><b>'+esc(FAM[x[0]])+'</b> : '+x[1].map(link).join(", ")+'.<br><span class="small muted">Bilan conseillé avant&#8239;: '+esc(BIL[x[0]])+'.</span></li>'}).join("")+'</ul>';
+  if(sansDeficit()&&pistes.some(function(x){return x[0]===7}))h+='<p class="small"><b>GLP-1</b>&#8239;: avec tes mesures, tu n\'as pas de poids à perdre. À lire pour comprendre, pas pour toi aujourd\'hui.</p>';
+  var pe=porteH();
+  if(pe.length&&pistes.some(function(x){return HORM.indexOf(x[0])>=0}))h+='<p class="small">Pour les SARMs et les hormones, un frein aujourd\'hui&#8239;: '+esc(pe.join(", "))+'. À lire pour comprendre, pas pour commencer maintenant.</p>';
+ }
+ h+='<div class="blk"><b>Ce que ta roadmap ne contient pas</b>, et c\'est volontaire&#8239;: les doses, l\'ordre d\'introduction, les durées, les protections et les seuils d\'arrêt. Ça se construit à partir de <b>ton</b> bilan, pas d\'un questionnaire.</div>';
+ // bilan
+ var mk=[MARK.base],fl=(A.mols||[]).map(function(s){var m=mol(s);return m?m[2]:-1}).concat((A.interet||[]).indexOf("hormones")>=0?[3]:[],pistes.map(function(x){return x[0]}));
+ if(A.sexe==="h"||fl.some(function(f){return HORM.indexOf(f)>=0}))mk.push(A.sexe==="f"?MARK.horm.replace(", PSA (après 40 ans)",""):MARK.horm);
+ if(fl.indexOf(5)>=0||fl.indexOf(3)>=0)mk.push(MARK.gh);
+ if(fl.indexOf(7)>=0||A.obj==="gras")mk.push(MARK.glp);
+ h+='<h4>5. Ton bilan sanguin</h4><p>'+esc(mk.join(", ").split(", ").filter(function(x,j,l){return l.indexOf(x)===j}).join(", "))+'.</p><p class="small muted">À jeun, à distance d\'une séance lourde, toujours dans le même laboratoire. Calendrier&#8239;: '+(garde?'ton bilan récent sert de départ, puis':'départ,')+' semaine 6, semaine 12.</p>';
+ // suite
+ var cta=p==="c"||p==="j"
+  ?'<h4>Tu veux ton protocole écrit&#8239;?</h4><p>Le Protocole PG, c\'est ton plan écrit sur mesure, à partir de ton bilan&#8239;: ce qui manque à cette roadmap, réglé pour toi.</p><div class="cta-row"><a class="btn" href="https://pierregourdonpro-lab.github.io/protocole/?utm_source=quiz&amp;utm_campaign=roadmap-'+p+'">Découvrir le Protocole PG →</a></div><p class="alt">Tu préfères d\'abord apprendre&#8239;? <a href="https://www.youtube.com/@pgsarms" target="_blank" rel="noopener">Mes vidéos YouTube</a>.</p>'
+  :'<h4>Tu veux qu\'on l\'applique ensemble&#8239;?</h4><p>'+(p==="a"?"En appel, on part de ta roadmap et on construit ton protocole complet, ajusté à ton bilan. Je te dis franchement si je peux t'aider.":"En appel, on regarde ta roadmap ensemble et on voit comment tu peux avancer en autonomie, avec mon regard régulier.")+'</p><div class="cal-wrap"><p class="cal-loading">Chargement du calendrier…</p><div class="calendly-inline-widget" data-url="'+esc(calUrl(p))+'" style="min-width:300px;height:760px"></div></div><p class="muted small">Le calendrier ne s\'affiche pas&#8239;? <a href="'+esc(calUrl(p))+'" target="_blank" rel="noopener">Ouvre-le ici</a>.</p>'+(p==="b"?'<p class="alt">Tu préfères un plan à suivre de ton côté, sans appel&#8239;? <a href="https://pierregourdonpro-lab.github.io/protocole/?utm_source=quiz&amp;utm_campaign=roadmap-b">Découvre le Protocole PG</a>.</p>':'')+(p==="a"?'<h4>Ils sont passés par là</h4>'+document.getElementById('tpl-cards').innerHTML:'')+'<p class="alt">Pas d\'appel pour l\'instant&#8239;? <a href="https://www.youtube.com/@pgsarms" target="_blank" rel="noopener">Regarde d\'abord mes vidéos</a>.</p>';
+ var pg=p==="c"||p==="j";
+ var faq=pg?'':'<h4>Avant de réserver</h4><div class="faq"><details><summary>Qu\'est-ce que l\'appel m\'apporte de plus que ma roadmap&#8239;?</summary><p>Ta roadmap part de ce que tu as répondu. En appel, on vérifie si c\'est bien ça qui te bloque, et par quoi commencer.</p></details><details><summary>Est-ce qu\'on va me forcer à acheter&#8239;?</summary><p>Non. On regarde ta situation. Si ce n\'est pas pour toi, je te le dis et tu repars avec ta roadmap.</p></details></div>';
+ h+='<div class="noprint">'+cta+faq+'</div></div>';
+ box.innerHTML=h;
+ document.getElementById('mail').onclick=function(){
+  var z=document.getElementById('mailbox');
+  if(!window.Tally){if(!z.querySelector('.err'))z.insertAdjacentHTML('beforeend','<p class="err" role="alert">Le formulaire ne charge pas. Réessaie dans quelques secondes, ou télécharge le PDF.</p>');return}
+  lead(function(){z.innerHTML='<p role="status"><b>C\'est noté.</b> Ta roadmap arrive par e-mail dans l\'heure. Regarde aussi tes spams.</p>'},true)};
+ document.getElementById('pdf').onclick=function(){lead(function(){window.print()})};
+ if(!pg){var s=document.createElement('script');s.src="https://assets.calendly.com/assets/external/widget.js";s.async=true;document.body.appendChild(s)}
+ box.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){if(b.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.appendChild(f)})});
  box.scrollIntoView({block:"start"});
- pas(Q.length+1,"fin-"+p);
+ pas(Q.length,"fin-"+p);
+ film(pg&&clip?FILM[clip][0]:0);
 }
+function calUrl(p){var u={a:"https://calendly.com/pgsarms/appel-de-protocole",b:"https://calendly.com/pgsarms/appel-pilotage-pg-protocol"}[p]+"?hide_gdpr_banner=1&background_color=121014&text_color=f4eee4&primary_color=ff7a2a&utm_source=quiz&utm_medium=roadmap&utm_campaign=roadmap-"+p+"&utm_term="+encodeURIComponent(ORI)+"&utm_content="+"blocage-"+blocage()[2];
+ if(typeof who.name==="string"&&who.name)u+="&name="+encodeURIComponent(who.name);if(typeof who.email==="string"&&who.email)u+="&email="+encodeURIComponent(who.email);return u}
+window.__pgq={MOL:MOL,A:A,Q:Q,result:result,voir:function(n){i=n;show()}}; // pour les tests et la planche 119g
 show();
 })();
 </script>
 <script src="https://tally.so/widgets/embed.js" async></script>
-<script src="/assets/ambre.js" defer></script>
+<script src="https://pierregourdonpro-lab.github.io/assets/ambre.js" defer></script>
 </body>
 </html>

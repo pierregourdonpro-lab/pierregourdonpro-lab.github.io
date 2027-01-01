@@ -1,11 +1,16 @@
 """Copie les inscrits des formulaires Tally (Molécules décodées, Checklist Thomas) dans une liste Brevo."""
-import json, os, re, sys, urllib.request, urllib.error
+import json, os, re, subprocess, sys, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 
 FORMS = ["QooEAY", "OQlrZ8", "PRzEv0"]  # Molécules décodées, Checklist Thomas, Checklist bilan sanguin
 if not all(os.environ.get(k) for k in ("TALLY_API_KEY", "BREVO_API_KEY", "BREVO_LIST_ID")):
     print("Secrets manquants : rien à faire.")
     sys.exit(0)
+# roadmap du quiz par e-mail ; un problème ici ne bloque jamais la synchro
+try:
+    subprocess.run(["node", "scripts/roadmap_email.mjs"], timeout=240)
+except (OSError, subprocess.TimeoutExpired) as e:
+    print("Roadmap par e-mail :", type(e).__name__, file=sys.stderr)
 TALLY = os.environ["TALLY_API_KEY"]
 BREVO = os.environ["BREVO_API_KEY"]
 LIST_RAW = os.environ["BREVO_LIST_ID"].strip()
